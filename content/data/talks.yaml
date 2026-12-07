@@ -37,6 +37,13 @@
 #
 # -----------------------------------------------------------------------------
 
+# Upcoming events are pulled from Sessionize automatically (through each event's
+# end date). Anything below in `upcomingTalks` is added on top, and wins when it
+# describes the same event (same name, or same website + date) so it can carry a
+# talk title. Use it for events that are not on Sessionize.
+sessionize:
+  feedUrl: "https://sessionize.com/api/speaker/json/1t81q6rpmk"
+
 pastTalks:
   feedUrl: "https://noti.st/jeremymeiss.json"
   portfolioUrl: "https://speaking.jmeiss.me"

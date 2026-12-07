@@ -6,13 +6,8 @@ import { TalkRow } from "@/components/speaking/TalkRow";
 import { TopicChips } from "@/components/speaking/TopicChips";
 import { EmptyTalksState } from "@/components/speaking/EmptyTalksState";
 import { PastTalksBlock } from "@/components/speaking/PastTalksBlock";
-import {
-  talks,
-  topics,
-  pastTalks,
-  upcomingTalks,
-  visibleUpcomingTalkRows,
-} from "@/content/talks";
+import { talks, topics, pastTalks } from "@/content/talks";
+import { getUpcomingTalkRows } from "@/lib/upcoming-talks";
 import { siteConfig } from "@/content/site";
 import { fetchNotistPastTalks } from "@/lib/notist";
 
@@ -26,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SpeakingPage() {
-  const upcomingRows = visibleUpcomingTalkRows(upcomingTalks);
+  const upcomingRows = await getUpcomingTalkRows();
   const notistPast = pastTalks
     ? await fetchNotistPastTalks(pastTalks.feedUrl, pastTalks.limit)
     : [];

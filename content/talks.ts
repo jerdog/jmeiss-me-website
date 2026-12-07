@@ -14,6 +14,9 @@
  *       recording: "https://…"        # optional
  *       slides: "https://…"           # optional
  *
+ *   sessionize:                     # optional — upcoming events come from here first
+ *     feedUrl: "https://sessionize.com/api/speaker/json/<id>"
+ *
  *   talks:
  *     - date: "May 2026"        # human-readable date (catalog / supplemental rows)
  *       ...
@@ -73,7 +76,13 @@ const PastTalksSchema = z.object({
   limit: z.number().int().min(1).max(50).default(10),
 });
 
+const SessionizeSchema = z.object({
+  /** Sessionize public speaker JSON, e.g. https://sessionize.com/api/speaker/json/<id> */
+  feedUrl: z.string().url(),
+});
+
 const TalksFileSchema = z.object({
+  sessionize: SessionizeSchema.optional(),
   upcomingTalks: z.array(UpcomingTalkSchema).default([]),
   talks: z.array(TalkSchema),
   topics: z.array(z.string().min(1)),
@@ -89,6 +98,7 @@ const data = validateYaml(talksYaml, TalksFileSchema, "talks.yaml");
 export const upcomingTalks: UpcomingTalk[] = data.upcomingTalks;
 export const talks: Talk[] = data.talks;
 export const topics: string[] = data.topics;
+export const sessionizeFeedUrl: string | undefined = data.sessionize?.feedUrl;
 export const pastTalks: PastTalksConfig | undefined = data.pastTalks;
 
 /** Today as YYYY-MM-DD in UTC — matches `eventDate` comparison. */

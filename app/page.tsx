@@ -9,14 +9,15 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllPosts } from "@/lib/posts";
 import { now, feedCoffeeFromNow } from "@/content/now";
 import { siteConfig } from "@/content/site";
-import { pastTalks, upcomingTalks, visibleUpcomingTalkRows } from "@/content/talks";
+import { pastTalks } from "@/content/talks";
+import { getUpcomingTalkRows } from "@/lib/upcoming-talks";
 import { fetchNotistPastTalks } from "@/lib/notist";
 
 export default async function HomePage() {
   const posts = await getAllPosts();
   const recent = posts.slice(0, 4);
 
-  const upcoming = visibleUpcomingTalkRows(upcomingTalks)[0];
+  const upcoming = (await getUpcomingTalkRows())[0];
   let feedTalk: FeedTalk | undefined;
 
   if (upcoming) {
