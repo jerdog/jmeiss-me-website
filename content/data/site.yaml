@@ -17,10 +17,10 @@ person:
   name: "Jeremy Meiss"
   handle: "jerdog"
   role: "Technical Architect, DevRel & DevEx Leader"
-  company: "-"
-  companyUrl: "https://onestreamsoftware.com"
+  company: "WWT"
+  companyUrl: "https://wwt.com"
   location: "Kansas City, MO"
-  tagline: "DevRel & DevEx leader. Coffee evangelist. ADHD-fueled technologist."
+  tagline: "Technical Architect, DevRel & DevEx leader. Coffee evangelist. ADHD-fueled technologist."
   blurb: >-
     Over 3 decades of passion for technology, coffee, and building developer communities.
   longBio: >-
@@ -34,7 +34,7 @@ person:
   resumeHref: "/files/JeremyMeissResume-2026.pdf"
   avatar: "/images/author/jeremy-meiss.jpg"
   portrait: "/images/jeremy-meiss-brickwall.jpg"
-  portraitCaption: "jerdog, in the wild"
+  portraitCaption: "jerdog, in the wild · 2022"
 
 socials:
   - label: Bluesky

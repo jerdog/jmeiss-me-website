@@ -9,7 +9,7 @@
 # “Drinking” is the quick snapshot for /now, the home feed strip, and /about.
 # Detailed roaster/distillery notes live in `drinking.yaml`.
 
-updated: ""
+updated: "December 2026"
 location: "Kansas City, MO"
 
 items:
@@ -18,4 +18,4 @@ items:
   - label: "Reading"
     text: "'This Is How They Tell Me the World Ends' by Nicole Perlroth; 'Call for the Dead' by John le Carré."
   - label: "Drinking"
-    text: "**Espresso**: latest single-origin from Thou Mayest Coffee; **Whiskey**: variety of Irish whiskey's and craft bourbons."
+    text: "**Espresso**: latest single-origin from Thou Mayest Coffee; **Whiskey**: variety of Irish whiskeys and craft bourbons."
