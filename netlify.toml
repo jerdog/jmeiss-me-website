@@ -1,9 +1,4 @@
-# Netlify config for the Next.js migration of jmeiss.me.
-#
-# The previous Hugo build is preserved on the `main` branch until cutover.
-# When this branch merges to main, Hugo files (themes, layouts, content/posts,
-# config, etc.) are deleted in the same commit and this file becomes the
-# canonical build configuration.
+# Netlify build configuration for jmeiss.me (Next.js + Pagefind).
 
 [build]
   command = "npm run build"
@@ -11,8 +6,8 @@
 
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
-  NODE_VERSION = "20"
-  NPM_VERSION = "10"
+  NODE_VERSION = "24"
+  NPM_VERSION = "11.13.0"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
