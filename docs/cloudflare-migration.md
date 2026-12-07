@@ -1,0 +1,47 @@
+# Cloudflare migration (branch `cloudflare-migration`)
+
+Moves hosting from Netlify to Cloudflare Workers using [vinext](https://github.com/cloudflare/vinext).
+The Next.js/Netlify path still works side by side: `npm run build` is unchanged.
+
+## Choices made
+- Platform: Cloudflare Workers (`cloudflare.config.ts`, Worker name `jmeiss-me`)
+- CDN cache: `static-assets` (prerender every route at build time, read-only)
+- Data cache: none
+- Images: Cloudflare Images (`IMAGES` binding)
+
+## Commands
+| Command | Purpose |
+|---|---|
+| `npm run dev:vinext` | vinext dev server (port 3001) |
+| `npm run build:vinext` | Production build + prerender into `dist/` and `.cloudflare/` |
+| `npm run start:vinext` | Local Workers preview (port 4173) |
+| `npm run deploy:vinext` | Deploy (needs `npx cf auth login` or `CLOUDFLARE_API_TOKEN`) |
+
+## Verified locally (Workers preview)
+Pages (`/`, `/about`, `/now`, `/speaking`, `/posts`, a post, a tag), 404, the three
+redirects in `next.config.ts`, security headers, `/keybase.txt`, `/files/*`, `/images/*`,
+and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check still pass.
+
+## Open blockers before cutover
+1. **Feeds and sitemap 500 on Workers.** `/index.xml`, `/atom.xml`, `/feed.json` and
+   `/sitemap.xml` are route handlers; vinext does not prerender route handlers, and at request
+   time `lib/posts.ts` cannot `readdir content/posts` (no filesystem on Workers). Fix by either
+   generating these files at build time into the static assets, or bundling post data into the
+   Worker (e.g. `import.meta.glob`) instead of reading the filesystem.
+2. **Pagefind search.** `npm run build` indexes `.next/server/app`. The vinext build needs its own
+   indexing step over the prerendered HTML, writing `pagefind/` into the static assets. The
+   `public/pagefind/` currently served in preview is a stale local artifact (gitignored).
+3. **Hourly refresh.** With `static-assets`, Sessionize and Notist data only update on deploy.
+   Add a scheduled rebuild (Cloudflare cron trigger + deploy hook, or a GitHub Actions schedule).
+4. **Deploy pipeline.** Connect the repo to Cloudflare (Workers Builds) or add a GitHub Action
+   with `CLOUDFLARE_API_TOKEN`; build command `npm run build:vinext`; Node 24.
+5. **Custom domain + DNS.** Attach `jmeiss.me` to the Worker after the checks above pass.
+6. **`legacy.jmeiss.me`.** Build the Hugo site from `main` (last Hugo commit `5a478c1`) and
+   deploy it as a separate static project on that subdomain *before* the cutover.
+7. **Cleanup after cutover.** Remove `netlify.toml`, `@netlify/plugin-nextjs`, and the webpack
+   `yaml-loader` rule if Next is no longer used for builds.
+
+## Notes
+- `vite.config.ts` has a small `yamlPlugin()` replacing the webpack `yaml-loader` (vinext ignores
+  webpack loaders).
+- `vinext init` upgraded React 19.2.7 → ^19.3.1 and added `"type": "module"`.

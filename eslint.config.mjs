@@ -17,6 +17,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "public/pagefind/**",
     "docs/**",
+    // vinext / Cloudflare build output
+    "dist/**",
+    ".cloudflare/**",
+    ".vinext/**",
   ]),
 ]);
 
