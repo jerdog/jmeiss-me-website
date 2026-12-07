@@ -2,7 +2,7 @@
 
 Personal website of Jeremy Meiss — DevRel & DevEx leader, international speaker, coffee evangelist.
 
-Built on **Next.js 15 (App Router)** with **TypeScript**, **MDX**, **Tailwind v4**, **Pagefind**, and deployed to **Netlify**. Migrated from Hugo in April 2026; the cutover commits removed all Hugo legacy. Posts live as `.mdx` files in `content/posts/` and are rendered through a custom MDX pipeline so authors can drop in components like `<YouTube>`, `<Figure>`, `<Callout>`, and `<PullQuote>` alongside Markdown prose.
+Built on **Next.js 16 (App Router)** with **TypeScript**, **MDX**, **Tailwind v4**, **Pagefind**, and deployed to **Netlify**. Migrated from Hugo in April 2026; the cutover commits removed all Hugo legacy. Posts live as `.mdx` files in `content/posts/` and are rendered through a custom MDX pipeline so authors can drop in components like `<YouTube>`, `<Figure>`, `<Callout>`, and `<PullQuote>` alongside Markdown prose.
 
 ## Quick start
 
@@ -62,11 +62,10 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── data/                  # YAML — editable source of truth for site config
 │   │   ├── site.yaml          # Site title, bio, socials, employment, copyright
 │   │   ├── now.yaml           # /now items (+ Reading/Drinking snapshots for /about & home)
-│   │   ├── talks.yaml         # /speaking: upcomingTalks, talks, pastTalks, topics
+│   │   ├── talks.yaml         # /speaking: sessionize, upcomingTalks, talks, pastTalks, topics
 │   │   ├── drinking.yaml      # Structured coffee/spirit log on /about (optional detail)
 │   │   ├── badges.yaml        # Credly credentials on /about (sync via npm run sync-badges)
 │   │   ├── services.yaml      # Home "what i actually do" cards
-│   │   └── reading.yaml       # Legacy — unused; bookshelf reads /now “Reading” instead
 │   ├── site.ts                # Thin loader: parses + validates site.yaml via Zod
 │   ├── now.ts                 # Thin loader: parses + validates now.yaml
 │   ├── talks.ts               # Thin loader: parses + validates talks.yaml
@@ -82,6 +81,8 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── off-site-href-core.ts  # Pure `target`/`rel` helpers (pass page origin)
 │   ├── off-site-href.ts       # Wraps core with `siteOrigin` from site.yaml (server / MDX)
 │   ├── notist.ts              # Notist profile + event JSON for /speaking past talks
+│   ├── sessionize.ts          # Sessionize speaker JSON → upcoming events
+│   ├── upcoming-talks.ts      # Merges Sessionize events + talks.yaml upcomingTalks
 │   └── cn.ts                  # className util
 │
 ├── public/                    # Static assets served at the root
@@ -302,7 +303,8 @@ Four blocks drive the page:
 
 | Key | Purpose |
 |-----|---------|
-| `upcomingTalks` | Rows under **Upcoming events.** Each entry needs **`eventDate`** (`YYYY-MM-DD`, UTC calendar day). Rows render only while `eventDate` is **today or later** (UTC); older entries disappear on the next build or ISR revalidate (`/speaking` is cached ~1h because of the Notist fetch). Optional **`date`** overrides the month/year chip (`TalkRow` expects two words like `May 2026`). Sorted soonest-first. |
+| `sessionize` | Optional. **`feedUrl`** — Sessionize public speaker JSON. Upcoming **events** (name, dates, location, website) are pulled from it automatically and stay visible through each event's end date. The feed doesn't link sessions to events, so these rows show the event name with no talk title. A failed fetch yields no rows (the build still succeeds). |
+| `upcomingTalks` | Hand-written rows merged with Sessionize events — use for events that aren't on Sessionize, or to give an event a talk title (a YAML entry with the same event name, or same website + date, **replaces** the Sessionize row). Rows under **Upcoming events.** Each entry needs **`eventDate`** (`YYYY-MM-DD`, UTC calendar day). Rows render only while `eventDate` is **today or later** (UTC); older entries disappear on the next build or ISR revalidate (`/speaking` is cached ~1h because of the Notist fetch). Optional **`date`** overrides the month/year chip (`TalkRow` expects two words like `May 2026`). Sorted soonest-first. |
 | `talks` | Optional **More dates.** manual catalog (any mix of past or future). Each row needs a display **`date`**, **`title`**, **`event`**, and **`type`**. Optional **`upcoming: true`** applies the highlighted “upcoming” card style; it is not inferred from the `date` string — set it when you want that treatment. |
 | `pastTalks` | Optional. **`feedUrl`** — Notist public profile JSON (`https://noti.st/<username>.json`). **`portfolioUrl`** (default `https://speaking.jmeiss.me`), **`limit`** (default `10`, max `50`). Renders **Past talks.** with titles, conferences (from Notist event JSON), and links. |
 | `topics` | Subject chips at the bottom of `/speaking`. |
@@ -351,7 +353,7 @@ topics:
   - "Developer Experience as a strategy"
 ```
 
-Use `upcomingTalks` for anything that should **drop off the site** after the event date; use `talks` for a **fixed** list (archived highlights, private gigs you still want listed, etc.). **Past talks** from Notist fill in separately when `pastTalks` is set. Code: `content/talks.ts` (YAML + `visibleUpcomingTalkRows`), `lib/notist.ts` (profile + event JSON for past talks).
+Use `upcomingTalks` for anything that should **drop off the site** after the event date; use `talks` for a **fixed** list (archived highlights, private gigs you still want listed, etc.). **Past talks** from Notist fill in separately when `pastTalks` is set. Code: `content/talks.ts` (YAML + `visibleUpcomingTalkRows`), `lib/upcoming-talks.ts` (merge), `lib/sessionize.ts` (Sessionize feed), `lib/notist.ts` (profile + event JSON for past talks).
 
 ## Scripts
 
@@ -395,7 +397,7 @@ Redirects defined in `next.config.ts` (also enforced by Netlify):
 - **Build command:** `npm run build`
 - **Publish dir:** `.next`
 - **Plugin:** `@netlify/plugin-nextjs` handles everything (image optimization, redirects, ISR if we turn it on).
-- **Node:** 20.
+- **Node:** 24, npm 11.13 (matches `engines` in `package.json` and CI).
 
 Security headers applied to every route: HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (deny camera/mic/geolocation/FLoC), `Cross-Origin-Opener-Policy: same-origin`. CSP is intentionally not set — post bodies embed YouTube, X, and Imgur, and the maintenance cost outweighs the benefit for a personal blog.
 
