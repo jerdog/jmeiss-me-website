@@ -16,7 +16,7 @@ export function PortraitCard() {
         />
       </div>
       <p className="portrait-card__caption">
-        {person.portraitCaption} · 2025
+        {person.portraitCaption}
       </p>
     </div>
   );

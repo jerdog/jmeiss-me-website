@@ -12,8 +12,7 @@ export default function NotFound() {
         </Tape>
         <h1 className="page-title-not-found">this page doesn&apos;t exist (yet?).</h1>
         <p className="page-lede">
-          The link you followed might be old, or the page may have moved during the migration
-          from Hugo. Try the{" "}
+          The link you followed might be old, or the page may have moved. Try the{" "}
           <Link href="/posts" className="text-link">
             writing index
           </Link>{" "}
