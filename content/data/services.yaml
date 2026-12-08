@@ -9,7 +9,7 @@
 services:
   - number: "01"
     title: "DevRel & DevEx Consulting"
-    body: "From scratch or from chaos. Team design,  plans, measurement, the works."
+    body: "From scratch or from chaos. Team design, plans, measurement, the works."
   - number: "02"
     title: "Speak at your event"
     body: "Keynotes, panels, fireside chats. DevOps, DevRel, DevEx, community, ADHD-fueled tangents."

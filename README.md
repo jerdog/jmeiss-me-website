@@ -43,10 +43,12 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │
 ├── components/                # React components (organized by surface)
 │   ├── components.css         # Component-only styles
-│   ├── about/                 # PortraitCard, Bookshelf, CoffeeLog, SocialGrid
+│   ├── about/                 # PortraitCard, Bookshelf, DrinkingPanel, BadgeWall,
+│   │                          #  AboutCredentials, SocialGrid
+│   ├── content/               # InlineMarkdown — safe inline MD in YAML prose fields
 │   ├── home/                  # HeroCard, NowPanel, FeedStrip, RecentEssays, ServicesStrip
 │   ├── icons/                 # Inline SVG icon component (Font Awesome subset)
-│   ├── layout/                # Nav, Footer, Container, SearchDialog, SearchModal
+│   ├── layout/                # Nav, Footer, Container, ScrollToTop, SearchDialog, SearchModal
 │   ├── post/                  # MDXContent, PostHeader, ContentsRail, RelatedPosts,
 │   │                          #  YouTube, XEmbed, Figure, Button, Callout, PullQuote, PostImage
 │   ├── posts/                 # PostCard, PostsIndexClient (filterable list)
@@ -58,17 +60,18 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── content.css            # MDX prose typography and shortcode styles
 │   ├── posts/                 # *.mdx — individual essays
 │   ├── data/                  # YAML — editable source of truth for site config
-│   │   ├── site.yaml          # Site title, bio, socials, copyright
-│   │   ├── now.yaml           # /now items
+│   │   ├── site.yaml          # Site title, bio, socials, employment, copyright
+│   │   ├── now.yaml           # /now items (+ Reading/Drinking snapshots for /about & home)
 │   │   ├── talks.yaml         # /speaking: upcomingTalks, talks, pastTalks, topics
-│   │   ├── reading.yaml       # /about bookshelf
-│   │   ├── coffee.yaml        # /about coffee log
-│   │   └── services.yaml      # Home "what i actually do" cards
+│   │   ├── drinking.yaml      # Structured coffee/spirit log on /about (optional detail)
+│   │   ├── badges.yaml        # Credly credentials on /about (sync via npm run sync-badges)
+│   │   ├── services.yaml      # Home "what i actually do" cards
+│   │   └── reading.yaml       # Legacy — unused; bookshelf reads /now “Reading” instead
 │   ├── site.ts                # Thin loader: parses + validates site.yaml via Zod
 │   ├── now.ts                 # Thin loader: parses + validates now.yaml
 │   ├── talks.ts               # Thin loader: parses + validates talks.yaml
-│   ├── reading.ts             # Thin loader: parses + validates reading.yaml
-│   ├── coffee.ts              # Thin loader: parses + validates coffee.yaml
+│   ├── drinking.ts            # Thin loader: parses + validates drinking.yaml
+│   ├── badges.ts              # Thin loader: parses + validates badges.yaml
 │   └── services.ts            # Thin loader: parses + validates services.yaml
 │
 ├── lib/                       # Shared helpers
@@ -137,7 +140,7 @@ Legacy aliases (still parsed, kept for migrated posts): `summary` → `excerpt`,
 
 ### 3. Body — Markdown + MDX components
 
-Anything Markdown supports works (headings, lists, links, code fences with Shiki highlighting, GFM tables and task lists). On top of that, the following components are auto-imported:
+Anything Markdown supports works (headings, lists, links, blockquotes, code fences with Shiki highlighting, GFM tables and task lists). Tables are wrapped for horizontal scroll and styled in `content/content.css`. On top of that, the following components are auto-imported:
 
 ```mdx
 <Callout title="A note before we begin">
@@ -194,6 +197,7 @@ External images work too; remote URLs render as plain `<img loading="lazy" decod
 
 ```bash
 npm run audit-frontmatter   # Validate every post's frontmatter against the Zod schema
+npm run check-links         # Internal links and image paths in posts
 npm run typecheck           # tsc --noEmit
 npm run build               # Full production build + Pagefind index
 ```
@@ -211,11 +215,11 @@ Aside from `content/posts/`, all editable copy lives in plain **YAML** files und
 
 | File                            | Used by                                               |
 |---------------------------------|-------------------------------------------------------|
-| `content/data/site.yaml`        | Site title, description, bio, socials, affiliations, copyright. Canonical source for OG, JSON-LD, footer, About. |
-| `content/data/now.yaml`         | `/now` page and the Now panel on the home page.       |
-| `content/data/talks.yaml`       | `/speaking`: `upcomingTalks`, optional `talks`, optional Notist `pastTalks`, `topics` chips — see below. |
-| `content/data/reading.yaml`     | Bookshelf on `/about`.                                |
-| `content/data/coffee.yaml`      | Coffee log on `/about`.                               |
+| `content/data/site.yaml`        | Site title, description, bio, socials, employment, affiliations, copyright. Canonical source for OG, JSON-LD, footer, About. |
+| `content/data/now.yaml`         | `/now`, home Now panel, **the shelf** on `/about` (via the `Reading` item), **what i'm drinking** snapshot on `/about`, and the home feed strip coffee card (via the `Drinking` item). |
+| `content/data/talks.yaml`       | `/speaking`: `upcomingTalks`, optional `talks`, optional Notist `pastTalks`, `topics` chips — see below. Also feeds the home feed strip talk card (soonest upcoming talk, or latest Notist past talk as fallback). |
+| `content/data/drinking.yaml`    | Optional structured coffee/spirit entries below the `/now` drinking snapshot on `/about`. |
+| `content/data/badges.yaml`      | Credly badge wall on `/about`. Regenerate with `npm run sync-badges`. |
 | `content/data/services.yaml`    | "What i actually do" cards on the home page.          |
 
 **How editing works**
@@ -223,6 +227,10 @@ Aside from `content/posts/`, all editable copy lives in plain **YAML** files und
 1. Open the YAML file, edit the text.
 2. Save. (`npm run dev` picks it up instantly.)
 3. Commit + push. Netlify rebuilds.
+
+**Inline Markdown in YAML**
+
+Several prose fields render through `InlineMarkdown`, so you can use **bold**, *italic*, [links](url), and `` `code` `` inside YAML strings — for example `now.yaml` item text, `services.yaml` card bodies, and `site.yaml` `person.blurb` / `person.longBio`. Metadata fields like `description` stay plain text.
 
 **Validation**
 
@@ -235,7 +243,7 @@ Error: Content YAML failed validation (site.yaml):
 
 **Empty lists are fine**
 
-Setting `upcomingTalks: []`, `talks: []`, `reading: []`, or `coffee: []` is intentional — the corresponding UI renders a tidy empty-state block rather than crashing or showing a blank section.
+Setting `upcomingTalks: []`, `talks: []`, or `drinks: []` is intentional — the corresponding UI renders a tidy empty-state block rather than crashing or showing a blank section. On `/about`, **the shelf** and **what i'm drinking** fall back to empty-state copy only when the matching `/now` item (`Reading` / `Drinking`) is also missing.
 
 **When to edit the TS file instead of the YAML**
 
@@ -244,6 +252,49 @@ Only when you want to change the schema itself (add a new field, tighten a const
 ### `content/data/site.yaml` — optional person fields
 
 `person.handle`, `person.company`, and `person.companyUrl` may be empty or omitted (or use `-` / `—` as a placeholder for company). The home hero, post bylines, and about page omit gaps instead of printing stray punctuation. JSON-LD includes `worksFor` and `alternateName` only when the corresponding fields have real values. `companyUrl` must still be either empty or a valid absolute URL.
+
+`employment` and `affiliations` are separate lists on `/about`: employers vs community roles (Credly-verified programs live in `badges.yaml`, not here).
+
+### `content/data/now.yaml` — `/now` and cross-page snapshots
+
+Each item has a `label` and `text`. Labels are matched case-insensitively for routing:
+
+| Label (example) | Also powers |
+|-----------------|-------------|
+| `Reading`       | `/about` → **the shelf** |
+| `Drinking`      | `/about` → **what i'm drinking** (snapshot), home feed strip **COFFEE** card |
+
+Set `updated` to a human string (e.g. `"June 2026"`). If left empty, the `/now` page uses the YAML file's last-modified month/year.
+
+### `content/data/drinking.yaml` — structured drinking log
+
+Optional detail below the `/now` drinking snapshot on `/about`. Each entry is `kind: coffee` or `kind: spirit`:
+
+```yaml
+drinks:
+  - kind: coffee
+    roaster: "Thou Mayest Coffee"
+    origin: "Ethiopia, Guji"
+    method: "Espresso"
+    note: "Blueberry, milk chocolate, very clean"
+    href: "https://thoumayest.com"
+  - kind: spirit
+    producer: "Redbreast"
+    name: "12 Year"
+    style: "Irish whiskey"
+    serving: "Neat"
+    note: "Sherry, dried fruit, long finish"
+```
+
+### `content/data/badges.yaml` — Credly credentials
+
+Badge wall on `/about`. To refresh from Credly:
+
+```bash
+npm run sync-badges
+```
+
+This rewrites `content/data/badges.yaml` from the public Credly profile JSON. Commit the result after reviewing.
 
 ### `content/data/talks.yaml` — `/speaking`
 
@@ -310,16 +361,19 @@ Use `upcomingTalks` for anything that should **drop off the site** after the eve
 | `npm run build`                 | Production build + Pagefind index. Outputs to `.next/`. |
 | `npm run build:next`            | Build only, skip Pagefind. Useful when iterating on JSX. |
 | `npm run start`                 | Serve a built site locally. |
-| `npm run lint`                  | `next lint`. |
+| `npm run lint`                  | ESLint. |
 | `npm run typecheck`             | `tsc --noEmit` — full repo type-check. |
 | `npm run new-post "Title"`      | Scaffold a new draft MDX post. |
 | `npm run audit-frontmatter`     | Validate every post's frontmatter and print a summary table. |
+| `npm run audit-a11y-content`    | Scan content/components for common a11y issues. |
+| `npm run check-links`           | Verify internal links and image paths in posts. |
+| `npm run sync-badges`           | Pull Credly badges into `content/data/badges.yaml`. |
 | `npm run port-shortcodes`       | Migration helper — rewrites Hugo shortcodes to MDX components. Idempotent. |
 
 ## URLs, redirects, and feeds
 
 - Posts: `/posts/<slug>` (filename slug, or `slug:` frontmatter override).
-- Tags: `/tags/<kebab-cased-tag>` (auto-generated from each post's `tags`).
+- Tags: `/tags/<kebab-cased-tag>` (auto-generated from each post's `tags`). The `/posts` filter chips sort by post count (most used first), then alphabetically.
 - Static: `/`, `/about`, `/now`, `/speaking`, `/posts`.
 - Feeds: `/index.xml` (RSS, same path as Hugo), `/atom.xml`, `/feed.json`. All include the latest 22 posts and use the canonical post URL as the GUID.
 - Search: Pagefind index at `/pagefind/`, surfaced via the in-nav search modal (`Cmd/Ctrl+K` or `/`).
@@ -373,6 +427,8 @@ Every page sets:
 - Open Graph + Twitter `summary_large_image` cards. Posts use the `cover` image; the home page falls back to the site default.
 - JSON-LD: `BlogPosting` on each post, `WebSite` + `Person` on the home, `ProfilePage` on `/about`.
 - RSS / Atom / JSON Feed all point GUIDs at the canonical post URL.
+
+Optional: set `person.twitter` in `site.yaml` (e.g. `@IAmJerdog`) for `twitter:creator` on site-wide cards.
 
 To check the structured data, run a build and `cat .next/server/app/posts/<slug>.html | grep ld+json`, or paste a deploy-preview URL into Google's Rich Results Test.
 
