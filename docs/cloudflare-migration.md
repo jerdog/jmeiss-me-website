@@ -35,15 +35,15 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
    `public/pagefind/` currently served in preview is a stale local artifact (gitignored).
 3. **Hourly refresh.** With `static-assets`, Sessionize and Notist data only update on deploy.
    Add a scheduled rebuild (Cloudflare cron trigger + deploy hook, or a GitHub Actions schedule).
-4. **Deploy pipeline (Workers Builds).** The Worker `jmeiss-me-website` is connected to the repo with
-   preview builds on. Settings it needs (dashboard → Worker → Settings → Builds):
-   - Production (`main`): build `npm run build:vinext`, deploy `npm run deploy:vinext` (already set).
-     `deploy:vinext` rebuilds, so adding `-- --skip-build` to it avoids a double build.
-   - **Non-production branches:** the deploy command is currently `npx wrangler preview`, which does not
-     understand `cloudflare.config.ts`. Use `npm run deploy:vinext -- --no-promote`, which uploads a
-     version without sending it to production traffic.
-   - Build variables: `NODE_VERSION=24` (none are set today). The deps branch requires npm 12.2.3.
+4. **Deploy pipeline (Workers Builds).** Worker `jmeiss-me-website` is connected to the repo with
+   preview builds on. Current settings (dashboard → Worker → Settings → Builds):
+   - Production (`main`): build `npm run build:vinext`, deploy `npm run deploy:vinext -- --skip-build`,
+     `NODE_VERSION=24`.
+   - Non-production branches: deploy `npm run deploy:vinext -- --no-promote` (uploads a version without
+     sending it to production traffic; do not use `npx wrangler preview`, which does not understand
+     `cloudflare.config.ts`). Set `NODE_VERSION=24` here too; previews have their own variable list.
    - `main` still builds as Hugo (`npx hugo`) and fails until the cutover; that is expected.
+   - The repo requires npm 12.2.3 (`packageManager`); watch the first successful build for npm/Node issues.
 5. **Custom domain + DNS.** Attach `jmeiss.me` to the Worker after the checks above pass.
 6. **`legacy.jmeiss.me`.** Build the Hugo site from `main` (last Hugo commit `5a478c1`) and
    deploy it as a separate static project on that subdomain *before* the cutover.
@@ -53,4 +53,6 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
 ## Notes
 - `vite.config.ts` has a small `yamlPlugin()` replacing the webpack `yaml-loader` (vinext ignores
   webpack loaders).
-- `vinext init` upgraded React 19.2.7 → ^19.3.1 and added `"type": "module"`.
+- `vinext init` added `"type": "module"`; React is 19.3.1 (from the dependency update, merged in).
+- `allowScripts` approves `esbuild` and `fsevents`; `workerd` has an install script that is not yet
+  approved (the build works without it; it only matters for the local `start:vinext` preview).
