@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./global.css";
+@import "./app.css";
+@import "../components/components.css";
+@import "../content/content.css";
 
 /* Base styles */
 @layer base {
@@ -63,8 +67,3 @@
     }
   }
 }
-
-@import "./global.css";
-@import "./app.css";
-@import "../components/components.css";
-@import "../content/content.css";
