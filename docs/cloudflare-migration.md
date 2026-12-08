@@ -4,7 +4,7 @@ Moves hosting from Netlify to Cloudflare Workers using [vinext](https://github.c
 The Next.js/Netlify path still works side by side: `npm run build` is unchanged.
 
 ## Choices made
-- Platform: Cloudflare Workers (`cloudflare.config.ts`, Worker name `jmeiss-me`)
+- Platform: Cloudflare Workers (`cloudflare.config.ts`, Worker name `jmeiss-me-website`)
 - CDN cache: `static-assets` (prerender every route at build time, read-only)
 - Data cache: none
 - Images: Cloudflare Images (`IMAGES` binding)
@@ -35,8 +35,15 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
    `public/pagefind/` currently served in preview is a stale local artifact (gitignored).
 3. **Hourly refresh.** With `static-assets`, Sessionize and Notist data only update on deploy.
    Add a scheduled rebuild (Cloudflare cron trigger + deploy hook, or a GitHub Actions schedule).
-4. **Deploy pipeline.** Connect the repo to Cloudflare (Workers Builds) or add a GitHub Action
-   with `CLOUDFLARE_API_TOKEN`; build command `npm run build:vinext`; Node 24.
+4. **Deploy pipeline (Workers Builds).** The Worker `jmeiss-me-website` is connected to the repo with
+   preview builds on. Settings it needs (dashboard → Worker → Settings → Builds):
+   - Production (`main`): build `npm run build:vinext`, deploy `npm run deploy:vinext` (already set).
+     `deploy:vinext` rebuilds, so adding `-- --skip-build` to it avoids a double build.
+   - **Non-production branches:** the deploy command is currently `npx wrangler preview`, which does not
+     understand `cloudflare.config.ts`. Use `npm run deploy:vinext -- --no-promote`, which uploads a
+     version without sending it to production traffic.
+   - Build variables: `NODE_VERSION=24` (none are set today). The deps branch requires npm 12.2.3.
+   - `main` still builds as Hugo (`npx hugo`) and fails until the cutover; that is expected.
 5. **Custom domain + DNS.** Attach `jmeiss.me` to the Worker after the checks above pass.
 6. **`legacy.jmeiss.me`.** Build the Hugo site from `main` (last Hugo commit `5a478c1`) and
    deploy it as a separate static project on that subdomain *before* the cutover.
