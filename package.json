@@ -2,7 +2,7 @@
   "name": "jmeiss-personal-website",
   "version": "2.0.0",
   "private": true,
-  "description": "Personal website of Jeremy Meiss \u2014 DevRel & DevEx leader.",
+  "description": "Personal website of Jeremy Meiss — DevRel & DevEx leader.",
   "scripts": {
     "dev": "next dev",
     "build": "next build && pagefind --site .next/server/app --output-path public/pagefind",
@@ -65,5 +65,9 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "npm@12.2.3"
+  "packageManager": "npm@12.2.3",
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "fsevents@2.3.3": true
+  }
 }
