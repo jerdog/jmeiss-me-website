@@ -2,7 +2,13 @@ import type { MetadataRoute } from "next";
 import { getAllPosts, getAllTags, tagToSlug } from "@/lib/posts";
 import { siteConfig } from "@/content/site";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export const dynamic = "force-static";
+
+/**
+ * A route handler (not the `sitemap.ts` metadata convention) so the Cloudflare build can
+ * pre-render it to a static file; see scripts/generate-static-routes.ts.
+ */
+async function buildEntries(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
   const posts = await getAllPosts();
   const tags = await getAllTags();
@@ -31,4 +37,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   return [...staticPages, ...postEntries, ...tagEntries];
+}
+
+const escapeXml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+export async function GET(): Promise<Response> {
+  const entries = await buildEntries();
+  const urls = entries
+    .map((e) =>
+      [
+        "<url>",
+        `<loc>${escapeXml(e.url)}</loc>`,
+        e.lastModified ? `<lastmod>${new Date(e.lastModified).toISOString()}</lastmod>` : "",
+        e.changeFrequency ? `<changefreq>${e.changeFrequency}</changefreq>` : "",
+        e.priority !== undefined ? `<priority>${e.priority}</priority>` : "",
+        "</url>",
+      ].join(""),
+    )
+    .join("\n");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return new Response(xml, {
+    headers: {
+      "content-type": "application/xml; charset=utf-8",
+      "cache-control": "public, max-age=3600, s-maxage=3600",
+    },
+  });
 }

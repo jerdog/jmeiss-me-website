@@ -18,16 +18,18 @@ The Next.js/Netlify path still works side by side: `npm run build` is unchanged.
 | `npm run deploy:vinext` | Deploy (needs `npx cf auth login` or `CLOUDFLARE_API_TOKEN`) |
 
 ## Verified locally (Workers preview)
-Pages (`/`, `/about`, `/now`, `/speaking`, `/posts`, a post, a tag), 404, the three
+Feeds, sitemap, pages (`/`, `/about`, `/now`, `/speaking`, `/posts`, a post, a tag), 404, the three
 redirects in `next.config.ts`, security headers, `/keybase.txt`, `/files/*`, `/images/*`,
 and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check still pass.
 
 ## Open blockers before cutover
-1. **Feeds and sitemap 500 on Workers.** `/index.xml`, `/atom.xml`, `/feed.json` and
-   `/sitemap.xml` are route handlers; vinext does not prerender route handlers, and at request
-   time `lib/posts.ts` cannot `readdir content/posts` (no filesystem on Workers). Fix by either
-   generating these files at build time into the static assets, or bundling post data into the
-   Worker (e.g. `import.meta.glob`) instead of reading the filesystem.
+1. ~~Feeds and sitemap 500 on Workers~~ **Fixed.** vinext does not prerender route handlers and
+   Workers have no filesystem, so `scripts/generate-static-routes.ts` runs the real handlers in
+   Node and writes `index.xml`, `atom.xml`, `feed.json` and `sitemap.xml` into `public/`
+   (gitignored). `build:vinext` and `deploy:vinext` run it first; `npm run build` (Next) runs it
+   with `--clean` via `prebuild`. `app/sitemap.ts` became `app/sitemap.xml/route.ts`, because
+   vinext serves metadata routes itself and they take precedence over static files. Verified in
+   the Workers preview (all four return 200; sitemap has 47 URLs).
 2. **Pagefind search.** `npm run build` indexes `.next/server/app`. The vinext build needs its own
    indexing step over the prerendered HTML, writing `pagefind/` into the static assets. The
    `public/pagefind/` currently served in preview is a stale local artifact (gitignored).

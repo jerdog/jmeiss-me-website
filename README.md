@@ -30,7 +30,7 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── index.xml/route.ts     # /index.xml — RSS 2.0 (preserves Hugo path)
 │   ├── atom.xml/route.ts      # /atom.xml — Atom feed
 │   ├── feed.json/route.ts     # /feed.json — JSON Feed v1.1
-│   ├── sitemap.ts             # /sitemap.xml
+│   ├── sitemap.xml/route.ts   # /sitemap.xml (route handler so Cloudflare can pre-render it)
 │   ├── robots.ts              # /robots.txt
 │   ├── manifest.ts            # /manifest.webmanifest
 │   ├── not-found.tsx          # 404 page
@@ -370,6 +370,7 @@ Use `upcomingTalks` for anything that should **drop off the site** after the eve
 | `npm run audit-a11y-content`    | Scan content/components for common a11y issues. |
 | `npm run check-links`           | Verify internal links and image paths in posts. |
 | `npm run sync-badges`           | Pull Credly badges into `content/data/badges.yaml`. |
+| `npm run generate:static`       | Cloudflare build only — pre-renders feeds + sitemap into `public/` (gitignored). `npm run build` removes them again. |
 | `npm run port-shortcodes`       | Migration helper — rewrites Hugo shortcodes to MDX components. Idempotent. |
 
 ## URLs, redirects, and feeds
