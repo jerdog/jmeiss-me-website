@@ -18,11 +18,12 @@
     "sync-badges": "node scripts/sync-credly-badges.mjs",
     "prepare": "husky",
     "dev:vinext": "vite dev --port 3001",
-    "build:vinext": "npm run generate:static && vite build",
+    "build:vinext": "npm run prepare:static && vite build",
     "start:vinext": "vite preview",
-    "deploy:vinext": "npm run generate:static && vinext-cloudflare deploy",
+    "deploy:vinext": "npm run prepare:static && vinext-cloudflare deploy",
     "prebuild": "tsx scripts/generate-static-routes.ts --clean",
-    "generate:static": "tsx scripts/generate-static-routes.ts"
+    "generate:static": "tsx scripts/generate-static-routes.ts",
+    "prepare:static": "npm run build && npm run generate:static"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",

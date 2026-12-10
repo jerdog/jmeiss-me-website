@@ -30,9 +30,10 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
    with `--clean` via `prebuild`. `app/sitemap.ts` became `app/sitemap.xml/route.ts`, because
    vinext serves metadata routes itself and they take precedence over static files. Verified in
    the Workers preview (all four return 200; sitemap has 47 URLs).
-2. **Pagefind search.** `npm run build` indexes `.next/server/app`. The vinext build needs its own
-   indexing step over the prerendered HTML, writing `pagefind/` into the static assets. The
-   `public/pagefind/` currently served in preview is a stale local artifact (gitignored).
+2. ~~Pagefind search~~ **Fixed.** `build:vinext` and `deploy:vinext` run `prepare:static` first: the Next build
+   (which produces the Pagefind index from the same HTML/URLs) then `generate:static` (feeds + sitemap),
+   so `public/pagefind/` is copied into the static assets. Verified from a clean tree and in the Workers
+   preview (entry, index and fragment files all 200). Cost: a Next build runs inside each vinext build.
 3. **Hourly refresh.** With `static-assets`, Sessionize and Notist data only update on deploy.
    Add a scheduled rebuild (Cloudflare cron trigger + deploy hook, or a GitHub Actions schedule).
 4. **Deploy pipeline (Workers Builds).** Worker `jmeiss-me-website` is connected to the repo with
