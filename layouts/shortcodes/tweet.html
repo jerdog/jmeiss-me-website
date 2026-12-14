@@ -1,0 +1,11 @@
+{{- /*
+  Legacy site: overrides Hugo's built-in `tweet` shortcode, which fetches the embed
+  from X at build time and now fails with "Forbidden" on build servers. Renders a plain
+  link to the post instead (no network access during the build).
+*/ -}}
+{{- $user := .Get "user" | default (.Get 0) -}}
+{{- $id := .Get "id" | default (.Get 1) -}}
+<blockquote class="legacy-tweet">
+  <p>Post by <a href="https://x.com/{{ $user }}" rel="noopener">@{{ $user }}</a> on X:
+    <a href="https://x.com/{{ $user }}/status/{{ printf "%v" $id }}" rel="noopener">view the original post</a></p>
+</blockquote>

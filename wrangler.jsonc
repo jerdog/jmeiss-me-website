@@ -1,0 +1,11 @@
+{
+  // Legacy Hugo copy of jmeiss.me, served at legacy.jmeiss.me as a static-assets Worker.
+  // Build: see docs in LEGACY.md. Output is Hugo's public/ directory.
+  "name": "jmeiss-me-legacy",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
