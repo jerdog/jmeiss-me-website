@@ -38,18 +38,25 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
    hook daily at 11:17 UTC. To activate: create a deploy hook for `main` (Worker → Settings → Build →
    Deploy Hooks) and save its URL as the `CLOUDFLARE_DEPLOY_HOOK` repository secret. GitHub only runs
    scheduled workflows from the default branch, so it starts working once this is on `main`.
-4. **Deploy pipeline (Workers Builds).** Worker `jmeiss-me-website` is connected to the repo with
-   preview builds on. Current settings (dashboard → Worker → Settings → Builds):
-   - Production (`main`): build `npm run build:vinext`, deploy `npm run deploy:vinext -- --skip-build`,
-     `NODE_VERSION=24`.
-   - Non-production branches: deploy `npm run deploy:vinext -- --no-promote` (uploads a version without
-     sending it to production traffic; do not use `npx wrangler preview`, which does not understand
-     `cloudflare.config.ts`). Set `NODE_VERSION=24` here too; previews have their own variable list.
-   - `main` still builds as Hugo (`npx hugo`) and fails until the cutover; that is expected.
-   - The repo requires npm 12.2.3 (`packageManager`); watch the first successful build for npm/Node issues.
+4. ~~Deploy pipeline (Workers Builds)~~ **Working on preview branches** (first successful build: branch
+   `cloudflare-migration-2`, Preview URL `https://<branch>-jmeiss-me-website.jerdog.workers.dev`).
+   Things learned the hard way:
+   - Every branch gets its **own build trigger, created once when the branch is first built**, with the build
+     token that the Preview settings had *at that moment*. It cannot be edited afterwards (no dashboard option).
+     If a branch's trigger has a stale token, push the same commit to a **new branch name**.
+   - Previews are separate entities (own tag), not uploads to the main Worker. `scripts/cf-deploy.mjs`
+     (behind `npm run deploy:vinext`) runs `vinext-cloudflare previews deploy` when `WORKERS_CI_BRANCH` is set and
+     not `main`, and the normal production deploy otherwise, so one dashboard command works for both.
+   - Settings: production (`main`) build `npm run build:vinext`, deploy `npm run deploy:vinext -- --skip-build`;
+     previews deploy `npm run deploy:vinext -- --no-promote`; both with `NODE_VERSION=24` and the same build token
+     (`new-jmeiss-me-token-2026-12-14`, needs Workers Scripts: Edit). Retrying a build re-runs its *old commit*.
+   - **Not yet exercised:** the production path (only runs on `main`). The first `main` build after the cutover
+     is its real test.
+   - `main` still builds as Hugo today and fails until the cutover; that is expected.
 5. **Custom domain + DNS.** Attach `jmeiss.me` to the Worker after the checks above pass.
-6. **`legacy.jmeiss.me`.** Build the Hugo site from `main` (last Hugo commit `5a478c1`) and
-   deploy it as a separate static project on that subdomain *before* the cutover.
+6. **`legacy.jmeiss.me`.** Ready on branch `legacy-hugo` (Hugo 0.124.1 build verified: 86 pages, noindex headers,
+   no build-time fetch from X). To go live: create a second Worker `jmeiss-me-legacy` in Workers Builds on that
+   branch, using the settings in `LEGACY.md` on that branch, and attach the custom domain *before* the cutover.
 7. **Cleanup after cutover.** Remove `netlify.toml`, `@netlify/plugin-nextjs`, and the webpack
    `yaml-loader` rule if Next is no longer used for builds.
 
@@ -59,3 +66,9 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
 - `vinext init` added `"type": "module"`; React is 19.3.1 (from the dependency update, merged in).
 - `allowScripts` approves `esbuild` and `fsevents`; `workerd` has an install script that is not yet
   approved (the build works without it; it only matters for the local `start:vinext` preview).
+
+## Dependency audit (as of this branch)
+`npm audit` reports 16 findings. Lockfile-only updates within existing ranges (branch `audit-fixes`, not merged)
+clear the critical and both high-severity ones, leaving 5 moderates that are all one chain
+(`vinext -> @vercel/og -> satori -> fflate`, pinned by satori). That chain only matters for OG-image generation
+and ZIP parsing, neither of which the site uses. npm's suggested "fix" (`vinext@0.2.1`) is a downgrade; do not take it.
