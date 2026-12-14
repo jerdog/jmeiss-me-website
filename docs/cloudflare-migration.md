@@ -34,8 +34,10 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
    (which produces the Pagefind index from the same HTML/URLs) then `generate:static` (feeds + sitemap),
    so `public/pagefind/` is copied into the static assets. Verified from a clean tree and in the Workers
    preview (entry, index and fragment files all 200). Cost: a Next build runs inside each vinext build.
-3. **Hourly refresh.** With `static-assets`, Sessionize and Notist data only update on deploy.
-   Add a scheduled rebuild (Cloudflare cron trigger + deploy hook, or a GitHub Actions schedule).
+3. **Daily refresh (Sessionize/Notist).** `.github/workflows/scheduled-rebuild.yml` POSTs a Workers Builds deploy
+   hook daily at 11:17 UTC. To activate: create a deploy hook for `main` (Worker → Settings → Build →
+   Deploy Hooks) and save its URL as the `CLOUDFLARE_DEPLOY_HOOK` repository secret. GitHub only runs
+   scheduled workflows from the default branch, so it starts working once this is on `main`.
 4. **Deploy pipeline (Workers Builds).** Worker `jmeiss-me-website` is connected to the repo with
    preview builds on. Current settings (dashboard → Worker → Settings → Builds):
    - Production (`main`): build `npm run build:vinext`, deploy `npm run deploy:vinext -- --skip-build`,

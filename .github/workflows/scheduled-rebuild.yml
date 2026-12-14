@@ -1,0 +1,36 @@
+name: Scheduled rebuild
+
+# The site is prerendered, so Sessionize and Notist data only refresh when it
+# is rebuilt. This pings a Cloudflare Workers Builds deploy hook once a day.
+#
+# Setup (once):
+#   1. Cloudflare dashboard -> Worker `jmeiss-me-website` -> Settings -> Build
+#      -> Deploy Hooks -> create a hook for branch `main`, copy the URL.
+#   2. GitHub repo -> Settings -> Secrets and variables -> Actions -> New
+#      repository secret named CLOUDFLARE_DEPLOY_HOOK with that URL.
+#
+# Note: GitHub only runs `schedule` triggers from the default branch, so this
+# does nothing until it is on `main`. Use "Run workflow" to test it manually.
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # daily, 11:17 UTC (05:17 CST)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Cloudflare build
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::CLOUDFLARE_DEPLOY_HOOK secret is not set"
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 30 -X POST "$HOOK"
+          echo
