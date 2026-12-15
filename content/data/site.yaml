@@ -8,7 +8,7 @@
 # and /about page (metadata fields like `description` stay plain text).
 
 title: "Jeremy Meiss"
-description: "Jeremy Meiss: conference speaker, DevRel and DevEx person, technical architect, and coffee nerd in Kansas City."
+description: "Jeremy Meiss: international conference speaker, DevRel and DevEx leader, technical architect, and coffee nerd in Kansas City."
 url: "https://jmeiss.me"
 rssPath: "/index.xml"
 copyright: "2016-27 Jeremy Meiss. All rights reserved."
