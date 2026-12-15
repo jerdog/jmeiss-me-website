@@ -20,7 +20,7 @@ import { drinkingFromNow, now, readingFromNow } from "@/content/now";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Jeremy Meiss — DevRel & DevEx leader, international speaker, KC-based, ADHD-fueled technologist.",
+    "About Jeremy Meiss: DevRel & DevEx leader, international speaker, KC-based, ADHD-fueled technologist.",
   alternates: {
     canonical: "/about",
   },
@@ -76,8 +76,8 @@ export default function AboutPage() {
           <div className="page-col-7">
             <Tape rotation={-3}>about</Tape>
             <h1 className="page-title-tight">
-              over three decades in tech. still genuinely{" "}
-              <span className="page-title-emphasis">likes</span> it.
+              30-some years in tech, and i still{" "}
+              <span className="page-title-emphasis">like</span> it.
             </h1>
             <p className="page-lede">
               <InlineMarkdown>{person.longBio}</InlineMarkdown>
@@ -113,7 +113,7 @@ export default function AboutPage() {
       </Container>
 
       <Container className="page-pad-footer">
-        <h2 className="section-title">say hi.</h2>
+        <h2 className="section-title">say hi</h2>
         <SocialGrid socials={socials} />
       </Container>
     </BPaper>

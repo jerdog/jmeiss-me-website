@@ -58,8 +58,8 @@ export function BadgeWall({ badges, profileUrl, pageOrigin }: BadgeWallProps) {
     <div className="panel-box badge-wall">
       <div className="panel-heading badge-wall__header">
         <div>
-          <h2 className="panel-title">credentials.</h2>
-          <span className="hand-note">— verified on Credly</span>
+          <h2 className="panel-title">credentials</h2>
+          <span className="hand-note">verified on Credly</span>
         </div>
         {profileUrl ? (
           <a

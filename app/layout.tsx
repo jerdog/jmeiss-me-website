@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Inter, Caveat, JetBrains_Mono } from "next/font/google";
+import { Young_Serif, IBM_Plex_Sans, Kalam, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -7,28 +7,29 @@ import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { ScrollToTopOnNavigate } from "@/components/layout/ScrollToTopOnNavigate";
 import { siteConfig } from "@/content/site";
 
-const dmSerifDisplay = DM_Serif_Display({
+const youngSerif = Young_Serif({
   subsets: ["latin"],
   weight: ["400"],
   display: "swap",
   variable: "--font-display",
 });
 
-const inter = Inter({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-body",
 });
 
-const caveat = Caveat({
+const kalam = Kalam({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "700"],
   display: "swap",
   variable: "--font-hand",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-mono",
 });
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s — ${siteConfig.title}`,
+    template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.description,
   authors: [{ name: siteConfig.person.name, url: siteConfig.url }],
@@ -86,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${dmSerifDisplay.variable} ${inter.variable} ${caveat.variable} ${jetbrainsMono.variable}`}
+      className={`${youngSerif.variable} ${plexSans.variable} ${kalam.variable} ${plexMono.variable}`}
     >
       <body
         className="body-shell"

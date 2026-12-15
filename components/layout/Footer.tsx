@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <div>
-          <div className="footer__thanks">thanks for reading.</div>
+          <div className="footer__thanks">thanks for stopping by.</div>
           <p className="footer__copyright">&copy;{siteConfig.copyright}</p>
         </div>
 

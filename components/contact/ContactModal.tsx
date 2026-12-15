@@ -46,8 +46,8 @@ function loadTurnstile(): Promise<TurnstileApi> {
 
 const ERROR_COPY: Record<string, string> = {
   verification: "The spam check didn't pass. Please try again.",
-  invalid: "Something in the form isn't valid. Please check it and try again.",
-  send: "Your message couldn't be sent right now. Please try again in a bit.",
+  invalid: "Something in the form looks off. Check it and try again.",
+  send: "That didn't send. Try again in a bit.",
 };
 
 interface Props {
@@ -189,7 +189,7 @@ export default function ContactModal({ initialTopic, siteKey, onClose }: Props) 
             <h3 ref={successRef} tabIndex={-1} className="contact-modal__success-title">
               Thanks. It&apos;s on its way.
             </h3>
-            <p>I&apos;ll reply to the email address you gave. You can close this now.</p>
+            <p>I&apos;ll reply to the email you gave me.</p>
             <button type="button" onClick={onClose} className="btn-primary">
               Close
             </button>

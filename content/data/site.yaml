@@ -8,7 +8,7 @@
 # and /about page (metadata fields like `description` stay plain text).
 
 title: "Jeremy Meiss"
-description: "Personal website of Jeremy Meiss — International speaker, DevRel & DevEx leader, Technical Architect, and lover of coffee."
+description: "Jeremy Meiss: international conference speaker, DevRel and DevEx leader, technical architect, and coffee nerd in Kansas City."
 url: "https://jmeiss.me"
 rssPath: "/index.xml"
 copyright: "2016-27 Jeremy Meiss. All rights reserved."
@@ -50,14 +50,15 @@ person:
   location: "Kansas City, MO"
   tagline: "Technical Architect, DevRel & DevEx leader. Coffee evangelist. ADHD-fueled technologist."
   blurb: >-
-    Over 3 decades of passion for technology, coffee, and building developer communities.
+    30-some years in tech, a lot of coffee, and a soft spot for developer communities.
   longBio: >-
-    I am a Technical Solution Architect, DevEx / DevRel Leader, and International Speaker with
-    over three decades of versatile experience in the tech industry. I am a committed
-    advocate for open-source software and tools, with a deep passion for developer
-    relations, community, and the developer experience. Beyond my professional
-    pursuits, I am a proud father of adults, extremely passionate about coffee, travel,
-    hiking, camping, and the mountains, and love exploring new technologies.
+    I'm a technical solution architect at WWT, and I spent a good chunk of my career in
+    DevRel and DevEx, which is still how I think about most things. I've been in tech for
+    30+ years (it started with BASIC on an Atari 600XL and BBSes before I was 13). I care
+    a lot about open source, community, and making developers' days less annoying. Away
+    from the keyboard I'm a dad of adults, I will talk about coffee for too long, and I'm
+    happiest hiking or camping somewhere with mountains. I also travel to speak at
+    conferences, usually with a few tangents.
   email: "jeremy.meiss@gmail.com"
   resumeHref: "/files/JeremyMeissResume-2026.pdf"
   avatar: "/images/author/jeremy-meiss.jpg"

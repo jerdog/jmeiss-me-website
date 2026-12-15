@@ -15,7 +15,7 @@ export function NowPanel({ now, variant = "panel" }: NowPanelProps) {
       <div className="now-panel--wide">
         <div className="now-panel__header-wide">
           <p className="now-panel__title-wide">
-            /now <span className="now-panel__subtitle-wide">— what i&apos;m actually doing</span>
+            /now <span className="now-panel__subtitle-wide">what i&apos;m up to</span>
           </p>
           <p className="now-panel__meta-wide">Updated: {now.updated}</p>
         </div>

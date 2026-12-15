@@ -31,8 +31,8 @@ export default function NowPage() {
             /now
             <NewTabHint />
           </a>{" "}
-          page in the spirit of Derek Sivers — what I&apos;m focusing on at this point in life.
-          Updated whenever it shifts. Or when the pack of rabid 🐿️ goes into hibernation.
+          page, in the spirit of Derek Sivers: what I&apos;m focused on at this point in life.
+          I update it when things change, or when the pack of rabid 🐿️ settles down.
         </p>
       </Container>
 

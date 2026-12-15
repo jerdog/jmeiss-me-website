@@ -14,7 +14,7 @@ import { fetchNotistPastTalks } from "@/lib/notist";
 export const metadata: Metadata = {
   title: "Speaking",
   description:
-    "Keynotes, conference talks, panels, and podcasts on Emerging Technologies, DevOps, AI, Developer Relations, Developer Experience, community, and more.",
+    "Keynotes, conference talks, panels, and podcasts. Mostly DevOps, AI, DevRel, DevEx, and community, with a few tangents.",
   alternates: {
     canonical: "/speaking",
   },
@@ -59,7 +59,7 @@ export default async function SpeakingPage() {
 
       <Container className="speaking-section">
         <div className="section-header">
-          <h2 className="section-title-inline">upcoming events.</h2>
+          <h2 className="section-title-inline">upcoming events</h2>
           {upcomingRows.length > 0 ? (
             <span className="section-note">
               {upcomingRows.length} on the calendar
@@ -80,8 +80,8 @@ export default async function SpeakingPage() {
       {talks.length > 0 ? (
         <Container className="page-pad-section">
           <div className="section-header">
-            <h2 className="section-title-inline">more dates.</h2>
-            <span className="section-note">{talks.length} in the catalog</span>
+            <h2 className="section-title-inline">other dates</h2>
+            <span className="section-note">{talks.length} more</span>
           </div>
           <div className="speaking-grid">
             {talks.map((t) => (
@@ -98,7 +98,7 @@ export default async function SpeakingPage() {
       ) : null}
 
       <Container className="page-pad-footer">
-        <h2 className="section-title">topics i&apos;ll happily talk about.</h2>
+        <h2 className="section-title">stuff i&apos;ll happily talk about</h2>
         <TopicChips topics={topics} />
       </Container>
     </BPaper>

@@ -49,11 +49,11 @@ export function PostsIndexClient({ posts, tags }: PostsIndexClientProps) {
           </span>
         </h1>
         <p className="posts-index__lede">
-          mostly devrel & devex, with regular detours into metrics, community, and the parts of
-          leadership nobody wants to write about.
+          mostly devrel and devex, plus detours into metrics, community, coffee, and the
+          occasional rant.
         </p>
 
-        <div className="posts-index__filters" role="group" aria-label="Filter essays by tag">
+        <div className="posts-index__filters" role="group" aria-label="Filter writing by tag">
           {allTags.map((tag) => {
             const isActive = active === tag;
             return (
@@ -62,7 +62,7 @@ export function PostsIndexClient({ posts, tags }: PostsIndexClientProps) {
                 type="button"
                 onClick={() => setActive(tag)}
                 aria-pressed={isActive}
-                aria-label={tag === "all" ? "Show all essays" : `Filter by ${tag}`}
+                aria-label={tag === "all" ? "Show all writing" : `Filter by ${tag}`}
                 className={cn(
                   "filter-chip",
                   isActive ? "filter-chip--active" : "filter-chip--inactive",
@@ -83,9 +83,9 @@ export function PostsIndexClient({ posts, tags }: PostsIndexClientProps) {
 
       {filtered.length === 0 ? (
         <div className="posts-index__empty">
-          <p className="empty-state-title">No essays under #{active} yet.</p>
+          <p className="empty-state-title">Nothing tagged #{active} yet.</p>
           <button type="button" onClick={() => setActive("all")} className="btn-text-spaced">
-            ← back to all essays
+            ← back to everything
           </button>
         </div>
       ) : null}
