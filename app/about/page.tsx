@@ -20,7 +20,7 @@ import { drinkingFromNow, now, readingFromNow } from "@/content/now";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Jeremy Meiss: DevRel and DevEx person, conference speaker, Kansas City local, ADHD-fueled technologist.",
+    "About Jeremy Meiss: DevRel & DevEx leader, international speaker, KC-based, ADHD-fueled technologist.",
   alternates: {
     canonical: "/about",
   },
