@@ -306,6 +306,8 @@ npm run sync-badges
 
 This rewrites `content/data/badges.yaml` from the public Credly profile JSON. Commit the result after reviewing.
 
+A monthly GitHub Actions workflow (`.github/workflows/sync-badges.yml`) runs the same command and opens a PR when anything changed. It needs *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests* enabled, and like other scheduled workflows it only runs once it is on `main`.
+
 ### `content/data/talks.yaml` — `/speaking`
 
 Four blocks drive the page:
