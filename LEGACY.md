@@ -20,3 +20,8 @@ since `config/_default/module.toml` only mounts some `static/` folders), `wrangl
 
 Local build: `hugo mod npm pack && npm install && hugo --gc --minify -b https://legacy.jmeiss.me/`
 with Hugo extended 0.124.1 and Go installed.
+
+## Status
+Worker `jmeiss-me-legacy` is connected to this branch in Workers Builds (previews off, so other
+branches never build it). Until the custom domain `legacy.jmeiss.me` is attached, the site is
+reachable at the Worker's `workers.dev` URL shown in the build log.
