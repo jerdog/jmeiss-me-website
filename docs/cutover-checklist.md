@@ -11,7 +11,8 @@ Written 2026-12-14. Companion to `docs/cloudflare-migration.md` (how the build w
 | New site | Builds and deploys as **Previews** on Cloudflare (branch `cloudflare-migration-2`); `npm run smoke` passes 31/31 there |
 | Worker `jmeiss-me-website` | Production trigger = `main`; no custom domain; its `workers.dev` address serves a "Hello world" placeholder |
 | `legacy.jmeiss.me` | **Live** on Worker `jmeiss-me-legacy` (branch `legacy-hugo`, Hugo 0.124.1, `noindex`) |
-| PR #7 | Open, `claudeDesignRedo` -> `main`; does not yet contain the Cloudflare work (that is on `cloudflare-migration-2`) |
+| PR #8 | Open, `cloudflare-migration-2` -> `main`: the cutover PR, with the redesign and all the Cloudflare work. Checks pass. |
+| PR #7 | Superseded and closed: `claudeDesignRedo` is fully contained in `cloudflare-migration-2`, so #8 includes everything in it |
 | Email | Cloudflare Email Routing (MX/SPF on the apex); unaffected by the switch |
 | `www.jmeiss.me` | No DNS record today |
 
@@ -38,16 +39,15 @@ Written 2026-12-14. Companion to `docs/cloudflare-migration.md` (how the build w
 - [ ] Last content pass: `content/data/now.yaml` `updated`, upcoming talks (`talks.yaml` or Sessionize),
       anything you want to change in `site.yaml`. The chili post is still `draft: true`.
 - [ ] Decide `www.jmeiss.me`: leave unset, or add a Custom Domain plus a redirect to the apex (step 2.4).
-- [ ] Decide the merge style for PR #7 (merge commit keeps history; squash loses the migration trail).
+- [ ] Decide the merge style for PR #8 (merge commit keeps history; squash loses the migration trail).
 
 ## Phase 1: merge (no visible change if you chose A)
 
-1. [ ] Put the Cloudflare work on the PR branch (fast-forward, no new commits):
-       `git push origin cloudflare-migration-2:claudeDesignRedo`. Re-check it is a fast-forward first:
-       `git merge-base --is-ancestor origin/claudeDesignRedo origin/cloudflare-migration-2`.
-2. [ ] Update the PR #7 description (it predates Cloudflare). Wait for checks: `content-a11y`, `check-links`,
-       Netlify deploy preview.
-3. [ ] **Merge PR #7 into `main`.**
+1. [x] ~~Put the Cloudflare work on the PR branch.~~ Not needed: PR #8 is opened directly from
+       `cloudflare-migration-2` into `main`, and PR #7 (`claudeDesignRedo`) was closed as superseded.
+2. [x] PR #8 has an up-to-date description. Re-check that its checks are green before merging:
+       `content-a11y`, `check-links`, and the Workers Builds preview (`gh pr checks 8`).
+3. [ ] **Merge PR #8 into `main`.**
 4. [ ] **Watch the Workers Builds production build** for `main`. Expected log lines: `Executing user deploy command:
        npm run deploy:vinext -- --skip-build`, `[cf-deploy] production deploy`, then a successful upload.
 5. [ ] **Verify production before DNS:** `npm run smoke -- https://jmeiss-me-website.jerdog.workers.dev`
