@@ -76,6 +76,20 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Old Hugo feed URLs (per-tag and per-section RSS) -> the main feed. Feed readers
+      // cannot follow a redirect to an HTML page, so these must land on the feed itself.
+      {
+        source: "/:section(posts|tags|categories|notes|search)/index.xml",
+        destination: "/index.xml",
+        permanent: true,
+      },
+      { source: "/tags/:tag/index.xml", destination: "/index.xml", permanent: true },
+      // Old Hugo section index pages that have no counterpart here.
+      { source: "/:section(tags|categories|notes|search)", destination: "/posts", permanent: true },
+      // Tags renamed when tags were consolidated; old Hugo tag URLs keep working.
+      { source: "/tags/developer-experience", destination: "/tags/devex", permanent: true },
+      { source: "/tags/developer-relations", destination: "/tags/devrel", permanent: true },
+      { source: "/tags/software-development", destination: "/tags/development", permanent: true },
       // Some inbound links use the singular /post/:slug
       {
         source: "/post/:slug",

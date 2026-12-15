@@ -9,6 +9,7 @@ import { RelatedPosts } from "@/components/post/RelatedPosts";
 import { MDXContent } from "@/components/post/MDXContent";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/posts";
+import { orNotFound } from "@/lib/or-not-found";
 import { extractToc } from "@/lib/mdx";
 import { siteConfig } from "@/content/site";
 
@@ -23,7 +24,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await orNotFound(() => getPostBySlug(slug));
   if (!post) return {};
 
   const url = `${siteConfig.url}/posts/${post.urlSlug}`;
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await orNotFound(() => getPostBySlug(slug));
   if (!post) notFound();
 
   const related = await getRelatedPosts(post.urlSlug, 3);

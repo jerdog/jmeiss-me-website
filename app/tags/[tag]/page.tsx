@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/Container";
 import { Tape } from "@/components/surfaces/Tape";
 import { PostCard } from "@/components/posts/PostCard";
 import { getAllTags, getPostsByTag, tagFromSlug, tagToSlug } from "@/lib/posts";
+import { orNotFound } from "@/lib/or-not-found";
 
 interface PageProps {
   params: Promise<{ tag: string }>;
@@ -18,7 +19,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tag } = await params;
-  const canonical = (await tagFromSlug(tag)) ?? tag;
+  const canonical = (await orNotFound(() => tagFromSlug(tag))) ?? tag;
   return {
     title: `#${canonical}`,
     description: `Essays tagged #${canonical} on jmeiss.me.`,
@@ -30,9 +31,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function TagArchivePage({ params }: PageProps) {
   const { tag } = await params;
-  const canonical = await tagFromSlug(tag);
+  const canonical = await orNotFound(() => tagFromSlug(tag));
   if (!canonical) notFound();
-  const posts = await getPostsByTag(canonical);
+  const posts = await orNotFound(() => getPostsByTag(canonical));
   if (posts.length === 0) notFound();
 
   return (

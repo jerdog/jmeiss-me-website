@@ -344,6 +344,19 @@ async function readPostFile(filePath: string): Promise<Post> {
   };
 }
 
+/**
+ * Thrown when the posts folder cannot be read. That happens on Cloudflare Workers, which have
+ * no filesystem at request time (every valid page is prerendered at build time instead).
+ * Dynamic routes use this to answer "no such page" for unknown slugs; during a build the folder
+ * exists, so any other failure still fails the build loudly.
+ */
+export class PostsUnavailableError extends Error {
+  constructor() {
+    super("content/posts is not readable in this runtime");
+    this.name = "PostsUnavailableError";
+  }
+}
+
 let cache: Promise<Post[]> | null = null;
 
 async function readAllPosts(): Promise<Post[]> {
@@ -351,7 +364,11 @@ async function readAllPosts(): Promise<Post[]> {
   if (process.env.NODE_ENV !== "development" && cache) return cache;
 
   const load = (async () => {
-    const entries = await fs.readdir(POSTS_DIR, { withFileTypes: true });
+    const entries = await fs
+      .readdir(POSTS_DIR, { withFileTypes: true })
+      .catch((error: NodeJS.ErrnoException) => {
+        throw error.code === "ENOENT" ? new PostsUnavailableError() : error;
+      });
     const files = entries
       .filter((e) => e.isFile() && /\.mdx?$/.test(e.name) && !e.name.startsWith("_"))
       .map((e) => path.join(POSTS_DIR, e.name));
