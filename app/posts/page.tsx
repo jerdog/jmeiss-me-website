@@ -7,7 +7,7 @@ import { getAllPosts, getAllTags } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Writing on DevRel, DevEx, community, coffee, and the occasional rant.",
+    "Writings on Developer Relations, Developer Experience, community, leadership, and the work that makes developer-facing teams effective.",
   alternates: {
     canonical: "/posts",
   },
