@@ -134,11 +134,16 @@ export default function ContactModal({ initialTopic, siteKey, onClose }: Props) 
           turnstileToken: token,
         }),
       });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        code?: string;
+      };
       if (res.ok && body.ok) {
         setStatus("sent");
         return;
       }
+      if (body.code) console.error("[contact] send failed:", body.code);
       setError(ERROR_COPY[body.error ?? ""] ?? ERROR_COPY.send);
     } catch {
       setError(ERROR_COPY.send);

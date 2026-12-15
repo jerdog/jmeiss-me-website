@@ -77,8 +77,9 @@ export async function POST(request: Request): Promise<Response> {
     await env.EMAIL.send(buildContactEmail(payload, route));
   } catch (err) {
     const code = err instanceof Error && "code" in err ? String(err.code) : "unknown";
-    console.error("[contact] send failed", code);
-    return json({ ok: false, error: "send" }, 502);
+    console.error("[contact] send failed", code, err instanceof Error ? err.message : "");
+    // The code (e.g. E_SENDER_NOT_VERIFIED) is a fixed enum string, safe to expose for debugging.
+    return json({ ok: false, error: "send", code }, 502);
   }
   return json({ ok: true }, 200);
 }
