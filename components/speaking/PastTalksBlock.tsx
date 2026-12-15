@@ -20,7 +20,7 @@ export function PastTalksBlock({ talks, portfolioUrl }: PastTalksBlockProps) {
   return (
     <section className="past-talks">
       <div className="past-talks__header">
-        <h2 className="panel-title">past talks.</h2>
+        <h2 className="panel-title">past talks</h2>
         <a
           href={portfolioUrl}
           className="btn-secondary"

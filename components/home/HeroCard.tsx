@@ -14,15 +14,15 @@ export function HeroCard() {
         hello
       </Tape>
       <Tape rotation={4} color="highlight" className="hero-card__tape-right">
-        personal website
+        pull up a chair
       </Tape>
 
       {byline ? <p className="hero-card__byline">{byline}</p> : null}
 
       <h1 className="hero-card__title">
-        hi, i&apos;m jeremy.{" "}
+        hi, i&apos;m jeremy. grab a{" "}
         <span className="hero-card__underline-wrap">
-          welcome
+          coffee
           <svg
             aria-hidden
             width="100%"
@@ -58,7 +58,7 @@ export function HeroCard() {
           about me
         </Link>
         <span className="hand-accent reduced-motion-flat ml-1" style={{ transform: "rotate(-2deg)" }}>
-          ← start here
+          ← or just poke around
         </span>
       </div>
     </Card>

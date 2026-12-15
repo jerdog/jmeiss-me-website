@@ -12,7 +12,7 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
 
   return (
     <section className="related-posts">
-      <h2 className="related-posts__title">keep reading.</h2>
+      <h2 className="related-posts__title">more to read</h2>
       <div className="related-posts__grid">
         {posts.map((p) => (
           <Link key={p.urlSlug} href={`/posts/${p.urlSlug}`} className="block h-full">

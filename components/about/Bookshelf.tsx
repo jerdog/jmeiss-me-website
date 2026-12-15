@@ -9,7 +9,7 @@ export function Bookshelf({ text }: BookshelfProps) {
     <div className="panel-box">
       <div className="panel-heading">
         <h2 className="panel-title">the shelf</h2>
-        <span className="hand-note">— what i&apos;m reading</span>
+        <span className="hand-note">what i&apos;m reading</span>
       </div>
 
       {text ? (
@@ -18,7 +18,7 @@ export function Bookshelf({ text }: BookshelfProps) {
         </p>
       ) : (
         <p className="empty-state-body-spaced">
-          Bookshelf currently empty — Jeremy will post titles here as the reading list fills out.
+          Nothing on the shelf right now. Check back later.
         </p>
       )}
     </div>

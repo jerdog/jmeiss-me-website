@@ -42,7 +42,7 @@ const accentClass: Record<FeedItem["accent"], string> = {
   ink: "feed-card__kind--ink",
 };
 
-const CTA_LABEL = "Check it out";
+const CTA_LABEL = { WRITING: "Read it", TALK: "Take a look", COFFEE: "Take a look" } as const;
 
 function talkFeedItem(talk: FeedTalk): FeedItem {
   return {
@@ -54,7 +54,7 @@ function talkFeedItem(talk: FeedTalk): FeedItem {
     accent: "ink",
     href: talk.href,
     talkTiming: talk.timing,
-    ctaLabel: CTA_LABEL,
+    ctaLabel: CTA_LABEL.TALK,
   };
 }
 
@@ -67,7 +67,7 @@ function coffeeFeedItem(feed: FeedCoffeeCard): FeedItem {
     variant: "card",
     accent: "warm",
     href: feed.href,
-    ctaLabel: CTA_LABEL,
+    ctaLabel: CTA_LABEL.COFFEE,
   };
 }
 
@@ -85,7 +85,7 @@ export function FeedStrip({ posts, feedTalk, feedCoffee }: FeedStripProps) {
             variant: "card" as const,
             accent: "accent" as const,
             href: `/posts/${newest[0].urlSlug}`,
-            ctaLabel: CTA_LABEL,
+            ctaLabel: CTA_LABEL.WRITING,
           },
         ]
       : []),
@@ -101,7 +101,7 @@ export function FeedStrip({ posts, feedTalk, feedCoffee }: FeedStripProps) {
             variant: "card" as const,
             accent: "accent" as const,
             href: `/posts/${newest[1].urlSlug}`,
-            ctaLabel: CTA_LABEL,
+            ctaLabel: CTA_LABEL.WRITING,
           },
         ]
       : []),
@@ -110,8 +110,8 @@ export function FeedStrip({ posts, feedTalk, feedCoffee }: FeedStripProps) {
   return (
     <section className="feed-strip">
       <div className="section-heading-row">
-        <h2 className="section-heading">the feed.</h2>
-        <span className="feed-strip__note">— writing, talks, coffee, repeat.</span>
+        <h2 className="section-heading">what&apos;s new</h2>
+        <span className="feed-strip__note">writing, talks, coffee, repeat.</span>
       </div>
       <div className="feed-strip__grid">
         {items.map((c) => (

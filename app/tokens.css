@@ -29,10 +29,10 @@
   --color-highlight: #cfe4fb;
 
   /* Fonts (variables wired by next/font in app/layout.tsx) */
-  --font-display: var(--font-display, "DM Serif Display", "Playfair Display", Georgia, serif);
-  --font-body: var(--font-body, "Inter", -apple-system, sans-serif);
-  --font-hand: var(--font-hand, "Caveat", "Patrick Hand", cursive);
-  --font-mono: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  --font-display: var(--font-display, "Young Serif", Georgia, serif);
+  --font-body: var(--font-body, "IBM Plex Sans", -apple-system, sans-serif);
+  --font-hand: var(--font-hand, "Kalam", cursive);
+  --font-mono: var(--font-mono, "IBM Plex Mono", ui-monospace, monospace);
 }
 
 /* Hand-authored CSS (e.g. `.prose-mdx` in content.css) uses var(--color-*)

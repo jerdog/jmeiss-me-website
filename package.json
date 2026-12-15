@@ -2,7 +2,7 @@
   "name": "jmeiss-personal-website",
   "version": "2.0.0",
   "private": true,
-  "description": "Personal website of Jeremy Meiss — DevRel & DevEx leader.",
+  "description": "Personal website of Jeremy Meiss. DevRel and DevEx person.",
   "scripts": {
     "dev": "next dev",
     "build": "next build && pagefind --site .next/server/app --output-path public/pagefind",

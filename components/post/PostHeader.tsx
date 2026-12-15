@@ -20,7 +20,7 @@ export function PostHeader({ post, number }: PostHeaderProps) {
     <Card variant="card" shadow="ink" className="post-header">
       {number !== undefined ? (
         <Tape rotation={-3} color="warm" textColor="paper" className="post-header__tape">
-          essay № {number}
+          post #{number}
         </Tape>
       ) : null}
 
@@ -49,7 +49,7 @@ export function PostHeader({ post, number }: PostHeaderProps) {
           {byline ? <p className="post-header__role">{byline}</p> : null}
         </div>
         <span className="post-header__hint reduced-motion-flat" style={{ transform: "rotate(-2deg)" }}>
-          real take inside ↓
+          read on ↓
         </span>
       </div>
     </Card>

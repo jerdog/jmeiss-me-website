@@ -14,9 +14,9 @@ export function RecentEssays({ posts }: RecentEssaysProps) {
   return (
     <section className="recent-essays">
       <div className="section-heading-row-compact">
-        <h2 className="section-heading">recent essays.</h2>
+        <h2 className="section-heading">recent writing</h2>
         <Link href="/posts" className="btn-text">
-          see them all →
+          all of it →
         </Link>
       </div>
       <Card variant="card" shadow="ink-md" className="recent-essays__list">

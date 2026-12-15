@@ -57,7 +57,7 @@ export function DrinkingPanel({ snapshot, drinks }: DrinkingPanelProps) {
     <div className="panel-box">
       <div className="panel-heading">
         <h2 className="panel-title">what i&apos;m drinking</h2>
-        <span className="hand-note">— coffee, whiskey, and whatever else</span>
+        <span className="hand-note">coffee, whiskey, and whatever else</span>
       </div>
 
       {hasSnapshot ? (
@@ -88,7 +88,7 @@ export function DrinkingPanel({ snapshot, drinks }: DrinkingPanelProps) {
 
       {!hasSnapshot && !hasDrinks ? (
         <p className="empty-state-body-spaced">
-          Drinking notes will appear here — whatever&apos;s in the cup or the glass lately.
+          Nothing in the cup or the glass right now.
         </p>
       ) : null}
     </div>

@@ -1,6 +1,6 @@
 # jmeiss.me
 
-Personal website of Jeremy Meiss — DevRel & DevEx leader, international speaker, coffee evangelist.
+Personal website of Jeremy Meiss. DevRel and DevEx person, conference speaker, coffee evangelist.
 
 Built on **Next.js 16 (App Router)** with **TypeScript**, **MDX**, **Tailwind v4**, **Pagefind**, and deployed to **Cloudflare Workers** through [vinext](https://github.com/cloudflare/vinext) (the Next.js API on Vite). Migrated from Hugo in April 2026, and is now moving from Netlify to Cloudflare (cutover pending: `main` still builds the old Hugo site until this branch merges). The old Hugo build is kept on the `legacy-hugo` branch for `legacy.jmeiss.me`. See [`docs/cloudflare-migration.md`](docs/cloudflare-migration.md) for cutover status. Posts live as `.mdx` files in `content/posts/` and are rendered through a custom MDX pipeline so authors can drop in components like `<YouTube>`, `<Figure>`, `<Callout>`, and `<PullQuote>` alongside Markdown prose.
 
@@ -435,13 +435,13 @@ The site runs as a single Worker, `jmeiss-me-website`, defined in `cloudflare.co
 - **Bundle:** run `npm run build` and read the route table for current first-load JS sizes.
 - **Images:** AVIF/WebP via `next/image` (Cloudflare Images on Workers) with explicit `width`/`height` to keep CLS at 0; animated GIFs pass through unoptimized.
 - **Search:** Pagefind is split out — the search modal loads the index only when the user opens search (Cmd/Ctrl+K, `/`, or click).
-- **Fonts:** `next/font/google` with `display: swap` for DM Serif Display, Inter, Caveat, JetBrains Mono — all self-hosted at build time, no runtime Google fetch.
+- **Fonts:** `next/font/google` with `display: swap` for Young Serif, IBM Plex Sans, Kalam, IBM Plex Mono — all self-hosted at build time, no runtime Google fetch.
 
 ## SEO
 
 Every page sets:
 
-- `<title>` (templated `%s — Jeremy Meiss`) and `<meta name="description">`.
+- `<title>` (templated `%s | Jeremy Meiss`) and `<meta name="description">`.
 - Canonical `<link rel="canonical">` (Next infers from `metadataBase` + `alternates.canonical`).
 - Open Graph + Twitter `summary_large_image` cards. Posts use the `cover` image; the home page falls back to the site default.
 - JSON-LD: `BlogPosting` on each post, `WebSite` + `Person` on the home, `ProfilePage` on `/about`.

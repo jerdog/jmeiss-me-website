@@ -15,5 +15,5 @@ services:
     body: "Keynotes, panels, fireside chats. DevOps, DevRel, DevEx, community, ADHD-fueled tangents."
     href: "/speaking"
   - number: "03"
-    title: "Adhoc & Advisory"
-    body: "One-off consulting projects. Advisory services for early-stage teams or first-time DevRel leads."
+    title: "Ad hoc & advisory"
+    body: "One-off projects, or advice for early-stage teams and first-time DevRel leads."
