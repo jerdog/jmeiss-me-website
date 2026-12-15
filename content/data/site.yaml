@@ -13,6 +13,33 @@ url: "https://jmeiss.me"
 rssPath: "/index.xml"
 copyright: "2016-27 Jeremy Meiss. All rights reserved."
 
+# Header navigation. `external: true` opens in a new tab (with the sr-only hint).
+nav:
+  - label: home
+    href: /
+  - label: writing
+    href: /posts
+  - label: speaking
+    href: /speaking
+  - label: about + now
+    href: /about
+  - label: photos
+    href: "https://photos.jmeiss.me"
+    external: true
+
+# Contact form. Sender addresses must belong to a domain onboarded to
+# Cloudflare Email Sending; Email Routing forwards `to` on to the inbox.
+# The Turnstile site key is public; the secret is the Worker secret
+# TURNSTILE_SECRET_KEY (never commit it).
+contact:
+  turnstileSiteKey: "0x4AAAAAAGxTND6im--FTrNS"
+  general:
+    from: "contact@jmeiss.me"
+    to: "contact@jmeiss.me"
+  speaking:
+    from: "speaking@jmeiss.me"
+    to: "speaking@jmeiss.me"
+
 person:
   name: "Jeremy Meiss"
   handle: "jerdog"

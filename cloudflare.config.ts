@@ -13,6 +13,12 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+      // Contact form: Email Sending (domain jmeiss.me) + Turnstile verification.
+      // Set the secret with `wrangler secret put TURNSTILE_SECRET_KEY`.
+      EMAIL: bindings.sendEmail({
+        allowedSenderAddresses: ["speaking@jmeiss.me", "contact@jmeiss.me"],
+      }),
+      TURNSTILE_SECRET_KEY: bindings.secret(),
     },
   }),
 });

@@ -262,6 +262,69 @@
     @apply mt-1 line-clamp-2 text-sm text-ink-soft;
   }
 
+  /* ── Contact modal ───────────────────────────────────────────────── */
+
+  .contact-modal {
+    @apply fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none items-start justify-center overflow-y-auto border-0 bg-transparent p-4 sm:pt-16;
+  }
+
+  .contact-modal::backdrop {
+    @apply bg-ink/60;
+  }
+
+  .contact-modal__panel {
+    @apply relative z-10 w-full max-w-xl border border-ink bg-paper hard-shadow-ink;
+  }
+
+  .contact-modal__header {
+    @apply flex items-center justify-between gap-3 border-b border-ink px-5 py-3;
+  }
+
+  .contact-modal__title {
+    @apply font-display text-2xl leading-tight text-ink;
+  }
+
+  .contact-modal__body {
+    @apply flex flex-col items-start gap-4 px-5 py-5 text-ink;
+  }
+
+  .contact-modal__success-title {
+    @apply font-display text-xl text-ink outline-none;
+  }
+
+  .contact-field {
+    @apply flex w-full flex-col gap-1 font-body text-sm text-ink;
+  }
+
+  .contact-field input,
+  .contact-field textarea {
+    @apply w-full border border-ink bg-paper px-3 py-2 font-body text-base text-ink;
+  }
+
+  .contact-optional {
+    @apply text-muted;
+  }
+
+  .contact-check {
+    @apply flex items-center gap-2 font-body text-sm text-ink;
+  }
+
+  .contact-check input {
+    @apply h-5 w-5 accent-accent;
+  }
+
+  .contact-hp {
+    @apply absolute -left-[9999px] h-0 w-0 overflow-hidden;
+  }
+
+  .contact-turnstile {
+    @apply min-h-[65px];
+  }
+
+  .contact-error {
+    @apply text-sm text-warm;
+  }
+
   /* ── Footer ──────────────────────────────────────────────────────── */
 
   .footer {

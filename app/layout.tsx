@@ -103,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Nav />
+        <Nav items={siteConfig.nav} />
         <main id="main" data-pagefind-body>
           {children}
         </main>
