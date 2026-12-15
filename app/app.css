@@ -24,7 +24,9 @@
   }
 
   .page-pad-post-top {
-    @apply pt-6 pb-2;
+    /* pb-6: the essay tape pokes ~16px above the header card, so the back link needs
+       more than that much clearance or the rotated tape overlaps its text. */
+    @apply pt-6 pb-6;
   }
 
   .page-pad-post-body {
