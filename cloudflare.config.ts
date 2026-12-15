@@ -10,6 +10,12 @@ export default defineConfig({
       notFoundHandling: "none",
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
+    // Workers Logs + Tracing, kept in code so a deploy never turns them off.
+    // Personal-site traffic is low, so sample everything.
+    observability: {
+      logs: { enabled: true, invocationLogs: true, persist: true, headSamplingRate: 1 },
+      traces: { enabled: true, persist: true, headSamplingRate: 1 },
+    },
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
