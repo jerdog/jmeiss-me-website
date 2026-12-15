@@ -136,7 +136,7 @@ export default function SearchModal({ onClose }: SearchModalProps) {
   return (
     <dialog
       ref={dialogRef}
-      aria-label="Search posts"
+      aria-label="Search the writing"
       className="search-modal"
       onClick={(e) => {
         if (e.target === e.currentTarget) requestClose();
@@ -155,8 +155,8 @@ export default function SearchModal({ onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search posts…"
-            aria-label="Search posts"
+            placeholder="Search the writing…"
+            aria-label="Search the writing"
             aria-controls="search-results"
             autoComplete="off"
             spellCheck={false}
@@ -165,7 +165,7 @@ export default function SearchModal({ onClose }: SearchModalProps) {
           <button
             type="button"
             onClick={requestClose}
-            aria-label="Close search"
+            aria-label="Close search (Esc)"
             className="search-modal__close"
           >
             <span aria-hidden>Esc</span>
@@ -193,7 +193,7 @@ export default function SearchModal({ onClose }: SearchModalProps) {
             </p>
           ) : results.length === 0 ? (
             <p className="search-modal__message">
-              Type to search posts. <kbd>⌘K</kbd> opens, <kbd>Esc</kbd> closes.
+              Type to search the writing. <kbd>⌘K</kbd> opens, <kbd>Esc</kbd> closes.
             </p>
           ) : (
             <ul>

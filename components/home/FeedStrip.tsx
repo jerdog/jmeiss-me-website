@@ -24,7 +24,7 @@ interface FeedStripProps {
 }
 
 interface FeedItem {
-  kind: "POST" | "TALK" | "COFFEE";
+  kind: "WRITING" | "TALK" | "COFFEE";
   title: string;
   meta: string;
   rotate: number;
@@ -78,7 +78,7 @@ export function FeedStrip({ posts, feedTalk, feedCoffee }: FeedStripProps) {
     ...(newest[0]
       ? [
           {
-            kind: "POST" as const,
+            kind: "WRITING" as const,
             title: newest[0].title,
             meta: formatLongDate(newest[0].date),
             rotate: -1,
@@ -94,7 +94,7 @@ export function FeedStrip({ posts, feedTalk, feedCoffee }: FeedStripProps) {
     ...(newest[1]
       ? [
           {
-            kind: "POST" as const,
+            kind: "WRITING" as const,
             title: newest[1].title,
             meta: formatLongDate(newest[1].date),
             rotate: 0.8,
@@ -111,7 +111,7 @@ export function FeedStrip({ posts, feedTalk, feedCoffee }: FeedStripProps) {
     <section className="feed-strip">
       <div className="section-heading-row">
         <h2 className="section-heading">the feed.</h2>
-        <span className="feed-strip__note">— posts, talks, coffee, repeat.</span>
+        <span className="feed-strip__note">— writing, talks, coffee, repeat.</span>
       </div>
       <div className="feed-strip__grid">
         {items.map((c) => (
