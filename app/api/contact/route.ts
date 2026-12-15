@@ -78,8 +78,10 @@ export async function POST(request: Request): Promise<Response> {
   } catch (err) {
     const code = err instanceof Error && "code" in err ? String(err.code) : "unknown";
     console.error("[contact] send failed", code, err instanceof Error ? err.message : "");
-    // The code (e.g. E_SENDER_NOT_VERIFIED) is a fixed enum string, safe to expose for debugging.
-    return json({ ok: false, error: "send", code }, 502);
+    // TEMPORARY debugging aid: expose only well-formed Email Sending codes
+    // (e.g. E_SENDER_NOT_VERIFIED), never message text. Remove once sending is verified.
+    const safeCode = /^E_[A-Z_]{3,40}$/.test(code) ? code : undefined;
+    return json({ ok: false, error: "send", code: safeCode }, 502);
   }
   return json({ ok: true }, 200);
 }
