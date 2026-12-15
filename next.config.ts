@@ -28,10 +28,8 @@ const nextConfig: NextConfig = {
   },
   // Security headers applied to every Next.js-rendered route.
   //
-  // We also set these in `netlify.toml`, but Netlify's [[headers]] block only
-  // covers static assets — the @netlify/plugin-nextjs runtime that serves
-  // /, /posts/<slug>, /index.xml, etc. ignores them. Setting headers here
-  // routes them through Next.js itself so dynamic pages get the full set.
+  // Set here (not in a host-specific file) so the Next.js build and the vinext
+  // build on Cloudflare Workers both send the full set on every route.
   async headers() {
     const securityHeaders = [
       {
