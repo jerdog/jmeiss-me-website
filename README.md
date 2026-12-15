@@ -2,7 +2,7 @@
 
 Personal website of Jeremy Meiss — DevRel & DevEx leader, international speaker, coffee evangelist.
 
-Built on **Next.js 16 (App Router)** with **TypeScript**, **MDX**, **Tailwind v4**, **Pagefind**, and deployed to **Cloudflare Workers** through [vinext](https://github.com/cloudflare/vinext) (the Next.js API on Vite). Migrated from Hugo in April 2026, and is now moving from Netlify to Cloudflare (cutover pending: `main` still builds the old Hugo site until this branch merges). The old Hugo build is kept on the `legacy-hugo` branch for `legacy.jmeiss.me`. See [`docs/cloudflare-migration.md`](docs/cloudflare-migration.md) for cutover status. Posts live as `.mdx` files in `content/posts/` and are rendered through a custom MDX pipeline so authors can drop in components like `<YouTube>`, `<Figure>`, `<Callout>`, and `<PullQuote>` alongside Markdown prose.
+Built on **Next.js 16 (App Router)** with **TypeScript**, **MDX**, **Tailwind v4**, **Pagefind**, and deployed to **Cloudflare Workers** through [vinext](https://github.com/cloudflare/vinext) (the Next.js API on Vite). Migrated from Hugo in April 2026, then from Netlify to Cloudflare Workers in December 2026. The old Hugo build is kept on the `legacy-hugo` branch for `legacy.jmeiss.me`. See [`docs/cloudflare-migration.md`](docs/cloudflare-migration.md) for cutover status. Posts live as `.mdx` files in `content/posts/` and are rendered through a custom MDX pipeline so authors can drop in components like `<YouTube>`, `<Figure>`, `<Callout>`, and `<PullQuote>` alongside Markdown prose.
 
 ## Quick start
 
@@ -103,7 +103,6 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 ├── next.config.ts             # MDX wiring, image formats (avif/webp), redirects
 ├── cloudflare.config.ts       # Worker definition (name, assets, Images binding)
 ├── vite.config.ts             # vinext/Vite build for Workers (+ YAML plugin)
-├── netlify.toml               # Legacy Netlify config — removed after the cutover
 ├── .github/workflows/         # accessibility, check-links, scheduled-rebuild
 ├── postcss.config.mjs         # Tailwind v4 PostCSS plugin
 └── tsconfig.json
@@ -214,7 +213,7 @@ npm run build               # Full production build + Pagefind index
 
 Then either:
 
-- **Push the branch.** Cloudflare Workers Builds deploys a preview at `https://<branch>-jmeiss-me-website.jerdog.workers.dev`. Open the PR, review, merge to `main`. Production deploys from `main` once the cutover merges (until then `main` still builds Hugo).
+- **Push the branch.** Cloudflare Workers Builds deploys a preview at `https://<branch>-jmeiss-me-website.jerdog.workers.dev`. Open the PR, review, merge to `main`. Production deploys from `main`.
 - **Merge to main directly** for small typo fixes / quick edits if you want to skip the preview.
 
 To publish a draft, flip `draft: false` (or remove the field) in the post's frontmatter and push.
@@ -425,9 +424,11 @@ The site runs as a single Worker, `jmeiss-me-website`, defined in `cloudflare.co
 
 **Headers.** Security headers (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `X-Frame-Options`) are applied by the Worker; verify them in the preview after changing anything. CSP is intentionally not set: post bodies embed YouTube, X, and Imgur, and the maintenance cost outweighs the benefit for a personal blog.
 
-**Cutover.** The step-by-step plan for switching `jmeiss.me` from Hugo on Netlify to this site is in [`docs/cutover-checklist.md`](docs/cutover-checklist.md). Run `npm run smoke -- <url>` against a preview (or the new production URL) before and after each DNS change.
+**Cutover history.** `jmeiss.me` moved from Hugo on Netlify to this site on 2026-12-15; the plan and results are in [`docs/cutover-checklist.md`](docs/cutover-checklist.md). Run `npm run smoke -- <url>` against a preview or production after risky changes.
 
-**Legacy and cleanup.** `legacy.jmeiss.me` serves the old Hugo build from the `legacy-hugo` branch as a `noindex` safety net (see `LEGACY.md` there). After the cutover, remove `netlify.toml`, `@netlify/plugin-nextjs` and the webpack `yaml-loader` rule.
+**Legacy.** `legacy.jmeiss.me` serves the old Hugo build from the `legacy-hugo` branch as a `noindex` safety net (see `LEGACY.md` there).
+
+**`yaml-loader` stays.** `npm run build` (Next.js) runs inside every Cloudflare build to produce the Pagefind index, and `next.config.ts` still needs `yaml-loader` to import `content/data/*.yaml` there. `vite.config.ts` has the equivalent for the vinext build.
 
 ## Performance
 
