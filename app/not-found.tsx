@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BPaper } from "@/components/surfaces/BPaper";
 import { Container } from "@/components/layout/Container";
 import { Tape } from "@/components/surfaces/Tape";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+};
 
 export default function NotFound() {
   return (

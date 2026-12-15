@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { createPortal } from "react-dom";
 
 const SearchModal = dynamic(() => import("./SearchModal"), { ssr: false });
 
@@ -40,7 +41,10 @@ export function SearchDialog() {
         <span className="search-trigger__kbd">⌘K</span>
       </button>
 
-      {open ? <SearchModal onClose={close} /> : null}
+      {/* Portal to <body>: below the md breakpoint the trigger's container is
+          display:none, and a modal <dialog> inside it opens invisibly while
+          still making #main inert (⌘/Ctrl+K on a narrow window). */}
+      {open ? createPortal(<SearchModal onClose={close} />, document.body) : null}
     </>
   );
 }

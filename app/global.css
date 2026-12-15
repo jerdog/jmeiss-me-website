@@ -104,12 +104,13 @@
     @apply inline-flex items-center rounded-full mt-3 bg-warm px-4 py-2 font-body text-sm font-medium text-paper transition-colors hover:opacity-90;
   }
 
+  /* min-h-6 = 24px: WCAG 2.2 SC 2.5.8 target size for standalone links */
   .btn-text {
-    @apply font-body text-sm text-accent underline underline-offset-4 hover:text-accent-deep;
+    @apply inline-flex min-h-6 items-center font-body text-sm text-accent underline underline-offset-4 hover:text-accent-deep;
   }
 
   .btn-text-spaced {
-    @apply mt-3 font-body text-sm text-accent underline underline-offset-4 hover:text-accent-deep;
+    @apply mt-3 inline-flex min-h-6 items-center font-body text-sm text-accent underline underline-offset-4 hover:text-accent-deep;
   }
 
   /* ── Empty states ──────────────────────────────────────────────────── */

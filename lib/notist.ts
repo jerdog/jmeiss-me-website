@@ -161,9 +161,15 @@ export async function fetchNotistPastTalks(feedUrl: string, limit: number): Prom
       next: { revalidate: 3600 },
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.warn(`[notist] ${feedUrl} responded ${res.status}; /speaking will show the fallback link.`);
+      return [];
+    }
     const json: unknown = await res.json();
     const rows = parseNotistProfileJson(json, limit);
+    if (rows.length === 0) {
+      console.warn(`[notist] ${feedUrl} returned no presentations; check the feed URL / JSON shape.`);
+    }
     const eventUrls = rows.map((r) => r.eventJsonUrl).filter((u): u is string => Boolean(u));
     const titlesByEventUrl = await resolveEventTitles(eventUrls);
     return rows.map((r) => ({
@@ -173,7 +179,11 @@ export async function fetchNotistPastTalks(feedUrl: string, limit: number): Prom
       href: r.href,
       conference: r.eventJsonUrl ? titlesByEventUrl.get(r.eventJsonUrl) ?? "" : "",
     }));
-  } catch {
+  } catch (err) {
+    // Typically a network or TLS failure (e.g. an expired certificate). Keep the build
+    // green, but say why the past-talks list is empty.
+    const cause = err instanceof Error && err.cause instanceof Error ? err.cause.message : String(err);
+    console.warn(`[notist] could not fetch ${feedUrl}: ${cause}`);
     return [];
   }
 }

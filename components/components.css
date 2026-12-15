@@ -6,6 +6,11 @@
 
   .bpaper {
     @apply relative bg-paper;
+    /* Next.js scrolls this wrapper to the top of the viewport after a client
+       navigation. The sticky Nav (~4.5rem) would otherwise cover the first
+       rows of the page (back link, essay tape). Offsetting by the nav height
+       lets the scroll land at 0 so nothing is hidden. */
+    scroll-margin-top: 5rem;
   }
 
   .bpaper__grain {
@@ -225,7 +230,8 @@
   }
 
   .search-modal__close {
-    @apply font-mono text-xs uppercase tracking-[0.12em] text-muted hover:text-ink;
+    /* 2.5.8: at least 24x24 CSS px */
+    @apply inline-flex min-h-6 min-w-6 items-center justify-center rounded px-2 font-mono text-xs uppercase tracking-[0.12em] text-muted hover:text-ink;
   }
 
   .search-modal__results {
