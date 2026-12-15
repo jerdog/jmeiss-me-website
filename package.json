@@ -23,7 +23,8 @@
     "deploy:vinext": "npm run prepare:static && node scripts/cf-deploy.mjs",
     "prebuild": "tsx scripts/generate-static-routes.ts --clean",
     "generate:static": "tsx scripts/generate-static-routes.ts",
-    "prepare:static": "npm run build && npm run generate:static"
+    "prepare:static": "npm run build && npm run generate:static",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
