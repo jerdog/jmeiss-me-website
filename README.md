@@ -1,6 +1,6 @@
 # jmeiss.me
 
-Personal website of Jeremy Meiss. DevRel and DevEx person, conference speaker, coffee evangelist.
+Personal website of Jeremy Meiss: DevRel & DevEx leader, international speaker, coffee evangelist.
 
 Built on **Next.js 16 (App Router)** with **TypeScript**, **MDX**, **Tailwind v4**, **Pagefind**, and deployed to **Cloudflare Workers** through [vinext](https://github.com/cloudflare/vinext) (the Next.js API on Vite). Migrated from Hugo in April 2026, and is now moving from Netlify to Cloudflare (cutover pending: `main` still builds the old Hugo site until this branch merges). The old Hugo build is kept on the `legacy-hugo` branch for `legacy.jmeiss.me`. See [`docs/cloudflare-migration.md`](docs/cloudflare-migration.md) for cutover status. Posts live as `.mdx` files in `content/posts/` and are rendered through a custom MDX pipeline so authors can drop in components like `<YouTube>`, `<Figure>`, `<Callout>`, and `<PullQuote>` alongside Markdown prose.
 
