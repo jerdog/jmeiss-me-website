@@ -60,6 +60,13 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
 7. **Cleanup after cutover.** Remove `netlify.toml`, `@netlify/plugin-nextjs`, and the webpack
    `yaml-loader` rule if Next is no longer used for builds.
 
+## Note: "conflicting remote Worker changes" aborts CI deploys
+If the Worker's dashboard config differs from `cloudflare.config.ts` (this happened with the placeholder Worker:
+different `compatibility_date`, no assets binding), `cf deploy` aborts in CI with "Aborting the upload operation
+because of conflicts". `vinext-cloudflare deploy` does not accept `--force`, so fix it once by hand:
+`npm run build:vinext && npx cf deploy --prebuilt --force`. Afterwards CI deploys pass. Keep settings such as
+observability in `cloudflare.config.ts`, not only in the dashboard, or this conflict returns.
+
 ## Notes
 - `vite.config.ts` has a small `yamlPlugin()` replacing the webpack `yaml-loader` (vinext ignores
   webpack loaders).
