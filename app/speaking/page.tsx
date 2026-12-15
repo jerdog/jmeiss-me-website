@@ -8,7 +8,7 @@ import { EmptyTalksState } from "@/components/speaking/EmptyTalksState";
 import { PastTalksBlock } from "@/components/speaking/PastTalksBlock";
 import { talks, topics, pastTalks } from "@/content/talks";
 import { getUpcomingTalkRows } from "@/lib/upcoming-talks";
-import { siteConfig } from "@/content/site";
+import { ContactButton } from "@/components/contact/ContactButton";
 import { fetchNotistPastTalks } from "@/lib/notist";
 
 export const metadata: Metadata = {
@@ -49,12 +49,9 @@ export default async function SpeakingPage() {
               <p className="speaking-cta-body">
                 {"i'll travel. send me a note about format, audience, and what you want them to walk away having learned."}
               </p>
-              <a
-                href={`mailto:${siteConfig.person.email}?subject=Speaking%20request`}
-                className="btn-warm"
-              >
+              <ContactButton topic="speaking" className="btn-warm">
                 send the note →
-              </a>
+              </ContactButton>
             </div>
           </div>
         </div>

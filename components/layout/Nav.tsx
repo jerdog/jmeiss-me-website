@@ -4,14 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { NewTabHint } from "@/components/a11y/NewTabHint";
 import { SearchDialog } from "@/components/layout/SearchDialog";
-
-const items = [
-  { href: "/", label: "home" },
-  { href: "/posts", label: "writing" },
-  { href: "/speaking", label: "speaking" },
-  { href: "/about", label: "about + now" },
-];
+import type { NavItem } from "@/content/site";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -21,7 +16,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Nav() {
+export function Nav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -102,6 +97,20 @@ export function Nav() {
         <div className="nav__desktop">
           <nav aria-label="Primary" className="nav__links">
             {items.map((item) => {
+              if (item.external) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="nav-link nav-link--inactive"
+                  >
+                    {item.label}
+                    <NewTabHint />
+                  </a>
+                );
+              }
               const active = isActive(pathname, item.href);
               return (
                 <Link
@@ -164,6 +173,21 @@ export function Nav() {
           <div id="mobile-nav-panel" ref={panelRef} className="nav__panel">
             <nav aria-label="Mobile primary" className="nav__mobile-links">
               {items.map((item) => {
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                      className="nav-link nav-link--mobile nav-link--inactive"
+                    >
+                      {item.label}
+                      <NewTabHint />
+                    </a>
+                  );
+                }
                 const active = isActive(pathname, item.href);
                 return (
                   <Link

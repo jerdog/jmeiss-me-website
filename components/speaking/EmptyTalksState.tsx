@@ -1,4 +1,4 @@
-import { siteConfig } from "@/content/site";
+import { ContactButton } from "@/components/contact/ContactButton";
 import { pastTalks } from "@/content/talks";
 
 export function EmptyTalksState() {
@@ -20,9 +20,9 @@ export function EmptyTalksState() {
       </p>
       <p className="empty-state-footer">
         Want me at your event?{" "}
-        <a href={`mailto:${siteConfig.person.email}`} className="text-link">
+        <ContactButton topic="speaking" className="text-link">
           email me about a speaking slot
-        </a>
+        </ContactButton>
         .
       </p>
     </div>

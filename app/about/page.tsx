@@ -3,6 +3,7 @@ import { BPaper } from "@/components/surfaces/BPaper";
 import { InlineMarkdown } from "@/components/content/InlineMarkdown";
 import { Container } from "@/components/layout/Container";
 import { Tape } from "@/components/surfaces/Tape";
+import { ContactButton } from "@/components/contact/ContactButton";
 import { AboutCredentials } from "@/components/about/AboutCredentials";
 import { BadgeWall } from "@/components/about/BadgeWall";
 import { PortraitCard } from "@/components/about/PortraitCard";
@@ -88,9 +89,9 @@ export default function AboutPage() {
               <a href={person.resumeHref} className="btn-primary">
                 Download resume (PDF)
               </a>
-              <a href={`mailto:${person.email}`} className="btn-secondary">
+              <ContactButton topic="general" className="btn-secondary">
                 Email me
-              </a>
+              </ContactButton>
             </div>
           </div>
         </div>

@@ -30,6 +30,23 @@ const SideProjectSchema = z.object({
   href: z.string().url(),
 });
 
+const NavItemSchema = z.object({
+  label: z.string().min(1),
+  href: z.string().min(1),
+  external: z.boolean().optional(),
+});
+
+const MailRouteSchema = z.object({
+  from: z.string().email(),
+  to: z.string().email(),
+});
+
+const ContactSchema = z.object({
+  turnstileSiteKey: z.string().min(1),
+  general: MailRouteSchema,
+  speaking: MailRouteSchema,
+});
+
 const PersonSchema = z.object({
   name: z.string().min(1),
   handle: z.preprocess(trimPersonField, z.string()),
@@ -62,6 +79,8 @@ const SiteConfigSchema = z.object({
   url: z.string().url(),
   rssPath: z.string().min(1),
   copyright: z.string().min(1),
+  nav: z.array(NavItemSchema).min(1),
+  contact: ContactSchema,
   person: PersonSchema,
   socials: z.array(SocialLinkSchema).min(1),
   affiliations: z.array(z.string().min(1)),
@@ -69,6 +88,7 @@ const SiteConfigSchema = z.object({
   sideProjects: z.array(SideProjectSchema),
 });
 
+export type NavItem = z.infer<typeof NavItemSchema>;
 export type SocialLink = z.infer<typeof SocialLinkSchema>;
 export type SiteConfig = z.infer<typeof SiteConfigSchema>;
 
