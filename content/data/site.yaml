@@ -1,0 +1,118 @@
+# Site-level configuration and personal content.
+#
+# Editable source of truth — consumed by `content/site.ts`, validated with
+# Zod at build time, and surfaced in the layout, footer, /about,
+# Open Graph metadata, and JSON-LD.
+#
+# `person.blurb` and `person.longBio` support inline Markdown on the home hero
+# and /about page (metadata fields like `description` stay plain text).
+
+title: "Jeremy Meiss"
+description: "Personal website of Jeremy Meiss — International speaker, DevRel & DevEx leader, Technical Architect, and lover of coffee."
+url: "https://jmeiss.me"
+rssPath: "/index.xml"
+copyright: "2016-27 Jeremy Meiss. All rights reserved."
+
+# Header navigation. `external: true` opens in a new tab (with the sr-only hint).
+nav:
+  - label: home
+    href: /
+  - label: writing
+    href: /posts
+  - label: speaking
+    href: /speaking
+  - label: about + now
+    href: /about
+  - label: photos
+    href: "https://photos.jmeiss.me"
+    external: true
+
+# Contact form. Sender addresses must belong to a domain onboarded to
+# Cloudflare Email Sending (contact.jmeiss.me); Email Routing on jmeiss.me
+# forwards `to` on to the inbox.
+# The Turnstile site key is public; the secret is the Worker secret
+# TURNSTILE_SECRET_KEY (never commit it).
+contact:
+  turnstileSiteKey: "0x4AAAAAAGxTND6im--FTrNS"
+  general:
+    from: "contact@contact.jmeiss.me"
+    to: "contact@jmeiss.me"
+  speaking:
+    from: "speaking@contact.jmeiss.me"
+    to: "speaking@jmeiss.me"
+
+person:
+  name: "Jeremy Meiss"
+  handle: "jerdog"
+  role: "Technical Solution Architect, DevRel & DevEx Leader"
+  company: "WWT"
+  companyUrl: "https://wwt.com"
+  location: "Kansas City, MO"
+  tagline: "Technical Architect, DevRel & DevEx leader. Coffee evangelist. ADHD-fueled technologist."
+  blurb: >-
+    Over 3 decades of passion for technology, coffee, and building developer communities.
+  longBio: >-
+    I am a Technical Solution Architect, DevEx / DevRel Leader, and International Speaker with
+    over three decades of versatile experience in the tech industry. I am a committed
+    advocate for open-source software and tools, with a deep passion for developer
+    relations, community, and the developer experience. Beyond my professional
+    pursuits, I am a proud father of adults, extremely passionate about coffee, travel,
+    hiking, camping, and the mountains, and love exploring new technologies.
+  email: "jeremy.meiss@gmail.com"
+  resumeHref: "/files/JeremyMeissResume-2026.pdf"
+  avatar: "/images/author/jeremy-meiss.jpg"
+  portrait: "/images/jeremy-meiss-brickwall.jpg"
+  portraitCaption: "jerdog, in the wild · 2022"
+
+socials:
+  - label: Bluesky
+    handle: "@jerdog.dev"
+    href: "https://bsky.app/profile/jerdog.dev"
+    rel: me
+  - label: LinkedIn
+    handle: jeremymeiss
+    href: "https://linkedin.com/in/jeremymeiss"
+    rel: me
+  - label: GitHub
+    handle: jerdog
+    href: "https://github.com/jerdog"
+    rel: me
+  - label: DEV
+    handle: "@jerdog"
+    href: "https://dev.to/jerdog"
+    rel: me
+  - label: Mastodon
+    handle: "@jerdog@hachyderm.io"
+    href: "https://hachyderm.io/@jerdog"
+    rel: me
+  # - label: RSS
+  #   handle: "/index.xml"
+  #   href: "/index.xml"
+  # - label: Email
+  #   handle: "jeremy@jmeiss.me"
+  #   href: "mailto:jeremy@jmeiss.me"
+
+# Shown under “current & past employment” on /about.
+employment:
+  - "Technical Solution Architect @ WWT"
+  - "ex DevRel @ OneStream"
+  - "ex DevRel @ CircleCI"
+  - "ex DevRel @ Solace"
+  - "ex DevRel @ Auth0"
+  - "ex DevRel/Community @ XDA"
+  - "ex Tech Analyst @ Sprint"
+  - "ex Technology @ Hallmark Cards"
+
+# Community roles — not employers. Credly-verified programs live in badges.yaml.
+affiliations:
+  - "DevOpsDays KC organizer"
+  - "CommunityDays KC organizer"
+  - "DevOpsPartyGames co-creator"
+
+sideProjects:
+  - name: DevOpsDays KC
+    href: "https://devopsdayskc.org"
+  - name: CommunityDays KC
+    href: "https://communitydays.info"
+  # - name: DevOpsPartyGames
+  #   href: "https://devopspartygames.com"

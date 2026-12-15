@@ -1,0 +1,71 @@
+name: Sync Credly badges
+
+# Runs `npm run sync-badges` monthly. If content/data/badges.yaml changes, it
+# opens (or updates) a PR instead of pushing to `main`, because a push to `main`
+# triggers a production deploy and you may want to eyeball new badges first.
+#
+# Setup (once): repo Settings -> Actions -> General -> Workflow permissions ->
+# enable "Allow GitHub Actions to create and approve pull requests".
+#
+# Notes:
+#   - GitHub only runs `schedule` triggers from the default branch, so this
+#     does nothing until it is on `main`. Use "Run workflow" to test it.
+#   - PRs opened with the built-in token do not trigger other workflows, so
+#     content-a11y / check-links will not run on the badge PR automatically.
+#     Close and reopen the PR (or push to the branch) if you want those checks.
+
+on:
+  schedule:
+    - cron: "23 13 1 * *" # 1st of each month, 13:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-badges
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: chore/sync-credly-badges
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run sync-badges
+
+      - name: Open or update a PR if badges changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- content/data/badges.yaml; then
+            echo "Badges are up to date; nothing to do."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add content/data/badges.yaml
+          git commit -m "chore(badges): sync Credly badges"
+          git push --force origin "$BRANCH"
+
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create \
+              --base "${{ github.event.repository.default_branch }}" \
+              --head "$BRANCH" \
+              --title "chore(badges): sync Credly badges" \
+              --body "Automated monthly run of \`npm run sync-badges\`. Review the diff to \`content/data/badges.yaml\`, then merge."
+          else
+            echo "An open PR for $BRANCH already exists; branch updated."
+          fi
