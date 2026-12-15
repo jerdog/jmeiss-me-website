@@ -133,21 +133,23 @@ MDX components are registered in `mdx-components.tsx` so authors can write `<Pul
 
 ## 5. Migration steps
 
-| # | Step | Owner | Notes |
-|---|---|---|---|
-| 1 | Audit Hugo content. Script (`scripts/audit-hugo.ts`) walks `content/` and dumps a CSV of every post with slug, date, frontmatter keys, broken-link candidates. | Eng | One-time. Confirms count and surfaces edge cases. |
-| 2 | Stand up empty Next.js repo with the design system (tokens, fonts, base layout, Nav, Footer). Visual smoke test against the prototype. | Eng | 1 day. |
-| 3 | Build the 5 page templates against fixture data (the same `JM_DATA` used in the prototype). | Eng | 2–3 days. |
-| 4 | Write `lib/posts.ts` + Zod schema. Wire MDX rendering with the rehype/remark pipeline (slug, autolink headings, code highlighting via Shiki). | Eng | 1 day. |
-| 5 | **Content migration**: rsync Hugo `content/` into the new `content/` tree. Run a normalizer that rewrites Hugo shortcodes (`{{< youtube >}}`, etc.) into MDX components. | Eng | 1 day. |
-| 6 | Wire the redirects table. Cross-check against a list of the top inbound URLs (pull from CrUX or server logs). | Eng | 0.5 day. |
-| 7 | Generate feeds, sitemap, robots. Verify `feedvalidator.org` passes. | Eng | 0.5 day. |
-| 8 | Add Pagefind to the build, add a `<SearchDialog>` component to Nav. | Eng | 0.5 day. |
-| 9 | Accessibility pass: axe-core in CI, manual keyboard sweep, focus-visible styling, prefers-reduced-motion for the rotated cards. | Eng + Jeremy | 0.5 day. |
-| 10 | Performance pass: Lighthouse-CI budget (LCP < 1.5s, CLS 0, INP < 200ms). | Eng | 0.5 day. |
-| 11 | Staging deploy to a preview URL. Jeremy reviews 10 random posts, the /now page, and the speaking page. | Jeremy | Async. |
-| 12 | DNS cutover. Keep the old Hugo build live at `legacy.jmeiss.me` for 30 days as a safety net. | Eng | 1 hour. |
-| 13 | Post-launch: monitor 404s in analytics for a week. Add any missing redirects. | Eng | Ongoing. |
+| # | Step | Owner | Notes | Status |
+|---|---|---|---|---|
+| 1 | Audit Hugo content. Script (`scripts/audit-hugo.ts`) walks `content/` and dumps a CSV of every post with slug, date, frontmatter keys, broken-link candidates. | Eng | One-time. Confirms count and surfaces edge cases. | ✅ Done — audit covered by `scripts/audit-frontmatter.ts` (a separate `audit-hugo.ts` was not kept). |
+| 2 | Stand up empty Next.js repo with the design system (tokens, fonts, base layout, Nav, Footer). Visual smoke test against the prototype. | Eng | 1 day. | ✅ Done |
+| 3 | Build the 5 page templates against fixture data (the same `JM_DATA` used in the prototype). | Eng | 2–3 days. | ✅ Done |
+| 4 | Write `lib/posts.ts` + Zod schema. Wire MDX rendering with the rehype/remark pipeline (slug, autolink headings, code highlighting via Shiki). | Eng | 1 day. | ✅ Done |
+| 5 | **Content migration**: rsync Hugo `content/` into the new `content/` tree. Run a normalizer that rewrites Hugo shortcodes (`{{< youtube >}}`, etc.) into MDX components. | Eng | 1 day. | ✅ Done — `scripts/port-shortcodes.ts`. |
+| 6 | Wire the redirects table. Cross-check against a list of the top inbound URLs (pull from CrUX or server logs). | Eng | 0.5 day. | ✅ Redirects wired in `next.config.ts`. ⬜ Cross-check against top inbound URLs not recorded. |
+| 7 | Generate feeds, sitemap, robots. Verify `feedvalidator.org` passes. | Eng | 0.5 day. | ✅ Done — feeds, sitemap and robots are pre-rendered for Workers (`scripts/generate-static-routes.ts`). ⬜ `feedvalidator.org` run not recorded. |
+| 8 | Add Pagefind to the build, add a `<SearchDialog>` component to Nav. | Eng | 0.5 day. | ✅ Done — Pagefind + `SearchDialog`/`SearchModal`. |
+| 9 | Accessibility pass: axe-core in CI, manual keyboard sweep, focus-visible styling, prefers-reduced-motion for the rotated cards. | Eng + Jeremy | 0.5 day. | 🟡 Partial — focus-visible, reduced-motion and a content a11y audit in CI are done. axe-core in CI and a recorded manual keyboard sweep are not (full WCAG 2.2 review tracked separately). |
+| 10 | Performance pass: Lighthouse-CI budget (LCP < 1.5s, CLS 0, INP < 200ms). | Eng | 0.5 day. | ⬜ Not done — no Lighthouse-CI budget yet. |
+| 11 | Staging deploy to a preview URL. Jeremy reviews 10 random posts, the /now page, and the speaking page. | Jeremy | Async. | 🟡 In progress — Workers preview deploys work (`https://<branch>-jmeiss-me-website.jerdog.workers.dev`); Jeremy's review is pending. |
+| 12 | DNS cutover. Keep the old Hugo build live at `legacy.jmeiss.me` for 30 days as a safety net. | Eng | 1 hour. | ⬜ Not done — custom domain not attached; `legacy-hugo` branch is ready (see `docs/cloudflare-migration.md`). |
+| 13 | Post-launch: monitor 404s in analytics for a week. Add any missing redirects. | Eng | Ongoing. | ⬜ Not done — starts after cutover. |
+
+_Legend: ✅ done · 🟡 partial / in progress · ⬜ not done._ Hosting target changed from Vercel/Netlify to **Cloudflare Workers** (vinext); see `docs/cloudflare-migration.md` for the deploy pipeline.
 
 **Total engineering: ~7–9 working days.** Most of the risk lives in steps 5 and 6.
 
@@ -200,10 +202,10 @@ A `pnpm new-post "Title here"` script scaffolds the file with today's date and a
 
 ---
 
-## 9. Open questions for Jeremy
+## 9. Open questions for Jeremy — decisions
 
-1. Confirm the canonical post URL pattern — `/writing/:slug` (proposed) or keep `/posts/:slug`?
-2. Should comments be Mastodon-reply-only, or do you want Webmentions wired up day-one?
-3. Newsletter — in v1 or punt to v1.1?
-4. Where does the repo live — keep `jerdog/jmeiss.me` or fresh repo?
-5. Do you want the `/now` updates to be git-committed or pulled from a private gist (lower friction)?
+1. **Post URL pattern: keep `/posts/:slug`** (revised from the earlier "use proposed" answer). The route stays `/posts`; user-facing link text, labels and search copy say "writing". No route rename or redirect work needed. The §2 route table and Hugo redirect list above still show the originally proposed `/writing` paths; treat `/posts/:slug` as canonical.
+2. **Comments: Mastodon replies + Webmentions.** Mastodon replies are the primary conversation; Webmentions are wired alongside. ⬜ Not implemented yet.
+3. **Newsletter: deferred to an undetermined future date.** Not part of v1 or v1.1.
+4. **Repo: `github.com/jerdog/jmeiss-me-website`.**
+5. **`/now` updates: git-committed `content/data/now.yaml`, edited from the GitHub web/mobile editor.** Reasons: it already works that way, pushes deploy automatically, the history is free, and there is no runtime token or extra service to fail. If git ever feels too heavy, the fallback is a *secret* (unlisted) gist fetched at build time, picked up by the existing daily rebuild hook. A fully private gist would need an API token in the build, so it is not recommended.
