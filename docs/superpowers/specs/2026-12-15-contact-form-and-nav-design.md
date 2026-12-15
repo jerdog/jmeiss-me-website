@@ -16,7 +16,8 @@ Make the header menu editable from YAML (like the footer) and add a
 - Fields: name, email, message, topic (general | speaking request).
   Choosing speaking reveals optional event + date fields.
 - Sends via Cloudflare Email Sending (`send_email` binding). From
-  `speaking@jmeiss.me` for speaking, `contact@jmeiss.me` for general.
+  `speaking@contact.jmeiss.me` for speaking, `contact@contact.jmeiss.me` for general
+  (sending domain `contact.jmeiss.me`; revised after the apex was not onboarded).
   Recipient = the same address; Email Routing forwards to Gmail.
   Reply-To = the visitor's email. From display name = the visitor's name
   (`"Jane Doe" <speaking@jmeiss.me>`) so it reads as from them; the real
