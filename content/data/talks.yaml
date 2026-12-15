@@ -71,15 +71,29 @@ upcomingTalks:
     location: "Kansas City, MO"
     type: Talk
     href: "https://kcdc.info"
+  - eventDate: "2027-03-29"
+    date: "Mar 29-31, 2027"
+    title: "DevOps Never Finished, And AI Is Exposing the Wall We Never Actually Tore Down"
+    event: "Devnexus 2027"
+    location: "Atlanta, GA"
+    type: Talk
+    href: "https://devnexus.com/"
+  - eventDate: "2027-01-30"
+    date: "Jan 30-31, 2027"
+    title: "Your Agent Can Only See Your Tests, and It Takes Them Literally"
+    event: "FOSDEM 2027"
+    location: "Brussels, Belgium"
+    type: Talk
+    href: "https://fosdem.org/2027/"
 
 talks: []
 
 topics:
   - "AI-Native Development, practices, and principles"
+  - "DevOps Practices and principles"
   - "Developer Experience as a strategy"
   - "Building Open Source communities"
   - "DevRel past, present, future"
   - "Developer Communities and your company"
   - "Mentorship"
-  - "DevOps Practices and principles"
   - "ADHD in the technologist's life"

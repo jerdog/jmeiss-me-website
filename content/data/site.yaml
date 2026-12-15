@@ -11,12 +11,12 @@ title: "Jeremy Meiss"
 description: "Personal website of Jeremy Meiss — International speaker, DevRel & DevEx leader, Technical Architect, and lover of coffee."
 url: "https://jmeiss.me"
 rssPath: "/index.xml"
-copyright: "2016-26 Jeremy Meiss. All rights reserved."
+copyright: "2016-27 Jeremy Meiss. All rights reserved."
 
 person:
   name: "Jeremy Meiss"
   handle: "jerdog"
-  role: "Technical Architect, DevRel & DevEx Leader"
+  role: "Technical Solution Architect, DevRel & DevEx Leader"
   company: "WWT"
   companyUrl: "https://wwt.com"
   location: "Kansas City, MO"
@@ -24,7 +24,7 @@ person:
   blurb: >-
     Over 3 decades of passion for technology, coffee, and building developer communities.
   longBio: >-
-    I am a Technical Architect, DevEx / DevRel Leader, and International Speaker with
+    I am a Technical Solution Architect, DevEx / DevRel Leader, and International Speaker with
     over three decades of versatile experience in the tech industry. I am a committed
     advocate for open-source software and tools, with a deep passion for developer
     relations, community, and the developer experience. Beyond my professional
@@ -66,18 +66,19 @@ socials:
 
 # Shown under “current & past employment” on /about.
 employment:
-  - "Technical Architect @ WWT"
-  - "ex OneStream"
-  - "ex CircleCI"
-  - "ex Solace"
-  - "ex Auth0"
-  - "ex XDA"
-  - "ex Sprint"
-  - "ex Hallmark Cards"
+  - "Technical Solution Architect @ WWT"
+  - "ex DevRel @ OneStream"
+  - "ex DevRel @ CircleCI"
+  - "ex DevRel @ Solace"
+  - "ex DevRel @ Auth0"
+  - "ex DevRel/Community @ XDA"
+  - "ex Tech Analyst @ Sprint"
+  - "ex Technology @ Hallmark Cards"
 
 # Community roles — not employers. Credly-verified programs live in badges.yaml.
 affiliations:
   - "DevOpsDays KC organizer"
+  - "CommunityDays KC organizer"
   - "DevOpsPartyGames co-creator"
 
 sideProjects:
