@@ -384,6 +384,7 @@ Use `upcomingTalks` for anything that should **drop off the site** after the eve
 | `npm run dev:vinext`            | vinext dev server on `:3001`. |
 | `npm run build:vinext`          | `prepare:static` then `vite build` — output in `dist/` and `.cloudflare/`. |
 | `npm run start:vinext`          | Local Workers preview on `:4173`. |
+| `npm run smoke -- <url>`        | Post-deploy smoke test (no dependencies): checks pages, static files, feeds, redirects, 404s and headers against a base URL, and exits 1 on any failure. Example: `npm run smoke -- https://jmeiss.me`. |
 | `npm run deploy:vinext`         | `prepare:static` then `scripts/cf-deploy.mjs`: a branch preview on non-`main` Workers Builds branches, otherwise a production deploy. Needs `npx cf auth login` or `CLOUDFLARE_API_TOKEN` locally. |
 | `npm run port-shortcodes`       | Migration helper — rewrites Hugo shortcodes to MDX components. Idempotent. |
 
@@ -422,7 +423,9 @@ The site runs as a single Worker, `jmeiss-me-website`, defined in `cloudflare.co
 
 **Headers.** Security headers (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `X-Frame-Options`) are applied by the Worker; verify them in the preview after changing anything. CSP is intentionally not set: post bodies embed YouTube, X, and Imgur, and the maintenance cost outweighs the benefit for a personal blog.
 
-**Legacy and cleanup.** `legacy.jmeiss.me` is meant to serve the old Hugo build from the `legacy-hugo` branch (see `LEGACY.md` there). After the cutover, remove `netlify.toml`, `@netlify/plugin-nextjs` and the webpack `yaml-loader` rule.
+**Cutover.** The step-by-step plan for switching `jmeiss.me` from Hugo on Netlify to this site is in [`docs/cutover-checklist.md`](docs/cutover-checklist.md). Run `npm run smoke -- <url>` against a preview (or the new production URL) before and after each DNS change.
+
+**Legacy and cleanup.** `legacy.jmeiss.me` serves the old Hugo build from the `legacy-hugo` branch as a `noindex` safety net (see `LEGACY.md` there). After the cutover, remove `netlify.toml`, `@netlify/plugin-nextjs` and the webpack `yaml-loader` rule.
 
 ## Performance
 
