@@ -12,13 +12,6 @@ import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { orNotFound } from "@/lib/or-not-found";
 import { extractToc } from "@/lib/mdx";
 import { siteConfig } from "@/content/site";
-import { isOffSiteHref, offSiteAnchorProps } from "@/lib/off-site-href";
-import { NewTabHint } from "@/components/a11y/NewTabHint";
-
-/** Show the canonical URL without protocol / trailing slash, e.g. "www.wwt.com/blog/…". */
-function canonicalLabel(url: string): string {
-  return url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
-}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -45,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description: post.excerpt,
       type: "article",
-      url,
+      url: post.canonical ?? url,
       publishedTime: post.date,
       modifiedTime: post.updated,
       authors: [siteConfig.person.name],
@@ -110,15 +103,6 @@ export default async function PostPage({ params }: PageProps) {
       <Container className="page-pad-post-body">
         <div className="page-grid-post">
           <article data-post-article className="prose-mdx post-article">
-            {post.canonical ? (
-              <aside className="post-canonical-note">
-                This was originally posted at{" "}
-                <a href={post.canonical} {...offSiteAnchorProps(post.canonical)}>
-                  {canonicalLabel(post.canonical)}
-                </a>
-                {isOffSiteHref(post.canonical) ? <NewTabHint /> : null}
-              </aside>
-            ) : null}
             <MDXContent source={post.content} />
             <div className="post-signoff">— jeremy, somewhere in kansas city</div>
           </article>

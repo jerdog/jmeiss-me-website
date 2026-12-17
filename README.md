@@ -142,7 +142,7 @@ draft: true
 | `draft`     | no       | boolean        | `true` hides the post from production. Default `false`. |
 | `cover`     | no       | path or URL    | Hero image used for OG card and BlogPosting JSON-LD. |
 | `slug`      | no       | string         | Override the URL slug (filename slug used otherwise). |
-| `canonical` | no       | URL            | If the post is cross-published, set the canonical href. |
+| `canonical` | no       | URL            | Absolute `http(s)` URL of the original. Sets `<link rel="canonical">`, `og:url` and JSON-LD, shows an "Originally published on" note, and drops the post from the sitemap. Feeds still link to this site's copy. |
 | `updated`   | no       | ISO date       | Bumps `dateModified` in JSON-LD and sitemap `lastmod`. |
 | `toc`       | no       | boolean        | Reserved for opt-out; ToC currently always renders when headings exist. |
 
@@ -200,10 +200,6 @@ I touched on this in my post on the [evolution of IDEs](/posts/ide-devex-journey
 ```
 
 Don't use a full `https://jmeiss.me/...` URL or a relative file path. Root-relative links are treated as on-site and open in the same tab; absolute links to other sites open in a new tab. `npm run check-links` flags slugs that don't exist.
-
-### Cross-posted articles
-
-If `canonical:` is set in the frontmatter, the post page shows "This was originally posted at …" with a link to that URL above the body, and the page's `<link rel="canonical">` points there too.
 
 ### 4. Images and downloadables
 
@@ -409,7 +405,7 @@ Use `upcomingTalks` for anything that should **drop off the site** after the eve
 - Posts: `/posts/<slug>` (filename slug, or `slug:` frontmatter override).
 - Tags: `/tags/<kebab-cased-tag>` (auto-generated from each post's `tags`). The `/posts` filter chips sort by post count (most used first), then alphabetically.
 - Static: `/`, `/about`, `/now`, `/speaking`, `/posts`.
-- Feeds: `/index.xml` (RSS, same path as Hugo), `/atom.xml`, `/feed.json`. All include the latest 22 posts and use the canonical post URL as the GUID.
+- Feeds: `/index.xml` (RSS, same path as Hugo), `/atom.xml`, `/feed.json`. All include the latest 22 posts and use this site's post URL (`/posts/<slug>`) as the GUID, even for cross-posts.
 - Search: Pagefind index at `/pagefind/`, surfaced via the in-nav search modal (`Cmd/Ctrl+K` or `/`).
 - Sitemap: `/sitemap.xml` — home, all posts, all tag archives, and the four static pages. `lastModified` uses `frontmatter.updated` if present, otherwise `frontmatter.date`.
 - Robots: `/robots.txt` — allow everything, points to the sitemap.
@@ -456,10 +452,10 @@ The site runs as a single Worker, `jmeiss-me-website`, defined in `cloudflare.co
 Every page sets:
 
 - `<title>` (templated `%s | Jeremy Meiss`) and `<meta name="description">`.
-- Canonical `<link rel="canonical">` (Next infers from `metadataBase` + `alternates.canonical`).
+- Canonical `<link rel="canonical">` (Next infers from `metadataBase` + `alternates.canonical`). Cross-posts set `canonical` in frontmatter to point at the original; `og:url` follows it and the post is omitted from the sitemap.
 - Open Graph + Twitter `summary_large_image` cards. Posts use the `cover` image; the home page falls back to the site default.
 - JSON-LD: `BlogPosting` on each post, `WebSite` + `Person` on the home, `ProfilePage` on `/about`.
-- RSS / Atom / JSON Feed all point GUIDs at the canonical post URL.
+- RSS / Atom / JSON Feed all point GUIDs at this site's post URL. Adding `canonical` to an already-published post leaves the GUID unchanged.
 
 Optional: set `person.twitter` in `site.yaml` (e.g. `@IAmJerdog`) for `twitter:creator` on site-wide cards.
 

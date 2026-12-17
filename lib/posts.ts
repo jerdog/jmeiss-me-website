@@ -27,7 +27,13 @@ const RawFrontmatter = z
     hero: z.string().optional(),
     cover: z.string().optional(),
     slug: z.string().optional(),
-    canonical: z.string().optional(),
+    canonical: z
+      .string()
+      .trim()
+      .refine((v) => v === "" || /^https?:\/\/[^\s/]+/i.test(v), {
+        message: "canonical must be an absolute http(s) URL",
+      })
+      .optional(),
     toc: z.boolean().optional(),
     author: z.unknown().optional(),
   })
