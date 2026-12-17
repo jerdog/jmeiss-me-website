@@ -16,6 +16,8 @@ export function PostHeader({ post, number }: PostHeaderProps) {
   const date = formatLongDate(post.date);
   const byline = roleCompanyLine(person.role, person.company);
 
+  const origin = post.canonical ? new URL(post.canonical).hostname.replace(/^www\./, "") : null;
+
   return (
     <Card variant="card" shadow="ink" className="post-header">
       {number !== undefined ? (
@@ -33,6 +35,12 @@ export function PostHeader({ post, number }: PostHeaderProps) {
       <h1 className="post-header__title">{post.title}</h1>
 
       <p className="post-header__excerpt">{post.excerpt}</p>
+
+      {origin ? (
+        <p className="post-header__origin">
+          Originally published on <a href={post.canonical} rel="canonical">{origin}</a>.
+        </p>
+      ) : null}
 
       <div className="post-header__byline">
         <div className="post-header__avatar-wrap">

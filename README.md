@@ -142,7 +142,7 @@ draft: true
 | `draft`     | no       | boolean        | `true` hides the post from production. Default `false`. |
 | `cover`     | no       | path or URL    | Hero image used for OG card and BlogPosting JSON-LD. |
 | `slug`      | no       | string         | Override the URL slug (filename slug used otherwise). |
-| `canonical` | no       | URL            | If the post is cross-published, set the canonical href. |
+| `canonical` | no       | URL            | Absolute `http(s)` URL of the original. Sets `<link rel="canonical">`, `og:url` and JSON-LD, shows an "Originally published on" note, and drops the post from the sitemap. Feeds still link to this site's copy. |
 | `updated`   | no       | ISO date       | Bumps `dateModified` in JSON-LD and sitemap `lastmod`. |
 | `toc`       | no       | boolean        | Reserved for opt-out; ToC currently always renders when headings exist. |
 

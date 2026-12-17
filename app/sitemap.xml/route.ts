@@ -22,7 +22,10 @@ async function buildEntries(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/now`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
   ];
 
-  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+  // Cross-posts defer to an external canonical; keep them out of the sitemap.
+  const postEntries: MetadataRoute.Sitemap = posts
+    .filter((post) => !post.canonical)
+    .map((post) => ({
     url: `${base}/posts/${post.urlSlug}`,
     lastModified: post.updated ? new Date(post.updated) : new Date(post.date),
     changeFrequency: "yearly",
