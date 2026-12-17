@@ -36,6 +36,7 @@
 
   .hand-accent {
     @apply font-body text-sm font-medium text-accent-deep;
+    transform: rotate(-2deg);
   }
 
   /* ── Section headings (pages + components) ─────────────────────────── */

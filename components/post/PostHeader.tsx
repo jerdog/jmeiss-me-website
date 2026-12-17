@@ -48,7 +48,7 @@ export function PostHeader({ post, number }: PostHeaderProps) {
           <p className="post-header__name">{person.name}</p>
           {byline ? <p className="post-header__role">{byline}</p> : null}
         </div>
-        <span className="post-header__hint reduced-motion-flat" style={{ transform: "rotate(-2deg)" }}>
+        <span className="post-header__hint reduced-motion-flat">
           read on ↓
         </span>
       </div>

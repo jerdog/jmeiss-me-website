@@ -85,11 +85,7 @@ export function Nav({ items }: { items: NavItem[] }) {
             jm
           </span>
           <span className="nav__name">jeremy meiss</span>
-          <span
-            aria-hidden
-            className="nav__alias reduced-motion-flat"
-            style={{ transform: "rotate(-3deg)" }}
-          >
+          <span aria-hidden className="nav__alias reduced-motion-flat">
             (jerdog)
           </span>
         </Link>

@@ -57,7 +57,7 @@ export function HeroCard() {
         <Link href="/about" className="btn-primary-lg">
           about me
         </Link>
-        <span className="hand-accent reduced-motion-flat ml-1" style={{ transform: "rotate(-2deg)" }}>
+        <span className="hand-accent reduced-motion-flat ml-1">
           ← or just poke around
         </span>
       </div>

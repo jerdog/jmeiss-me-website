@@ -141,6 +141,7 @@
 
   .nav__alias {
     @apply hidden font-hand text-xl font-semibold text-highlight sm:inline-block;
+    transform: rotate(-3deg);
   }
 
   .nav__desktop {
@@ -783,6 +784,7 @@
 
   .post-header__hint {
     @apply ml-auto hidden font-body text-base font-medium text-warm sm:inline-block;
+    transform: rotate(-2deg);
   }
 
   .contents-rail {
@@ -866,6 +868,7 @@
 
   .portrait-card {
     @apply hard-shadow-ink border border-ink bg-card p-3;
+    transform: rotate(-1deg);
   }
 
   .portrait-card__frame {

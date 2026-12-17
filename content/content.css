@@ -236,6 +236,7 @@
 
   .content-pullquote {
     @apply hard-shadow-warm relative my-8 bg-ink px-7 py-7 text-highlight;
+    transform: rotate(-0.5deg);
   }
 
   .content-pullquote__mark {
