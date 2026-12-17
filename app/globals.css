@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./global.css";
+@import "./shared.css";
 @import "./app.css";
 @import "../components/components.css";
 @import "../content/content.css";

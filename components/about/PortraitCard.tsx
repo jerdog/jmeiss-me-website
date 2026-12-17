@@ -4,7 +4,7 @@ import { siteConfig } from "@/content/site";
 export function PortraitCard() {
   const { person } = siteConfig;
   return (
-    <div className="portrait-card reduced-motion-flat" style={{ transform: "rotate(-1deg)" }}>
+    <div className="portrait-card reduced-motion-flat">
       <div className="portrait-card__frame">
         <Image
           src={person.portrait}

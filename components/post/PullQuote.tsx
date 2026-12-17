@@ -8,7 +8,7 @@ interface PullQuoteProps {
 
 export function PullQuote({ children, attribution, className }: PullQuoteProps) {
   return (
-    <blockquote className={cn("content-pullquote reduced-motion-flat", className)} style={{ transform: "rotate(-0.5deg)" }}>
+    <blockquote className={cn("content-pullquote reduced-motion-flat", className)}>
       <span aria-hidden className="content-pullquote__mark">
         “
       </span>

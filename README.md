@@ -44,7 +44,7 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── page.tsx               # /
 │   ├── globals.css            # CSS entry: Tailwind, tokens, base, imports layer files
 │   ├── tokens.css             # Design tokens (@theme) and custom @utility helpers
-│   ├── global.css             # Shared classes used by app pages and components
+│   ├── shared.css             # Shared classes used by app pages and components
 │   └── app.css                # Page-only layout and route styles
 │
 ├── components/                # React components (organized by surface)
