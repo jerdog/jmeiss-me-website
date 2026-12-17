@@ -72,7 +72,7 @@ export interface PostFrontmatter {
   tags: string[];
   excerpt: string;
   draft?: boolean;
-  canonical?: string;      // for cross-posts
+  canonical?: string;      // absolute URL of the original for cross-posts; see README
   cover?: string;
 }
 ```
@@ -188,7 +188,7 @@ A `pnpm new-post "Title here"` script scaffolds the file with today's date and a
 |---|---|
 | Broken inbound links from old URLs | Audit + redirect table in step 6; legacy site stays up at `legacy.` for 30 days |
 | Hugo shortcodes that don't translate cleanly | Step 5 normalizer surfaces every shortcode; we hand-port the long-tail |
-| RSS reader breakage | Keep the same feed item GUIDs (use canonical URL); validate before cutover |
+| RSS reader breakage | Keep the same feed item GUIDs (use this site's post URL; `canonical` on cross-posts does not change it); validate before cutover |
 | Webfont CLS on slow networks | `next/font` with `display: swap` and metric-overrides |
 | Image weight | All `<img>` → `next/image` with explicit width/height during migration |
 
