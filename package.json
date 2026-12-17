@@ -67,7 +67,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitejs/plugin-rsc": "^0.5.41",
     "cf": "^1.0.0-rc.9",
-    "eslint": "^10.16.0",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
     "husky": "^9.1.7",
     "pagefind": "^1.6.0",
