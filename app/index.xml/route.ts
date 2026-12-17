@@ -40,7 +40,8 @@ export async function GET(): Promise<Response> {
   });
 
   for (const post of posts) {
-    const url = post.canonical ?? `${siteConfig.url}/posts/${post.urlSlug}`;
+    // Link to this site's copy; the canonical tag handles search engines.
+    const url = `${siteConfig.url}/posts/${post.urlSlug}`;
     feed.addItem({
       id: url,
       link: url,

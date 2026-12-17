@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description: post.excerpt,
       type: "article",
-      url,
+      url: post.canonical ?? url,
       publishedTime: post.date,
       modifiedTime: post.updated,
       authors: [siteConfig.person.name],

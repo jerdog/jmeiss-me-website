@@ -758,6 +758,14 @@
     @apply m-0 max-w-3xl text-lg leading-relaxed text-ink-soft md:text-xl;
   }
 
+  .post-header__origin {
+    @apply mt-4 mb-0 text-sm text-ink-soft;
+  }
+
+  .post-header__origin a {
+    @apply underline underline-offset-2;
+  }
+
   .post-header__byline {
     @apply mt-6 flex items-center gap-3 border-t border-dashed border-paper-deep pt-5;
   }
