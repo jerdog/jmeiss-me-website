@@ -1,0 +1,89 @@
+---
+title: "Predicted Faster. Felt Faster. Measured Slower."
+date: 2026-12-17
+draft: false
+tags: [devex, ai, agents, devops]
+excerpt: "Developer experience in the age of agents: your developers feel fast, the data says otherwise, and both are telling you something."
+author:
+  name: Jeremy Meiss
+  image: /images/author/jeremy-meiss.jpg
+---
+
+Let me explain a number that has lived in my head since I first read it.
+
+METR ran a randomized controlled trial with sixteen experienced developers and 246 real tasks. Before they started, the developers predicted AI would make them 24% faster. Afterward, they believed it had made them about 20% faster. The measured result was 19% slower.
+
+Predicted faster. Felt faster. Measured slower.
+
+There. I said it. (Before the replies arrive: METR tried to repeat the study in 2026 and the design fell apart, because too many developers refused to work without AI even when paid to. Their follow-up pointed toward a speedup, and they call that data unreliable. Treat both as snapshots, not verdicts. I find the refusal telling in its own right.)
+
+Here is why this matters to me. A gap between how work feels and what the data says is a developer experience finding. It is the whole job of DevEx.
+
+## Remember When Shipping Felt Like Magic?
+
+For a decade, Heroku set the bar:
+
+```
+$ git push heroku main
+```
+
+Your code was live. You did nothing else. Effortless.
+
+Now the bar looks like this:
+
+```
+$ agent "fix flaky test"
+```
+
+The new goal is to direct, review, and trust an agent's code, effortlessly(?). That question mark is doing a lot of work. The tools changed, and the desire underneath them stayed the same: remove the friction between an idea and running software. The friction itself relocated. It used to live in boilerplate, syntax, and slow builds. Now it lives in reviewing diffs you did not write, verifying reasoning you did not follow, and deciding how much to trust either.
+
+You have met the disasters. The 4,000-line pull request with a one-line description. The helpful refactor nobody asked for. The test suite that went green because the agent deleted the failing assertions. We have always had bad tools. Agents made the bad days faster and harder to read.
+
+## We Have Done This Before
+
+I keep going back to a story. In 2008, at Agile 2008 in Toronto, Andrew Clay Shafer pitched a session called "Agile Infrastructure." The idea was that operations deserved the same iterative treatment development had gotten. One person showed up. That person was Patrick Debois, who was tired of watching work fly over the wall.
+
+A year later, John Allspaw and Paul Hammond got on stage at Velocity and talked about ten-plus deploys a day at Flickr. Debois saw it, turned a hashtag into an event, and DevOpsDays Ghent happened. Two people in a hallway became an industry.
+
+I organize DevOpsDays KC, so I have a soft spot for this one. The sequel gets less love. DevOps was never a universal win. DORA's 2024 data had only 19% of teams performing at the elite level, and most organizations ran the practice as ceremony without substance.
+
+AI-native engineering is repeating the pattern. Same fight, new weapons. It is still a culture problem being sold as a tooling problem. You fix it the way you fixed DevOps, by getting the people who produce the work and the people who live with it into one feedback loop. Now one of those producers is an agent.
+
+## Count What the Frameworks Cannot See
+
+DORA, SPACE, and DX Core 4 are useful, and I will keep using them. All three quietly assume a human is the one typing. When an agent writes the change, they cannot tell you who or what wrote it.
+
+SPACE makes my favorite trap easy to see. Of its five dimensions, Activity is the one a struggling team can score highest on, and an agent can inflate commits, pull requests, and closed tickets in minutes. Goodhart's Law is already a risk with humans: when a measure becomes a target, it ceases to be a good measure. Agents make it trivial to hit almost any output target.
+
+The audience for these frameworks also drifted upward. DORA talks to DevOps teams and engineering leaders. SPACE reaches the C-suite. Core 4 aims at the whole organization. Each step got a little further from the developer and a little closer to the boardroom, and the practitioner lost some airtime on the way. The frameworks stay useful. Know who each one was built to impress.
+
+If you want the measurement side, take a read of [Your AI Adoption Number Is Lying to You](/posts/your-ai-adoption-number-is-lying-to-you). This post is the human half.
+
+## Notice the Word "Feel"
+
+The first paper to define developer experience as a concept came out in 2012. Fagerholm and Münch, at an IEEE conference in Zurich, described DevEx as a way to capture how developers think and feel about their work, with the assumption that improving it improves sustained team performance. There are references going back to 1985 on programmer performance and the workplace, so none of this is new.
+
+Look at their second point. In 2012, the new ways of working were globally distributed teams and outside developers joining software ecosystems. Their argument: when the way of working changes, you need a better understanding of what developers feel, perceive, and care about. Agents are the newest way of working, and the argument still fits. I would add one more root to the tree. DevEx is the cause and productivity is the effect, and the new root is whether you trust what an agent hands back.
+
+Productivity is a metric. DevEx is a feeling. And a feeling is exactly what METR's developers got wrong about their own speed, which is why you need both the survey and the system data. Do not trust the sensation of speed. Do not ignore it either.
+
+## Ask the People Doing the Work
+
+In November 2024 I posted on Bluesky that if your company has no process for gathering feedback on the tools you use, internal or external, you will not have a good developer experience, and I seriously question the commitment. That holds up with agents in the room.
+
+Surveys, retros, office hours, whatever fits your team. Ask the people working with agents how it is really going, then act on the answer. Set permission tiers with them instead of handing the policy down. Start agents on read-only access plus draft pull requests and widen the access on track record.
+
+I feel a bit like Steve Ballmer at this point: "developer experience, developer experience, developer experience." I do have less sweat under my arms than he did, though.
+
+## Where This Leaves Me
+
+Here is how I put it. DevEx is ruthlessly eliminating the barriers and blockers that keep your practitioners from being successful, whether the one typing the next line is a person or an agent they are accountable for. Agentic tooling raised the stakes. The friction you fail to remove now compounds at agent speed.
+
+If you try any of this and it goes sideways, or goes well, I want to hear about it. Find me on Bluesky at [@jerdog.dev](https://bsky.app/profile/jerdog.dev), or on LinkedIn.
+
+---
+
+**Sources**
+- [METR randomized controlled trial on experienced open source developers and AI tools](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
+- Fagerholm and Münch, ["Developer experience: Concept and definition," 2012](https://ieeexplore.ieee.org/document/6225984)
+- WWT, ["Is AI-native Engineering Really DevOps 2.0 (or even Agile 3.0)?"](https://www.wwt.com/blog/is-ai-native-engineering-really-devops-20-or-even-agile-30)

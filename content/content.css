@@ -202,6 +202,10 @@
     @apply bg-card;
   }
 
+  .prose-mdx .post-canonical-note {
+    @apply my-0 mb-7 border-l-4 border-accent bg-card px-5 py-3 font-body text-sm leading-snug text-ink-soft not-italic;
+  }
+
   .content-callout {
     @apply my-6 border-l-4 px-5 py-4 font-body text-base leading-relaxed text-ink-soft;
   }
