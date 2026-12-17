@@ -154,3 +154,6 @@ dist
 /public/atom.xml
 /public/feed.json
 /public/sitemap.xml
+
+# Next.js generated types (differs between dev and build)
+next-env.d.ts

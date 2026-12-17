@@ -191,6 +191,16 @@ Anything Markdown supports works (headings, lists, links, blockquotes, code fenc
 
 Plain markdown images (`![alt](/images/posts/foo.png)`) are routed to `<PostImage>`, which uses `next/image` with `sizes="(min-width: 768px) 720px, 100vw"`. Animated GIFs (`*.gif`) are detected and rendered with `unoptimized` so they actually animate; `next/image` would otherwise log a warning and produce a still frame.
 
+### Linking to other posts
+
+Use a plain Markdown link with the site-root path `/posts/<slug>`. The slug is the filename without `.mdx` (or the frontmatter `slug:` if you set one):
+
+```mdx
+I touched on this in my post on the [evolution of IDEs](/posts/ide-devex-journey-text-editor-to-cloud).
+```
+
+Don't use a full `https://jmeiss.me/...` URL or a relative file path. Root-relative links are treated as on-site and open in the same tab; absolute links to other sites open in a new tab. `npm run check-links` flags slugs that don't exist.
+
 ### 4. Images and downloadables
 
 Drop image files into `public/images/posts/` and reference them with site-root paths:

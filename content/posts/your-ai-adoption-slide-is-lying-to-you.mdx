@@ -1,0 +1,96 @@
+---
+title: "Your AI adoption number is lying to you"
+date: 2026-11-01
+draft: false
+canonical: "https://www.wwt.com/blog/your-ai-adoption-number-is-lying-to-you"
+tags: [ai, devops, metrics, softwareengineering]
+excerpt: "Adoption counts the people who picked up the tool. It can't tell you whether your delivery system got faster, safer, or more expensive to run, and those are three separate questions."
+author:
+  name: Jeremy Meiss
+  image: /images/author/jeremy-meiss.jpg
+---
+
+Every engineering leader I talk to about AI has a number, whether that's seats with a Copilot or Claude Code license, the percent of the org that "used AI this month," or a slide with a big, satisfied 87% in the middle and maybe a small upward arrow for morale.
+
+It feels like progress, but it tells you almost nothing.
+
+Adoption counts the people who picked up the tool. It can't tell you whether your delivery system got faster, safer, or more expensive to run, and those are three separate questions. The 2026 data is finally good enough to ask all three, so this post covers the metrics I'd hand a VP of Engineering or CTO who wants to know whether the AI money is buying performance or just a taller stack of code waiting for review.
+
+## Why adoption alone falls short
+
+[DORA's 2025 State of AI-Assisted Software Development report](https://cloud.google.com/resources/content/2025-dora-ai-assisted-software-development-report) found that AI amplifies whatever conditions already exist in your engineering org, strengths and dysfunction alike. Adoption rose alongside delivery instability, even as individual effectiveness and code quality improved. The likely cause is volume: code got generated faster than review and deployment could absorb it. DORA calls the early dip a J-curve, and you can only tell you're in one if you're tracking more than the adoption number.
+
+[Sonar's 2026 State of Code Developer Survey](https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/) puts numbers on the gap. AI now accounts for 42% of committed code, expected to reach 65% by 2027, and 72% of developers who've tried AI tools use them daily. By any adoption measure that's a win, yet 96% of those developers don't fully trust the code and only 48% say they always verify it before committing. A dashboard that counts only adoption will show you the first half of that story and cheerfully skip the second.
+
+## Four layers of metrics that show whether AI is working
+
+Each table below lists the metric, what it tells you, and the best public baseline I could find, with a note where nothing has been published yet.
+
+### 1. Adoption and penetration
+
+The useful adoption metrics measure how much AI is touching your delivery pipeline, and license counts don't.
+
+| Metric | What it tells you | Industry baseline |
+|---|---|---|
+| % of committed code that is AI-assisted or generated | The denominator for everything else, since it shows how much of your output needs AI-specific scrutiny. | 42% today, ~65% projected by 2027 ([Sonar](https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/)) |
+| Sanctioned vs. shadow usage | The distance between your official adoption number and real usage, which is a governance and security blind spot. | 35% of developers use personal accounts ([Sonar](https://www.sonarsource.com/company/press-releases/sonar-data-reveals-critical-verification-gap-in-ai-coding/)); 90%+ of employees use personal AI tools for work ([MIT NANDA](https://getdx.com/blog/the-ai-divide/)) |
+| Agent-initiated vs. human-initiated PR share | How much pipeline volume starts with an autonomous agent and no human opening the PR. | None published, because most organizations don't track it yet, which says plenty about how new this is. |
+
+### 2. Delivery performance
+
+This is where the DORA metrics live. DORA has tracked five of them since 2024, when Deployment Rework Rate joined the original four (and Mean Time to Recovery became Failed Deployment Recovery Time). They show what happened but not why, and they can't tell you whether a person or a model wrote the change, which I call the attribution gap.
+
+The gap matters more as the AI share of code grows: once AI writes somewhere between 30% and 70% of what you commit, deployment frequency and lead time on their own start to mislead, so pair them with AI attribution and complexity-adjusted throughput.
+
+| Metric | What it tells you | Industry baseline |
+|---|---|---|
+| The DORA five: deployment frequency, lead time for changes, change failure rate, failed deployment recovery time, deployment rework rate | Whether outcomes moved, and (with attribution added) because of what | Deploy frequency: 16.2% of orgs deploy on demand, 23.9% less than monthly. Lead time: 9.4% under an hour, 43.5% over a week. Change failure rate: 0-2% is the ideal, 16.7% hit it. Rework rate: roughly 8-32%, with the benchmark still forming (DORA 2025) |
+| Throughput by percentile | Whether gains are broad or concentrated in a few teams | [CircleCI](https://circleci.com/landing-pages/assets/2026-state-of-software-delivery-report.pdf): throughput up 59% on average, but the top 5% of teams nearly doubled, the median team gained 4%, and the bottom 25% saw nothing measurable. Median team: ~1.7 main-branch runs a day, vs. ~15.6 for top performers (a 9x gap) |
+
+If I could push one metric onto every leadership dashboard it would be the percentile view, because the 59% average makes a lovely slide while the breakdown shows that most of the gain sits with a handful of teams who figured something out the rest haven't.
+
+### 3. Verification cost
+
+This is where the friction that used to live in writing code ended up, and it's the layer most dashboards skip.
+
+| Metric | What it tells you | Industry baseline |
+|---|---|---|
+| Merge Efficiency Ratio (MER) | How many validation cycles it takes to ship one change, since volume without a measure of validation effort is a false signal of progress. | Median 3.9, top 5% at 2.6, the top 20 (CircleCI's elite tier) at 1.3 ([CircleCI Q2 Pulse](https://circleci.com/resources/2026-state-of-software-delivery-q2-pulse/)) |
+| PR review time and no-review-merge rate, segmented by author type | Whether governance is keeping pace with volume | No absolute baseline is published, but [Faros AI](https://www.faros.ai/blog/key-takeaways-from-the-dora-report-2025) (22,000 developers) found median review time up 441% and PRs merging with no review up 31% between low- and high-AI-adoption periods |
+| Cost per shipped change | Whether more throughput is paying for itself | No measured industry average, though elite orgs in [CircleCI's Q2 report](https://circleci.com/blog/five-takeaways-2026-q2-pulse/) grew main-branch throughput 72% in a year while cutting cost per shipped change 31%, and CircleCI also modeled roughly $900K a year in unoptimized delivery cost for a 50-developer team at median MER (a model, so label it as one) |
+
+The 31% matters more to me than the 441%, because rising review time at least means somebody is looking while a rising no-review rate means the safety net is getting skipped. And throughput going up while cost per change goes down is the only version of "AI is paying for itself" I'd put in front of a CFO.
+
+### 4. Trust, reliability, and ROI
+
+The last layer answers the question under all the others: is any of this turning into something the business can point to?
+
+| Metric | What it tells you | Industry baseline |
+|---|---|---|
+| AI-attributed change failure rate vs. overall | Whether speed is being bought with stability | None established, since nobody is tagging deployments by author type at scale yet |
+| Incidents per PR | Whether speed and safety have decoupled somewhere in the pipeline | No absolute baseline, though Faros found it up 242.7% between low- and high-AI-adoption periods |
+| Perceived vs. measured productivity gap | Whether your team's sentiment matches your delivery data | [METR's randomized controlled trial](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/): developers forecast a 24% speedup, felt 20% faster afterward, and measured 19% slower (n=16) |
+| Pilot-to-production conversion rate | Which side of the adoption divide you're on | ~5% of pilots reach measurable value and 95% show no measurable return ([MIT NANDA](https://getdx.com/blog/the-ai-divide/)) |
+
+Some context on those rows:
+
+- **AI-attributed failure rate.** If it runs meaningfully above your human-authored baseline, treat that as a governance signal and tighten review before you scale usage further.
+- **Incidents per PR.** A 242.7% increase means the odds of a production incident per merged change more than tripled, and read next to the no-review-merge rate the story gets uncomfortable fast.
+- **METR.** I like this study because it shows that self-reported speed is a poor delivery metric, even from experienced developers. METR's [later follow-up](https://metr.org/blog/2026-02-24-uplift-update/) pointed toward a speedup, but METR itself calls that data unreliable, so treat both results as snapshots. A periodic blinded comparison of what your team believes against what your delivery data shows is worth building into your review cadence.
+- **MIT NANDA.** The report has its critics and was released as a preliminary report without peer review, so hold the exact percentages loosely, though your own pilot-to-production ratio still tells you which side you're on.
+
+## Baseline yourself before you set targets
+
+Every number above is somebody else's, which makes it useful for orientation and useless as a target. Measure where your org stands today, revisit it as your teams get more fluent with the tools, and expect a few rows to stay blank, since the industry isn't measuring those yet.
+
+## The point of all this
+
+None of these numbers is good or bad on its own. A team with 65% AI-authored code and a flat change failure rate is winning, while a team with the same adoption number and a climbing failure rate is amplifying dysfunction, which is exactly what DORA's amplifier finding predicts.
+
+Adoption is easy to measure and easy to celebrate, but whether it's working takes your delivery data and a willingness to look past the number that makes the slide look good.
+
+What does your dashboard show today, adoption only or delivery too? I'd like to hear in the comments.
+
+---
+
+*Sources: [DORA 2025 State of AI-Assisted Software Development](https://cloud.google.com/resources/content/2025-dora-ai-assisted-software-development-report); [Sonar 2026 State of Code Developer Survey](https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/) and [press release](https://www.sonarsource.com/company/press-releases/sonar-data-reveals-critical-verification-gap-in-ai-coding/); [CircleCI 2026 State of Software Delivery](https://circleci.com/landing-pages/assets/2026-state-of-software-delivery-report.pdf), [Q2 Pulse](https://circleci.com/resources/2026-state-of-software-delivery-q2-pulse/), and [blog recap](https://circleci.com/blog/five-takeaways-2026-q2-pulse/); [Faros AI](https://www.faros.ai/blog/key-takeaways-from-the-dora-report-2025); [METR 2025 study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) and [2026 follow-up](https://metr.org/blog/2026-02-24-uplift-update/); [MIT NANDA, The GenAI Divide](https://getdx.com/blog/the-ai-divide/).*
