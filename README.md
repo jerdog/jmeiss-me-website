@@ -323,7 +323,7 @@ A monthly GitHub Actions workflow (`.github/workflows/sync-badges.yml`) runs the
 
 Each post shows replies, likes, reposts and links from around the web under the article. They are received by [webmention.io](https://webmention.io) (the site advertises `<link rel="webmention">` in every page head), and [Bridgy](https://brid.gy) turns Mastodon and Bluesky replies, likes and reposts into webmentions. The article stays static; a client component loads mentions from `/api/mentions?slug=<slug>`, which queries webmention.io live behind a 5 minute edge cache.
 
-Moderation is after the fact: add a URL or host to `blockedSources` (the reply or page itself) or `blockedAuthors` (a profile or instance) and redeploy. Entries match the start of a URL, ignoring the scheme and `www.`. Mentions from this site's own pages are always hidden.
+Moderation is after the fact: add a URL or host to `blockedSources` (the reply or page itself) or `blockedAuthors` (a profile or instance) and redeploy. A bare host (`spam.example`) blocks that host and its subdomains; an entry with a path (`hachyderm.io/@someone`) blocks that path and anything under it. Scheme, port, `www.` and case are ignored. Mentions from this site's own pages are always hidden.
 
 One-time setup, outside the repo: sign in at webmention.io with `https://jmeiss.me`, then connect Mastodon and Bluesky at brid.gy and use its listen feature only, with publishing left off.
 

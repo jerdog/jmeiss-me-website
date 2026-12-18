@@ -19,6 +19,8 @@ export interface Mention {
   author: MentionAuthor;
   /** Where the mention lives (the reply, the post that links here). */
   url: string;
+  /** The URL webmention.io actually fetched and verified (`wm-source`). */
+  source?: string;
   published?: string;
   /** Plain text only. Never HTML. */
   text?: string;
@@ -76,29 +78,64 @@ function safeHttpUrl(value: unknown): string | undefined {
   }
 }
 
-/** Lowercase, no scheme, no leading `www.`, no trailing slash. */
-function normalizeForMatch(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/^https?:\/\//, "")
-    .replace(/^www\./, "")
-    .replace(/\/+$/, "");
+/** Avatars must be https so a mixed-content or plaintext fetch never leaks the reader's IP. */
+function safeHttpsUrl(value: unknown): string | undefined {
+  const url = safeHttpUrl(value);
+  return url?.startsWith("https://") ? url : undefined;
 }
 
-/** True when `entry` is `url` or a prefix of it that ends at a path boundary. */
+/** Decode %-escapes, but keep the raw path on malformed input rather than failing open. */
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+interface ParsedEntry {
+  host: string;
+  path: string;
+}
+
+/**
+ * Parse a blocklist entry or a mention URL into a lowercase hostname (no port,
+ * userinfo or leading `www.`) and a path without a trailing slash. Entries may
+ * omit the scheme ("spam.example", "hachyderm.io/@someone").
+ */
+function parseForMatch(value: string): ParsedEntry | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+    return {
+      host: u.hostname.toLowerCase().replace(/^www\./, ""),
+      path: safeDecode(u.pathname).toLowerCase().replace(/\/+$/, ""),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A host-only entry blocks that host and its subdomains. An entry with a path
+ * blocks that exact path and anything below it, on that exact host.
+ */
 function matchesEntry(url: string, entry: string): boolean {
-  const u = normalizeForMatch(url);
-  const e = normalizeForMatch(entry);
-  if (!e) return false;
-  if (u === e) return true;
-  if (!u.startsWith(e)) return false;
-  const next = u[e.length];
-  return next === "/" || next === "?" || next === "#";
+  const u = parseForMatch(url);
+  const e = parseForMatch(entry);
+  if (!u || !e || !e.host) return false;
+
+  if (!e.path) return u.host === e.host || u.host.endsWith(`.${e.host}`);
+  if (u.host !== e.host) return false;
+  return u.path === e.path || u.path.startsWith(`${e.path}/`);
 }
 
 export function isBlocked(mention: Mention, blocklist: Blocklist): boolean {
-  if (blocklist.blockedSources.some((e) => matchesEntry(mention.url, e))) return true;
+  const sources = mention.source ? [mention.url, mention.source] : [mention.url];
+  if (blocklist.blockedSources.some((e) => sources.some((src) => matchesEntry(src, e)))) {
+    return true;
+  }
   const authorUrl = mention.author.url;
   if (authorUrl && blocklist.blockedAuthors.some((e) => matchesEntry(authorUrl, e))) return true;
   return false;
@@ -122,6 +159,7 @@ function hostOf(url: string): string {
 interface RawEntry {
   "wm-id"?: unknown;
   "wm-property"?: unknown;
+  "wm-source"?: unknown;
   url?: unknown;
   published?: unknown;
   "wm-received"?: unknown;
@@ -145,8 +183,9 @@ function toMention(raw: RawEntry): Mention | null {
   return {
     id: String(raw["wm-id"] ?? url),
     kind,
-    author: { name: name || "Someone", url: authorUrl, photo: safeHttpUrl(raw.author?.photo) },
+    author: { name: name || "Someone", url: authorUrl, photo: safeHttpsUrl(raw.author?.photo) },
     url,
+    source: safeHttpUrl(raw["wm-source"]),
     published,
     text: kind === "reply" || kind === "mention" ? clip(raw.content?.text, MAX_TEXT) : undefined,
   };
