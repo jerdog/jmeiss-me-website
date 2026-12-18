@@ -241,6 +241,7 @@ Aside from `content/posts/`, all editable copy lives in plain **YAML** files und
 | `content/data/drinking.yaml`    | Optional structured coffee/spirit entries below the `/now` drinking snapshot on `/about`. |
 | `content/data/badges.yaml`      | Credly badge wall on `/about`. Regenerate with `npm run sync-badges`. |
 | `content/data/services.yaml`    | "What i actually do" cards on the home page.          |
+| `content/data/mentions.yaml`    | Web mentions: webmention.io domain and the moderation blocklist — see below. |
 
 **How editing works**
 
@@ -317,6 +318,14 @@ npm run sync-badges
 This rewrites `content/data/badges.yaml` from the public Credly profile JSON. Commit the result after reviewing.
 
 A monthly GitHub Actions workflow (`.github/workflows/sync-badges.yml`) runs the same command and opens a PR when anything changed. It needs *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests* enabled, and like other scheduled workflows it only runs once it is on `main`.
+
+### `content/data/mentions.yaml` — web mentions
+
+Each post shows replies, likes, reposts and links from around the web under the article. They are received by [webmention.io](https://webmention.io) (the site advertises `<link rel="webmention">` in every page head), and [Bridgy](https://brid.gy) turns Mastodon and Bluesky replies, likes and reposts into webmentions. The article stays static; a client component loads mentions from `/api/mentions?slug=<slug>`, which queries webmention.io live behind a 5 minute edge cache.
+
+Moderation is after the fact: add a URL or host to `blockedSources` (the reply or page itself) or `blockedAuthors` (a profile or instance) and redeploy. Entries match the start of a URL, ignoring the scheme and `www.`. Mentions from this site's own pages are always hidden.
+
+One-time setup, outside the repo: sign in at webmention.io with `https://jmeiss.me`, then connect Mastodon and Bluesky at brid.gy and use its listen feature only, with publishing left off.
 
 ### `content/data/talks.yaml` — `/speaking`
 

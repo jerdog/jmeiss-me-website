@@ -15,7 +15,7 @@ A staged, low-risk migration from the current Hugo static site to Next.js, prese
 
 **Non-goals (for v1)**
 - No CMS. Posts stay as files in the repo.
-- No comments system. Mastodon/Bluesky reply links only.
+- No native comments system. Replies, likes and reposts come from Webmentions (see §9, decision 2).
 - No newsletter integration in v1 (can be added later).
 - No i18n.
 
@@ -205,7 +205,7 @@ A `pnpm new-post "Title here"` script scaffolds the file with today's date and a
 ## 9. Open questions for Jeremy — decisions
 
 1. **Post URL pattern: keep `/posts/:slug`** (revised from the earlier "use proposed" answer). The route stays `/posts`; user-facing link text, labels and search copy say "writing". No route rename or redirect work needed. The §2 route table and Hugo redirect list above still show the originally proposed `/writing` paths; treat `/posts/:slug` as canonical.
-2. **Comments: Mastodon replies + Webmentions.** Mastodon replies are the primary conversation; Webmentions are wired alongside. ⬜ Not implemented yet.
+2. **Comments: Mastodon replies + Webmentions.** Mastodon replies are the primary conversation; Webmentions are wired alongside. ✅ Implemented: webmention.io receives, Bridgy bridges Mastodon and Bluesky, `/api/mentions` fetches live behind a 5 minute edge cache, and `content/data/mentions.yaml` holds the blocklist. Needs the webmention.io and Bridgy account setup described in the README.
 3. **Newsletter: deferred to an undetermined future date.** Not part of v1 or v1.1.
 4. **Repo: `github.com/jerdog/jmeiss-me-website`.**
 5. **`/now` updates: git-committed `content/data/now.yaml`, edited from the GitHub web/mobile editor.** Reasons: it already works that way, pushes deploy automatically, the history is free, and there is no runtime token or extra service to fail. If git ever feels too heavy, the fallback is a *secret* (unlisted) gist fetched at build time, picked up by the existing daily rebuild hook. A fully private gist would need an API token in the build, so it is not recommended.
