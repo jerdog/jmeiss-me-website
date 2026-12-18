@@ -6,7 +6,10 @@
 #
 # Moderation is after the fact: add an entry below and the mention disappears
 # on the next cache refresh (up to ~5 minutes after deploy). Entries are
-# matched against the start of a URL, ignoring the scheme and a leading `www.`.
+# matched by hostname: "spam.example" blocks that host and its subdomains, and
+# "hachyderm.io/@someone" blocks that exact path and anything under it on that
+# host. Scheme, port, `www.` and case are ignored. `blockedSources` is checked
+# against both the mention URL and the source page webmention.io verified.
 #
 #   blockedSources  the page that holds the mention (the reply, the post)
 #   blockedAuthors  the profile URL of the person who made it
