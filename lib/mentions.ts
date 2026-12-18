@@ -109,7 +109,7 @@ function parseForMatch(value: string): ParsedEntry | null {
   try {
     const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
     return {
-      host: u.hostname.toLowerCase().replace(/^www\./, ""),
+      host: normalizeHost(u.hostname),
       path: safeDecode(u.pathname).toLowerCase().replace(/\/+$/, ""),
     };
   } catch {
@@ -148,9 +148,20 @@ function clip(value: unknown, max: number): string | undefined {
   return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
 }
 
+/**
+ * Lowercase hostname without a port, trailing dots (`evil.example.` is the same
+ * host in DNS) or leading `www.` labels, so every comparison sees one spelling.
+ */
+function normalizeHost(hostname: string): string {
+  return hostname
+    .toLowerCase()
+    .replace(/\.+$/, "")
+    .replace(/^(www\.)+/, "");
+}
+
 function hostOf(url: string): string {
   try {
-    return new URL(url).host.replace(/^www\./, "");
+    return normalizeHost(new URL(url).hostname);
   } catch {
     return "";
   }
