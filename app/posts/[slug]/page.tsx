@@ -5,6 +5,7 @@ import { BPaper } from "@/components/surfaces/BPaper";
 import { Container } from "@/components/layout/Container";
 import { PostHeader } from "@/components/post/PostHeader";
 import { ContentsRail } from "@/components/post/ContentsRail";
+import { Mentions } from "@/components/post/Mentions";
 import { RelatedPosts } from "@/components/post/RelatedPosts";
 import { MDXContent } from "@/components/post/MDXContent";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -109,6 +110,10 @@ export default async function PostPage({ params }: PageProps) {
 
           <ContentsRail entries={toc} />
         </div>
+      </Container>
+
+      <Container>
+        <Mentions slug={post.urlSlug} />
       </Container>
 
       <Container>

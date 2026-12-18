@@ -24,7 +24,7 @@ Before calling work done, run `typecheck`, `lint`, and `build`. `npm run build` 
 
 - **Routes:** the post route stays `/posts/<slug>`. User-facing copy says "writing", not "posts". Do not rename the route.
 - **Copy style:** no em dashes, and avoid AI-sounding phrasing in site copy.
-- **Site data:** site title, bio, socials and similar live in `content/data/site.yaml`. Talks, now, badges and drinking data are also YAML under `content/data/`. Edit the YAML, not the components.
+- **Site data:** site title, bio, socials and similar live in `content/data/site.yaml`. Talks, now, badges, drinking data and the web mentions blocklist (`mentions.yaml`) are also YAML under `content/data/`. Edit the YAML, not the components.
 - **Posts:** MDX in `content/posts/` with frontmatter parsed by `lib/posts.ts` (zod schema). Frontmatter fields are documented in the README table.
 - **Feeds and sitemap:** `/index.xml`, `/atom.xml`, `/feed.json` and `/sitemap.xml` are route handlers pre-rendered by `scripts/generate-static-routes.ts`, because Workers have no filesystem. Changes to them must work through that script.
 - **Secrets:** never commit `.env` files or tokens. The contact form uses Turnstile and Cloudflare email; keep keys in Worker secrets.

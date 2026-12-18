@@ -1,0 +1,25 @@
+# Web mentions shown under each post (replies, likes, reposts, links).
+#
+# Mentions are received by webmention.io and fetched live by /api/mentions.
+# Mastodon and Bluesky replies, likes and reposts arrive through Bridgy
+# (https://brid.gy), which turns them into webmentions.
+#
+# Moderation is after the fact: add an entry below and the mention disappears
+# on the next cache refresh (up to ~5 minutes after deploy). Entries are
+# matched against the start of a URL, ignoring the scheme and a leading `www.`.
+#
+#   blockedSources  the page that holds the mention (the reply, the post)
+#   blockedAuthors  the profile URL of the person who made it
+
+# Domain registered at https://webmention.io (sign in with your site URL).
+webmentionDomain: jmeiss.me
+
+# Hide everything from a host or a single post.
+#   - spam.example
+#   - https://hachyderm.io/@someone/112233445566
+blockedSources: []
+
+# Hide everything from one person or one whole instance.
+#   - https://hachyderm.io/@someone
+#   - https://bsky.app/profile/someone.bsky.social
+blockedAuthors: []

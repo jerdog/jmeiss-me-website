@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { ScrollToTopOnNavigate } from "@/components/layout/ScrollToTopOnNavigate";
 import { siteConfig } from "@/content/site";
+import { mentionsConfig } from "@/content/mentions";
 
 const youngSerif = Young_Serif({
   subsets: ["latin"],
@@ -89,6 +90,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${youngSerif.variable} ${plexSans.variable} ${kalam.variable} ${plexMono.variable}`}
     >
+      <head>
+        {/* Webmention discovery: senders (and Bridgy) POST mentions to webmention.io. */}
+        <link
+          rel="webmention"
+          href={`https://webmention.io/${mentionsConfig.webmentionDomain}/webmention`}
+        />
+      </head>
       <body
         className="body-shell"
         // Netlify deploy previews inject a `<div data-netlify-deploy-id>`
