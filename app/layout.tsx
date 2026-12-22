@@ -99,11 +99,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body
         className="body-shell"
-        // Netlify deploy previews inject a `<div data-netlify-deploy-id>`
-        // outside `</html>` which the browser hoists into <body>. React then
-        // sees an unexpected child during hydration and throws #418. The drawer
-        // is preview-only and harmless, so suppressing on the body is correct.
-        // Production won't have anything injected.
+        // Tolerate nodes that browser extensions or preview toolbars inject
+        // into <body> before hydration (React would otherwise throw #418).
         suppressHydrationWarning
       >
         <a

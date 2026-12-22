@@ -83,9 +83,10 @@ The first `main` build failed at upload ("conflicting remote Worker changes"), n
 
 ## Phase 4: cleanup (after about a week of stable running)
 
-- [ ] Remove Netlify: delete or unlink the site; delete `netlify.toml` and the `@netlify/plugin-nextjs` devDependency.
-- [ ] README: now deployed on Cloudflare Workers (vinext), Node 24, npm 12; drop Netlify references.
-- [ ] Delete stale `docs/implementation-plan.md`, `docs/data.js`, `docs/direction-b-v2.jsx` (Hugo/Vercel-era design docs).
+- [x] Repo: deleted `netlify.toml` and the `@netlify/plugin-nextjs` devDependency (kept the `yaml-loader` rule: the Next build still runs inside the Cloudflare build).
+- [ ] Netlify itself: delete or unlink the site `jmeiss-me-toha` in the Netlify dashboard (not a repo change).
+- [x] README: deployed on Cloudflare Workers (vinext); Netlify references removed.
+- [x] Deleted `docs/data.js` and `docs/direction-b-v2.jsx`. **Kept** `docs/implementation-plan.md`: it now records the decisions on the open questions (Mastodon + Webmentions comments, newsletter deferred) and the migration status.
 - [ ] Delete branches: `cloudflare-migration-2`, `audit-fixes` (local), `sesh/*` leftovers. Keep `legacy-hugo`.
 - [ ] After ~30 days, decide whether to retire `legacy.jmeiss.me` (Worker `jmeiss-me-legacy`, branch `legacy-hugo`).
 - [ ] Secrets housekeeping: delete the old build token ("jmeiss-me-website build token"), revoke the GitHub

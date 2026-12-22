@@ -1,7 +1,7 @@
 # Cloudflare migration (branch `cloudflare-migration`)
 
 Moves hosting from Netlify to Cloudflare Workers using [vinext](https://github.com/cloudflare/vinext).
-The Next.js/Netlify path still works side by side: `npm run build` is unchanged.
+`npm run build` (Next.js) is unchanged and still runs inside the Cloudflare build to produce the Pagefind index.
 
 ## Choices made
 - Platform: Cloudflare Workers (`cloudflare.config.ts`, Worker name `jmeiss-me-website`)
@@ -57,8 +57,8 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
 6. **`legacy.jmeiss.me`.** Ready on branch `legacy-hugo` (Hugo 0.124.1 build verified: 86 pages, noindex headers,
    no build-time fetch from X). To go live: create a second Worker `jmeiss-me-legacy` in Workers Builds on that
    branch, using the settings in `LEGACY.md` on that branch, and attach the custom domain *before* the cutover.
-7. **Cleanup after cutover.** Remove `netlify.toml`, `@netlify/plugin-nextjs`, and the webpack
-   `yaml-loader` rule if Next is no longer used for builds.
+7. ~~Cleanup after cutover.~~ Done: `netlify.toml` and `@netlify/plugin-nextjs` are removed. The `yaml-loader` rule stays
+   because the Next build still runs inside the Cloudflare build.
 
 ## Note: "conflicting remote Worker changes" aborts CI deploys
 If the Worker's dashboard config differs from `cloudflare.config.ts` (this happened with the placeholder Worker:
