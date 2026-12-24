@@ -1,0 +1,157 @@
+---
+title: "My bots were healthy. They just weren't answering anyone."
+date: 2026-12-24
+draft: true
+tags: [ai, agents, bots, cloudflare, bluesky, observability]
+excerpt: "What building three social bots with Claude taught me about green dashboards, and about my own prompts."
+author:
+  name: Jeremy Meiss
+  image: /images/author/jeremy-meiss.jpg
+---
+
+On Christmas Eve I found out my pop-punk bot had been ignoring people since August.
+
+It had not crashed. Every three minutes it woke up, checked Bluesky for mentions, found none, and marked the run successful. The dashboard was a wall of green. It even kept posting lyrics twice a day, like someone who talks at parties and never listens.
+
+The last mention it had noticed was on August 3. Its grunge sibling had gone deaf on October 3. Between them, at least ten posts from actual humans had gone unanswered.
+
+Building these things was fast. Noticing they had stopped working took almost five months. That gap is what this post is about.
+
+## Meet the Bots
+
+There are three, and they all run on Cloudflare Workers.
+
+- [@iamjerbot](https://bsky.app/profile/iamjerbot.bsky.social) is the oldest. It started on Twitter over 10 years ago as @jerdog\_ebooks, which I closed after Mucking Fusk ruined the platform. I began porting it to Bluesky in November 2024. It chews through years of my old tweets with a Markov chain and posts the results to Bluesky and Mastodon. If you reply, a language model answers. ([code](https://github.com/jerdog/serverless-social-bot))
+- [@pop-punk-bot](https://bsky.app/profile/pop-punk-bot.bsky.social) answers mentions with a 2000s pop-punk lyric that fits what you said. ([code](https://github.com/blueDog-Consulting/pop-punk-bluesky))
+- [@grungebot](https://bsky.app/profile/grungebot.bsky.social) is the same idea, wearing flannel. ([code](https://github.com/blueDog-Consulting/bluesky-grunge-bot))
+
+I built the two lyric bots with Claude this summer, and Claude wrote most of their code. That matters for the rest of this story, because it also wrote several of the bugs. I approved them.
+
+## How a Post Becomes a Lyric
+
+Say you mention the pop-punk bot and complain about your week.
+
+1. A scheduled Worker checks for new mentions every three minutes.
+2. Workers AI turns your post into an embedding, which is a list of numbers that stands in for its meaning.
+3. Vectorize, Cloudflare’s vector database, finds the lyric lines closest to that meaning.
+4. A second model reads your post beside those candidates and picks the line that lands.
+5. The bot adds the lines leading up to that one, credits the band and song, and replies.
+
+{/* TODO image: mention-to-reply diagram, from the repo docs */}
+
+Step 4 exists because “close in meaning” and “funny as a reply” are different things. These days it is [Clef-flash](https://developers.cloudflare.com/workers-ai/models/clef-flash/), a decision model. You hand it a question and a list of options, and it returns a probability for each one. It never writes text, so it cannot invent a lyric.
+
+Step 5 exists because of a complaint from me, which I will get to.
+
+A word on lyrics, since someone will ask. They are copyrighted. The bots fetch them from lyrics APIs instead of scraping sites, post a short credited quote, and never post a full song. The repos hold band names and no lyrics.
+
+## The Grunge Bot Had an Identity Crisis
+
+The pop-punk bot worked, so in early August I asked for a grunge copy. It was live in under two days. I pointed it at a post to try it out, and it replied.
+
+From the pop-punk account.
+
+Each bot keeps its Bluesky login in Cloudflare’s key-value storage, in a space named after the bot with `STATE` on the end. Our setup script found that space like this:
+
+```js
+namespaces.find((n) => n.title.endsWith("STATE"))
+```
+
+With one bot, that is correct. With two, it returns whichever comes back first. The grunge bot had picked up the pop-punk bot’s saved login and never looked at its own. Every test passed, because every test was written in a world with one bot.
+
+The script now matches the exact name, and a deploy stops if a bot is pointed at another bot’s storage.
+
+## Three Ways to Be Green and Broken
+
+That one was easy to catch, because it was wrong in public. These three were not.
+
+**The schedule that ran nothing.** In July I changed the polling interval in one file. A second file also listed the schedule, and the two were matched by exact text. Cloudflare fired the job on time, the code did not recognize it, and it quietly returned. The health page stayed green. Claude found it by accident the same day, during a cleanup pass. Now a test compares the two files.
+
+**The model nobody listened to.** Remember step 4? Until Christmas Eve, the lyric bots had never used it. The model was answering, and the code looked for the answer in the wrong place:
+
+```js
+// what the code read
+result.response
+
+// where the answer was
+result.choices[0].message.content
+```
+
+Finding nothing, it fell back to the top line from an earlier ranking step. Those replies read fine, so nobody noticed. All 60 replies on record were fallbacks.
+
+Here is the part that stings. We had already fixed this exact bug, in the other bot, on July 26. Eighteen minutes after that fix, Claude looked into the same symptom in the pop-punk bot and decided the picks were fine and the label was wrong. It even added a dashboard tile showing how often the model’s pick was used, so we would know for sure. The tile was right there for five months. I did not read it.
+
+**The bookmark that pointed backwards.** This is the Christmas Eve one. After each check, the bot saved Bluesky’s pagination cursor so the next check could pick up from there. Except that cursor leads to *older* notifications. Once there was more than a page of them, the bot was reading history and reporting, truthfully, that it contained nothing new.
+
+Now each check starts at the newest notification and reads back 24 hours. I mentioned both bots after the fix went out, and both answered in under two minutes.
+
+{/* TODO image: screenshot of my December 24 post with both replies */}
+
+All three have the same shape. The job ran, reported success, and did nothing useful. I was measuring whether the bot was *awake*.
+
+## I Went Back and Read My Prompts
+
+It would be easy to blame the agent here. So I went back through what I had typed. The quotes below are verbatim. The rewrites are hindsight, and I have not rerun history to prove they work.
+
+### The opener that assumed telepathy
+
+> did you get what I’m wanting to build?
+
+That was my first message, to a fresh session with an empty repo. Claude said it had no context, asked some questions, and planned a bot that posted band trivia and new releases. A perfectly good plan for something I did not want.
+
+Then I pasted the sentence I thought it already had:
+
+> I want to create a bluesky bot that lives on Cloudflare and responds to posts with contextual responses using lyrics from 2000s pop punk songs.
+
+One sentence, and the design it produced is still the one running today. What I would add now is a finish line:
+
+> Done means I can mention it from my own account and get a fitting reply within five minutes. Before you plan, ask me anything that would change the design.
+
+### The one I would send again
+
+The first test reply was a single line that made no sense alone. I pasted what the bot said, linked the post it was answering, wrote out the seven-line reply I wanted, and said why: the extra lines “contextualize the response,” and it still “stays within the 300 character limit.”
+
+Actual, expected, reason, constraint. Claude came back with a schema change, a migration, and a rule I had not thought of: never join two lines that are not next to each other in the song. That is step 5, and it is the best thing about these bots.
+
+### The one that hid a decision
+
+> let’s create a new bot and a new repository (jerdog/bluesky-grunge-bot) that replicates what we have done here for a 1990s grunge band bot
+
+“Replicates” was carrying a lot of weight. I meant the code. I did not say what must *never* be shared. Today I would add:
+
+> Before you copy anything, list everything that identifies the first bot or stores its state. Give the new bot its own, and make the deploy fail if the two ever overlap.
+
+### The one that cost me months
+
+On August 7, I noticed the pop-punk bot had not answered me:
+
+> a reply was posted almost 20 minutes ago and it still hasn’t been replied to
+
+A fair bug report. But that session could not reach Bluesky or my Cloudflare account, and it said so. It read the code instead, found a real weakness, and offered it as the likely cause. I said “merge to main.” The bot had been deaf for four days by then, for a different reason, and it stayed deaf until Christmas Eve.
+
+The fix was good. It fixed something else. And I can find nothing in the thread where either of us checked that the next reply arrived.
+
+> Don’t change any code yet. Check the run history and tell me the last mention the bot actually saw. Separate what you confirmed live from what you inferred from the code. If you can’t reach the live bot, stop and tell me what to run.
+
+### The one I never sent
+
+After that July 26 fix, one more line would have saved five months of ignored lyrics:
+
+> Now check the other repo for the same bug.
+
+Versions of those last two are now standing instructions for the project, so I do not have to remember them. (The second one still only covers the two lyric bots. The bug that got away came from the third. I should fix that.)
+
+## What I Would Copy
+
+- **Count outcomes, and look at the count.** “Runs succeeded” is about the scheduler. “Mentions answered” is about the bot. A number nobody reads is decoration.
+- **Check from the outside.** What finally caught this was a daily check that compares public mentions on Bluesky with the bot’s replies. It found the problem on its first run, because it did not take the bot’s word for it.
+- **Test against a real response.** Our tests for the model’s answer used a shape we had assumed. They passed for five months.
+- **Fix it everywhere.** If you copied the code, you copied the bug.
+
+## Where This Leaves Me
+
+Earlier this month I wrote about [developers who felt faster and measured slower](/posts/predicted-faster-felt-faster-measured-slower), and I said not to trust the sensation of speed. Then I went and found a bot that had felt healthy for almost five months. There. I took my own advice, eventually.
+
+I would build these with an agent again tomorrow. I got two new bots and a much healthier old one, with dashboards and tests, out of about a week of side-project time. What I did not get for free was knowing whether any of it was doing its job. That part was mine.
+
+Go bother the bots. Mention [@pop-punk-bot](https://bsky.app/profile/pop-punk-bot.bsky.social) or [@grungebot](https://bsky.app/profile/grungebot.bsky.social) and tell them about your day. If they do not answer, I want to hear about it. I am on Bluesky at [@jerdog.dev](https://bsky.app/profile/jerdog.dev), and this time I am checking.
