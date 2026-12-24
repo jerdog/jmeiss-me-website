@@ -406,7 +406,7 @@ Use `upcomingTalks` for anything that should **drop off the site** after the eve
 | `npm run build:vinext`          | `prepare:static` then `vite build` — output in `dist/` and `.cloudflare/`. |
 | `npm run start:vinext`          | Local Workers preview on `:4173`. |
 | `npm run smoke -- <url>`        | Post-deploy smoke test (no dependencies): checks pages, static files, feeds, redirects, 404s and headers against a base URL, and exits 1 on any failure. Example: `npm run smoke -- https://jmeiss.me`. |
-| `npm run deploy:vinext`         | `prepare:static` then `scripts/cf-deploy.mjs`: a branch preview on non-`main` Workers Builds branches, otherwise a production deploy. Needs `npx cf auth login` or `CLOUDFLARE_API_TOKEN` locally. |
+| `npm run deploy:vinext`         | `scripts/cf-deploy.mjs` (runs `prepare:static` first unless `--skip-build` is passed): a branch preview on non-`main` Workers Builds branches, otherwise a production deploy. Needs `npx cf auth login` or `CLOUDFLARE_API_TOKEN` locally. |
 | `npm run port-shortcodes`       | Migration helper — rewrites Hugo shortcodes to MDX components. Idempotent. |
 
 ## URLs, redirects, and feeds
@@ -436,7 +436,7 @@ The site runs as a single Worker, `jmeiss-me-website`, defined in `cloudflare.co
 | Setting | Production (`main`) | Previews (other branches) |
 |---------|---------------------|---------------------------|
 | Build command | `npm run build:vinext` | `npm run build:vinext` |
-| Deploy command | `npm run deploy:vinext -- --skip-build` | `npm run deploy:vinext -- --no-promote` |
+| Deploy command | `npm run deploy:vinext -- --skip-build` | `npm run deploy:vinext -- --skip-build` |
 
 `scripts/cf-deploy.mjs` picks `vinext-cloudflare previews deploy` for non-`main` branches (`WORKERS_CI_BRANCH`) and the normal deploy otherwise. Each branch gets its own build trigger when first built, with the token that existed at that moment; if a branch's trigger has a stale token, push the same commit to a new branch name. Details and gotchas: [`docs/cloudflare-migration.md`](docs/cloudflare-migration.md).
 
