@@ -26,11 +26,11 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
 1. ~~Feeds and sitemap 500 on Workers~~ **Fixed.** vinext does not prerender route handlers and
    Workers have no filesystem, so `scripts/generate-static-routes.ts` runs the real handlers in
    Node and writes `index.xml`, `atom.xml`, `feed.json` and `sitemap.xml` into `public/`
-   (gitignored). `build:vinext` and `deploy:vinext` run it first; `npm run build` (Next) runs it
+   (gitignored). `build:vinext` runs it first, and `deploy:vinext` does too unless `--skip-build` is passed; `npm run build` (Next) runs it
    with `--clean` via `prebuild`. `app/sitemap.ts` became `app/sitemap.xml/route.ts`, because
    vinext serves metadata routes itself and they take precedence over static files. Verified in
    the Workers preview (all four return 200; sitemap has 47 URLs).
-2. ~~Pagefind search~~ **Fixed.** `build:vinext` and `deploy:vinext` run `prepare:static` first: the Next build
+2. ~~Pagefind search~~ **Fixed.** `build:vinext` runs `prepare:static` first (and `deploy:vinext` does when not given `--skip-build`): the Next build
    (which produces the Pagefind index from the same HTML/URLs) then `generate:static` (feeds + sitemap),
    so `public/pagefind/` is copied into the static assets. Verified from a clean tree and in the Workers
    preview (entry, index and fragment files all 200). Cost: a Next build runs inside each vinext build.
@@ -48,7 +48,7 @@ and `/_next/image`. The Next build, typecheck, lint, a11y audit and link check s
      (behind `npm run deploy:vinext`) runs `vinext-cloudflare previews deploy` when `WORKERS_CI_BRANCH` is set and
      not `main`, and the normal production deploy otherwise, so one dashboard command works for both.
    - Settings: production (`main`) build `npm run build:vinext`, deploy `npm run deploy:vinext -- --skip-build`;
-     previews deploy `npm run deploy:vinext -- --no-promote`; both with `NODE_VERSION=24` and the same build token
+     previews deploy `npm run deploy:vinext -- --skip-build` (without it the Next and vite builds run a second time); both with `NODE_VERSION=24` and the same build token
      (`new-jmeiss-me-token-2026-12-14`, needs Workers Scripts: Edit). Retrying a build re-runs its *old commit*.
    - **Not yet exercised:** the production path (only runs on `main`). The first `main` build after the cutover
      is its real test.
