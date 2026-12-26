@@ -31,7 +31,10 @@ export function RecentEssays({ posts }: RecentEssaysProps) {
                   ·{String(i + 1).padStart(2, "0")}
                 </span>
                 <span>
-                  <span className="recent-essays__title">{p.title}</span>
+                  <span className="recent-essays__title">
+                    {p.title}
+                    {p.draft ? <span className="draft-label">draft</span> : null}
+                  </span>
                   <span className="recent-essays__tags">
                     {p.tags.map((t) => `#${t}`).join(" ")}
                   </span>

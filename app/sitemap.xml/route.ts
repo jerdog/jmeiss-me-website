@@ -10,8 +10,8 @@ export const dynamic = "force-static";
  */
 async function buildEntries(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
-  const posts = await getAllPosts();
-  const tags = await getAllTags();
+  const posts = await getAllPosts({ includeDrafts: false });
+  const tags = await getAllTags({ includeDrafts: false });
   const newest = posts[0]?.date ? new Date(posts[0].date) : new Date();
 
   const staticPages: MetadataRoute.Sitemap = [

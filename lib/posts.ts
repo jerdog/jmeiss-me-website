@@ -406,7 +406,8 @@ async function readAllPosts(): Promise<Post[]> {
 }
 
 function isPublished(post: Post, opts: ParseOptions): boolean {
-  if (post.draft && !opts.includeDrafts) return false;
+  const includeDrafts = opts.includeDrafts ?? process.env.NODE_ENV === "development";
+  if (post.draft && !includeDrafts) return false;
   return true;
 }
 

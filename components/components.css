@@ -694,6 +694,19 @@
     @apply flex h-full min-h-[220px] flex-col gap-2.5 px-7 py-6;
   }
 
+  /* Drafts only render in `npm run dev`; these make them obvious there. */
+  .post-card--draft {
+    @apply border-2 border-dashed border-warm opacity-90;
+  }
+
+  .post-header--draft {
+    @apply border-2 border-dashed border-warm;
+  }
+
+  .draft-label {
+    @apply ml-2 inline-block rounded-sm bg-highlight px-1.5 py-0.5 align-middle font-mono text-[0.7rem] font-bold uppercase leading-none tracking-[0.12em] text-ink;
+  }
+
   .post-card__meta--light {
     @apply flex justify-between font-mono text-xs uppercase tracking-[0.12em] text-accent;
   }
