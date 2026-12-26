@@ -21,7 +21,7 @@ Requires Node 24+. Two toolchains share one codebase:
 | Check Workers behavior | `npm run dev:vinext` | vinext/Vite dev server on `:3001`. |
 | Production preview | `npm run build:vinext && npm run start:vinext` | Local Workers preview on `:4173`. |
 
-Drafts (`draft: true`) are visible in `npm run dev` so you can preview them locally; the production build excludes them from the static export and from `/sitemap.xml`, `/index.xml`, and the search index.
+Drafts (`draft: true`) are visible in `npm run dev` so you can preview them locally, marked with a "draft" label and a dashed border; the production build excludes them from the static export and from `/sitemap.xml`, `/index.xml`, and the search index.
 
 ## Project structure
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card } from "@/components/surfaces/Card";
 import type { PostSummary } from "@/lib/posts";
 import { formatShortDate } from "@/lib/format";
+import { cn } from "@/lib/cn";
 
 interface PostCardProps {
   post: PostSummary;
@@ -17,10 +18,13 @@ export function PostCard({ post, index = 0, dark }: PostCardProps) {
       <Card
         variant={isDark ? "ink" : "card"}
         shadow={isDark ? "warm" : "ink-md"}
-        className="post-card"
+        className={cn("post-card", post.draft && "post-card--draft")}
       >
         <div className={isDark ? "post-card__meta--dark" : "post-card__meta--light"}>
-          <span>· essay {String(post.essayNumber).padStart(3, "0")} ·</span>
+          <span>
+            · essay {String(post.essayNumber).padStart(3, "0")} ·
+            {post.draft ? <span className="draft-label">draft</span> : null}
+          </span>
           <span>{post.readMinutes} min</span>
         </div>
         <h2 className="post-card__title">{post.title}</h2>

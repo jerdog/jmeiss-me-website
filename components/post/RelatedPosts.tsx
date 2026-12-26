@@ -17,7 +17,10 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
         {posts.map((p) => (
           <Link key={p.urlSlug} href={`/posts/${p.urlSlug}`} className="block h-full">
             <Card variant="card" shadow="ink-sm" className="related-posts__card">
-              <p className="related-posts__date">{formatShortDate(p.date)}</p>
+              <p className="related-posts__date">
+                {formatShortDate(p.date)}
+                {p.draft ? <span className="draft-label">draft</span> : null}
+              </p>
               <p className="related-posts__post-title">{p.title}</p>
             </Card>
           </Link>

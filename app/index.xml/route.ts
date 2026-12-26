@@ -13,7 +13,7 @@ import { siteConfig } from "@/content/site";
 export const dynamic = "force-static";
 
 export async function GET(): Promise<Response> {
-  const posts = await getAllPosts();
+  const posts = await getAllPosts({ includeDrafts: false });
   const updated = posts[0]?.date ? new Date(posts[0].date) : new Date();
 
   const feed = new Feed({

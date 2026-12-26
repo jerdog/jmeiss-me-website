@@ -5,6 +5,7 @@ import type { PostSummary } from "@/lib/posts";
 import { siteConfig } from "@/content/site";
 import { formatLongDate } from "@/lib/format";
 import { roleCompanyLine } from "@/lib/person-line";
+import { cn } from "@/lib/cn";
 
 interface PostHeaderProps {
   post: PostSummary;
@@ -19,8 +20,12 @@ export function PostHeader({ post, number }: PostHeaderProps) {
   const origin = post.canonical ? new URL(post.canonical).hostname.replace(/^www\./, "") : null;
 
   return (
-    <Card variant="card" shadow="ink" className="post-header">
-      {number !== undefined ? (
+    <Card variant="card" shadow="ink" className={cn("post-header", post.draft && "post-header--draft")}>
+      {post.draft ? (
+        <Tape rotation={-3} color="highlight" className="post-header__tape">
+          draft · not published
+        </Tape>
+      ) : number !== undefined ? (
         <Tape rotation={-3} color="warm" textColor="paper" className="post-header__tape">
           post #{number}
         </Tape>
