@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         <Tape rotation={-3} color="highlight">
           side projects
         </Tape>
-        <h1 className="page-title-speaking">things i built because i wanted them to exist.</h1>
+        <h1 className="page-title-speaking">things i built because i needed them. you might too.</h1>
         <p className="page-lede-narrow">
           bots, apps, and claude skills. some are useful, some are for fun, a few are both.
         </p>
