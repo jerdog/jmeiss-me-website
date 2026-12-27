@@ -189,7 +189,7 @@ Anything Markdown supports works (headings, lists, links, blockquotes, code fenc
 | `Tape`      | Inline "tape sticker" decoration.                          | `rotation`, `color`, `textColor`. |
 | `PostImage` | Used by Markdown image syntax `![alt](src)` automatically. | You usually don't render this directly. |
 
-Plain markdown images (`![alt](/images/posts/foo.png)`) are routed to `<PostImage>`, which uses `next/image` with `sizes="(min-width: 768px) 720px, 100vw"`. Animated GIFs (`*.gif`) are detected and rendered with `unoptimized` so they actually animate; `next/image` would otherwise log a warning and produce a still frame.
+Plain markdown images (`![alt](/images/posts/foo.png)`) are routed to `<PostImage>`, which uses `next/image` at a default width of 640px (set `width` on `<Figure>` or a raw `<img>` to change it). Write it as a string, `width="600"`: posts are compiled with `next-mdx-remote`, which strips JavaScript expression props such as `width={600}`, so the default would apply silently. Animated GIFs (`*.gif`) are detected and rendered with `unoptimized` so they actually animate; `next/image` would otherwise log a warning and produce a still frame.
 
 ### Linking to other posts
 
