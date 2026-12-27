@@ -56,7 +56,8 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── icons/                 # Inline SVG icon component (Font Awesome subset)
 │   ├── layout/                # Nav, Footer, Container, ScrollToTop, SearchDialog, SearchModal
 │   ├── post/                  # MDXContent, PostHeader, ContentsRail, RelatedPosts,
-│   │                          #  YouTube, XEmbed, Figure, Button, Callout, PullQuote, PostImage
+│   │                          #  YouTube, XEmbed, Figure, Button, Callout, PullQuote, PostImage,
+│   │                          #  ZoomImage (click-to-enlarge overlay), image-defaults
 │   ├── posts/                 # PostCard, PostsIndexClient (filterable list)
 │   ├── seo/                   # JsonLd
 │   ├── speaking/              # TalkRow, TopicChips, EmptyTalksState, PastTalksBlock
@@ -181,7 +182,7 @@ Anything Markdown supports works (headings, lists, links, blockquotes, code fenc
 | Component   | Purpose                                                    | Notes |
 |-------------|------------------------------------------------------------|-------|
 | `Callout`   | Boxed note (informational/aside).                          | Accepts `title`. |
-| `Figure`    | Image + caption + attribution.                             | Local images go through `next/image` (avif/webp); animated GIFs auto-pass `unoptimized`. |
+| `Figure`    | Image + caption + attribution.                             | Local images go through `next/image` (avif/webp); animated GIFs auto-pass `unoptimized`. Optional `width="600"` (string). |
 | `YouTube`   | Embeds `youtube.com/embed/<id>`.                           | Pass `id`, optional `title`. |
 | `XEmbed`    | Embeds an X / Twitter post.                                | Pass `user` (handle, no `@`) and `id` (status ID); optional `theme`. |
 | `PullQuote` | Big stylized quote.                                        | Optional `attribution`. |
@@ -189,7 +190,7 @@ Anything Markdown supports works (headings, lists, links, blockquotes, code fenc
 | `Tape`      | Inline "tape sticker" decoration.                          | `rotation`, `color`, `textColor`. |
 | `PostImage` | Used by Markdown image syntax `![alt](src)` automatically. | You usually don't render this directly. |
 
-Plain markdown images (`![alt](/images/posts/foo.png)`) are routed to `<PostImage>`, which uses `next/image` with `sizes="(min-width: 768px) 720px, 100vw"`. Animated GIFs (`*.gif`) are detected and rendered with `unoptimized` so they actually animate; `next/image` would otherwise log a warning and produce a still frame.
+Plain markdown images (`![alt](/images/posts/foo.png)`) are routed to `<PostImage>`, which uses `next/image` at a default width of 640px (set `width` on `<Figure>` or a raw `<img>` to change it). Write it as a string, `width="600"`: posts are compiled with `next-mdx-remote`, which strips JavaScript expression props such as `width={600}`, so the default would apply silently. Every post image (`<Figure>` and Markdown images) opens full size in an overlay when clicked; `ZoomImage` uses a native `<dialog>`, so Escape, the backdrop, the image or the Close button dismiss it and focus returns to the image. Images have no border, so crop screenshots to their content to keep them centered. Animated GIFs (`*.gif`) are detected and rendered with `unoptimized` so they actually animate; `next/image` would otherwise log a warning and produce a still frame.
 
 ### Linking to other posts
 
