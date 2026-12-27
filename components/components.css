@@ -396,11 +396,11 @@
   }
 
   .footer__view-all {
-    @apply -mx-2 mt-3 flex justify-end;
+    @apply mt-3 flex justify-end;
   }
 
   .footer__view-all-link {
-    @apply rounded-md px-2 py-2 font-mono text-xs uppercase tracking-[0.12em] text-highlight hover:bg-paper/5 hover:underline;
+    @apply rounded-full bg-accent-soft px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft;
   }
 
   .footer__icon {
