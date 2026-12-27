@@ -2,7 +2,8 @@
 #
 # Full reference: README.md → "content/data/projects.yaml — /projects"
 #
-# groups:              # ordered; each becomes a section on the page
+# groups:              # ordered; each becomes a section on the page, and its title
+#                      # is listed (same order) in the footer's "side projects" column
 #   - id: bluesky      # unique slug, used as the section's anchor (/projects#bluesky)
 #     title: "…"       # section heading
 #     projects:
@@ -16,6 +17,19 @@
 # With only repo, the name links to the repo.
 
 groups:
+  - id: apps
+    title: "apps"
+    projects:
+      - name: "KindlingControl"
+        blurb: "An open controller for Positive Grid Spark amps that re-implements the Bluetooth protocol, with web, desktop and mobile apps."
+        href: "https://kindlingspark.app"
+        repo: "https://github.com/blueDog-Consulting/kindling-control-spark-amps"
+        tags: ["JavaScript", "Web Bluetooth"]
+      - name: "HaveBeen"
+        blurb: "Tracks the countries and US states you've visited, plans trips city by city, and shows when friends will be in the same place."
+        href: "https://havebeen.app/"
+        tags: ["Travel"]
+
   - id: bluesky
     title: "bluesky bots + tools"
     projects:
@@ -39,6 +53,18 @@ groups:
         repo: "https://github.com/blueDog-Consulting/bluesky-skeetgen"
         tags: ["JavaScript", "Tailwind"]
 
+  - id: community
+    title: "community + events"
+    projects:
+      - name: "Open Spaces Live"
+        blurb: "Real-time idea submission, voting and scheduling for Open Spaces conferences, replacing the sticky notes."
+        repo: "https://github.com/jerdog/open-spaces-live"
+        tags: ["React", "Vite"]
+      - name: "Ignite Karaoke"
+        blurb: "PowerPoint karaoke run Ignite style: 20 random Unsplash slides, 15 seconds each. It runs on one Cloudflare Worker."
+        repo: "https://github.com/jerdog/ignite-karaoke"
+        tags: ["TypeScript", "Cloudflare Workers"]
+
   - id: skills
     title: "claude skills"
     projects:
@@ -54,28 +80,3 @@ groups:
         blurb: "A shooting reference for Sony cameras that tracks your lenses and filters and saves profiles."
         repo: "https://github.com/jerdog/sony-camera-assistant"
         tags: ["Claude skill", "Photography"]
-
-  - id: community
-    title: "community + events"
-    projects:
-      - name: "Open Spaces Live"
-        blurb: "Real-time idea submission, voting and scheduling for Open Spaces conferences, replacing the sticky notes."
-        repo: "https://github.com/jerdog/open-spaces-live"
-        tags: ["React", "Vite"]
-      - name: "Ignite Karaoke"
-        blurb: "PowerPoint karaoke run Ignite style: 20 random Unsplash slides, 15 seconds each. It runs on one Cloudflare Worker."
-        repo: "https://github.com/jerdog/ignite-karaoke"
-        tags: ["TypeScript", "Cloudflare Workers"]
-
-  - id: apps
-    title: "apps"
-    projects:
-      - name: "KindlingControl"
-        blurb: "An open controller for Positive Grid Spark amps that re-implements the Bluetooth protocol, with web, desktop and mobile apps."
-        href: "https://kindlingspark.app"
-        repo: "https://github.com/blueDog-Consulting/kindling-control-spark-amps"
-        tags: ["JavaScript", "Web Bluetooth"]
-      - name: "HaveBeen"
-        blurb: "Tracks the countries and US states you've visited, plans trips city by city, and shows when friends will be in the same place."
-        href: "https://havebeen.app/"
-        tags: ["Travel"]

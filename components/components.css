@@ -360,7 +360,7 @@
   }
 
   .footer__inner {
-    @apply mx-auto grid w-full max-w-[1400px] gap-8 px-5 py-10 sm:px-8 md:grid-cols-3 md:px-10;
+    @apply mx-auto grid w-full max-w-[1400px] gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 md:px-10 lg:grid-cols-4;
   }
 
   .footer__thanks {
@@ -389,6 +389,18 @@
 
   .footer__link--social {
     @apply -mx-2 flex items-center gap-2 rounded-md px-2 py-2 hover:bg-paper/5 hover:text-highlight;
+  }
+
+  .footer__item {
+    @apply py-2;
+  }
+
+  .footer__view-all {
+    @apply -mx-2 mt-3 flex justify-end;
+  }
+
+  .footer__view-all-link {
+    @apply rounded-md px-2 py-2 font-mono text-xs uppercase tracking-[0.12em] text-highlight hover:bg-paper/5 hover:underline;
   }
 
   .footer__icon {

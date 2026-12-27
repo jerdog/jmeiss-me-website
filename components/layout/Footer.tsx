@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NewTabHint } from "@/components/a11y/NewTabHint";
 import { siteConfig } from "@/content/site";
+import { projectGroups } from "@/content/projects";
 import { Icon } from "@/components/icons/Icon";
 import { iconForSocial } from "@/components/icons/social";
 import { isOffSiteHref, offSiteAnchorProps } from "@/lib/off-site-href";
@@ -15,10 +16,10 @@ export function Footer() {
           <p className="footer__copyright">&copy;{siteConfig.copyright}</p>
         </div>
 
-        <nav aria-label="Side projects" className="footer__column">
-          <p className="footer__heading">side projects</p>
+        <nav aria-label="Communities" className="footer__column">
+          <p className="footer__heading">communities</p>
           <ul className="footer__list">
-            {siteConfig.sideProjects.map((p) => (
+            {siteConfig.communities.map((p) => (
               <li key={p.name}>
                 {isOffSiteHref(p.href) ? (
                   <a
@@ -38,6 +39,22 @@ export function Footer() {
             ))}
           </ul>
         </nav>
+
+        <div className="footer__column">
+          <p className="footer__heading">side projects</p>
+          <ul className="footer__list">
+            {projectGroups.map((group) => (
+              <li key={group.id} className="footer__item">
+                {group.title}
+              </li>
+            ))}
+          </ul>
+          <p className="footer__view-all">
+            <Link href="/projects" className="footer__view-all-link">
+              view all<span className="sr-only"> side projects</span> <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        </div>
 
         <nav aria-label="Social links" className="footer__column">
           <p className="footer__heading">elsewhere</p>

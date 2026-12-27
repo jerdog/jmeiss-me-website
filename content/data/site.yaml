@@ -112,7 +112,8 @@ affiliations:
   - "CommunityDays KC organizer"
   - "DevOpsPartyGames co-creator"
 
-sideProjects:
+# Footer "communities" column.
+communities:
   - name: DevOpsDays KC
     href: "https://devopsdayskc.org"
   - name: CommunityDays KC

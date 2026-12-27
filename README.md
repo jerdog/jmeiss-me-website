@@ -393,7 +393,7 @@ Use `upcomingTalks` for anything that should **drop off the site** after the eve
 
 ### `content/data/projects.yaml`: `/projects`
 
-Each entry in `groups` becomes a section on `/projects`, in file order. `id` is a lowercase slug used as the section anchor (`/projects#bluesky`), and must be unique.
+Each entry in `groups` becomes a section on `/projects`, in file order. The footer's **side projects** column lists the group titles in the same order, with a "view all" link to `/projects`. `id` is a lowercase slug used as the section anchor (`/projects#bluesky`), and must be unique.
 
 ```yaml
 groups:

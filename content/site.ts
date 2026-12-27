@@ -25,7 +25,7 @@ const SocialLinkSchema = z.object({
   rel: z.string().optional(),
 });
 
-const SideProjectSchema = z.object({
+const CommunityLinkSchema = z.object({
   name: z.string().min(1),
   href: z.string().url(),
 });
@@ -85,7 +85,7 @@ const SiteConfigSchema = z.object({
   socials: z.array(SocialLinkSchema).min(1),
   affiliations: z.array(z.string().min(1)),
   employment: z.array(z.string().min(1)),
-  sideProjects: z.array(SideProjectSchema),
+  communities: z.array(CommunityLinkSchema),
 });
 
 export type NavItem = z.infer<typeof NavItemSchema>;
