@@ -679,6 +679,36 @@
     @apply text-base leading-relaxed text-paper/90;
   }
 
+  /* ── Projects ─────────────────────────────────────────────────────── */
+
+  .project-card {
+    @apply flex h-full flex-col px-5 py-5;
+  }
+
+  .project-card__title {
+    @apply font-display text-2xl leading-tight text-ink;
+  }
+
+  .project-card__link {
+    @apply underline decoration-accent decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .project-card__body {
+    @apply mt-2 text-sm leading-relaxed text-ink-soft;
+  }
+
+  .project-card__footer {
+    @apply mt-auto flex flex-wrap items-end justify-between gap-3 pt-4;
+  }
+
+  .project-card__tags {
+    @apply flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted;
+  }
+
+  .project-card__source {
+    @apply ml-auto font-mono text-xs font-bold uppercase tracking-[0.12em] text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
   /* ── Posts ─────────────────────────────────────────────────────────── */
 
   .posts-index__header {

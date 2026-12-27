@@ -150,6 +150,10 @@
     @apply grid grid-cols-1 gap-3 md:grid-cols-2;
   }
 
+  .projects-grid {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3;
+  }
+
   .speaking-section {
     @apply pt-2 pb-6;
   }

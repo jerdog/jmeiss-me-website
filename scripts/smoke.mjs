@@ -20,7 +20,7 @@ const get = (path, init = {}) =>
 
 // 1. Pages and static files that must return 200 with the right content type.
 const pages = [
-  ["/", "text/html"], ["/about", "text/html"], ["/now", "text/html"], ["/speaking", "text/html"],
+  ["/", "text/html"], ["/about", "text/html"], ["/now", "text/html"], ["/speaking", "text/html"], ["/projects", "text/html"],
   ["/posts", "text/html"], ["/posts/devex-essential-devops-success", "text/html"],
   ["/tags/devrel", "text/html"], ["/robots.txt", "text/plain"], ["/keybase.txt", "text/plain"],
   ["/files/JeremyMeissResume-2026.pdf", "application/pdf"],

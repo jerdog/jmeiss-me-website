@@ -21,6 +21,7 @@ const STATIC_ROUTES = new Set([
   "/about",
   "/now",
   "/speaking",
+  "/projects",
   "/atom.xml",
   "/index.xml",
   "/feed.json",

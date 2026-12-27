@@ -1,0 +1,81 @@
+# Projects shown on /projects, grouped into sections.
+#
+# Full reference: README.md → "content/data/projects.yaml — /projects"
+#
+# groups:              # ordered; each becomes a section on the page
+#   - id: bluesky      # unique slug, used as the section's anchor (/projects#bluesky)
+#     title: "…"       # section heading
+#     projects:
+#       - name: "…"
+#         blurb: "…"   # inline Markdown: **bold**, *italic*, [links](url), `code`
+#         href: "https://…"   # optional; primary link, usually the live site or profile
+#         repo: "https://…"   # optional; source repo. Needs href or repo (or both)
+#         tags: ["…"]         # optional; short labels shown under the blurb
+#
+# With both href and repo, the name links to href and a "source" link points at repo.
+# With only repo, the name links to the repo.
+
+groups:
+  - id: bluesky
+    title: "bluesky bots + tools"
+    projects:
+      - name: "Grunge Bot"
+        blurb: "Answers mentions with grunge lyrics that fit, and posts on its own now and then."
+        href: "https://bsky.app/profile/grungebot.bsky.social"
+        repo: "https://github.com/blueDog-Consulting/bluesky-grunge-bot"
+        tags: ["TypeScript", "Bluesky"]
+      - name: "Pop Punk Emo Bot"
+        blurb: "The same idea for 2000s pop punk and emo, with the right amount of feelings."
+        href: "https://bsky.app/profile/pop-punk-bot.bsky.social"
+        repo: "https://github.com/blueDog-Consulting/pop-punk-bluesky"
+        tags: ["TypeScript", "Bluesky"]
+      - name: "Serverless Social Bot"
+        blurb: "A Node.js bot that writes Markov-chain posts for Mastodon and Bluesky."
+        repo: "https://github.com/jerdog/serverless-social-bot"
+        tags: ["JavaScript", "Mastodon", "Bluesky"]
+      - name: "Skeetgen"
+        blurb: "A free tool for making realistic Bluesky post mockups for slides, marketing and teaching."
+        href: "https://skeetgen.bluedog.dev/"
+        repo: "https://github.com/blueDog-Consulting/bluesky-skeetgen"
+        tags: ["JavaScript", "Tailwind"]
+
+  - id: skills
+    title: "claude skills"
+    projects:
+      - name: "HX Stomp XL setlist skill"
+        blurb: "Builds Line 6 HX Stomp presets and snapshots, picks a guitar for each song, and plans setlists with the fewest swaps."
+        repo: "https://github.com/jerdog/line6-helix-stomp-xl-skill"
+        tags: ["Claude skill", "Guitar"]
+      - name: "Barista Pro skill"
+        blurb: "Coaching for the Breville Barista Pro: dialing in shots, making drinks, and cleaning."
+        repo: "https://github.com/jerdog/breville-baristapro-skill"
+        tags: ["Claude skill", "Coffee"]
+      - name: "Sony Camera Assistant"
+        blurb: "A shooting reference for Sony cameras that tracks your lenses and filters and saves profiles."
+        repo: "https://github.com/jerdog/sony-camera-assistant"
+        tags: ["Claude skill", "Photography"]
+
+  - id: community
+    title: "community + events"
+    projects:
+      - name: "Open Spaces Live"
+        blurb: "Real-time idea submission, voting and scheduling for Open Spaces conferences, replacing the sticky notes."
+        repo: "https://github.com/jerdog/open-spaces-live"
+        tags: ["React", "Vite"]
+      - name: "Ignite Karaoke"
+        blurb: "PowerPoint karaoke run Ignite style: 20 random Unsplash slides, 15 seconds each. It runs on one Cloudflare Worker."
+        repo: "https://github.com/jerdog/ignite-karaoke"
+        tags: ["TypeScript", "Cloudflare Workers"]
+
+  - id: apps
+    title: "apps"
+    projects:
+      - name: "KindlingControl"
+        blurb: "An open controller for Positive Grid Spark amps that re-implements the Bluetooth protocol, with web, desktop and mobile apps."
+        href: "https://kindlingspark.app"
+        repo: "https://github.com/blueDog-Consulting/kindling-control-spark-amps"
+        tags: ["JavaScript", "Web Bluetooth"]
+      - name: "HaveBeen"
+        blurb: "Tracks the countries and US states you've visited, plans trips city by city, and shows when friends will be in the same place."
+        href: "https://havebeen.app/"
+        tags: ["Travel"]

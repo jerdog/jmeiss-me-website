@@ -32,6 +32,7 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── now/                   # /now
 │   ├── posts/                 # /posts and /posts/[slug]
 │   ├── speaking/              # /speaking
+│   ├── projects/              # /projects
 │   ├── tags/[tag]/            # /tags/<kebab-tag>
 │   ├── index.xml/route.ts     # /index.xml — RSS 2.0 (preserves Hugo path)
 │   ├── atom.xml/route.ts      # /atom.xml — Atom feed
@@ -61,6 +62,7 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   ├── posts/                 # PostCard, PostsIndexClient (filterable list)
 │   ├── seo/                   # JsonLd
 │   ├── speaking/              # TalkRow, TopicChips, EmptyTalksState, PastTalksBlock
+│   ├── projects/              # ProjectCard
 │   └── surfaces/              # BPaper, Card, Tape, Tag — design-system primitives
 │
 ├── content/                   # All site copy, data, and posts (the editable surface)
@@ -73,9 +75,11 @@ Drafts (`draft: true`) are visible in `npm run dev` so you can preview them loca
 │   │   ├── drinking.yaml      # Structured coffee/spirit log on /about (optional detail)
 │   │   ├── badges.yaml        # Credly credentials on /about (sync via npm run sync-badges)
 │   │   ├── services.yaml      # Home "what i actually do" cards
+│   │   ├── projects.yaml      # /projects: grouped project cards
 │   ├── site.ts                # Thin loader: parses + validates site.yaml via Zod
 │   ├── now.ts                 # Thin loader: parses + validates now.yaml
 │   ├── talks.ts               # Thin loader: parses + validates talks.yaml
+│   ├── projects.ts            # Thin loader: parses + validates projects.yaml
 │   ├── drinking.ts            # Thin loader: parses + validates drinking.yaml
 │   ├── badges.ts              # Thin loader: parses + validates badges.yaml
 │   └── services.ts            # Thin loader: parses + validates services.yaml
@@ -242,6 +246,7 @@ Aside from `content/posts/`, all editable copy lives in plain **YAML** files und
 | `content/data/drinking.yaml`    | Optional structured coffee/spirit entries below the `/now` drinking snapshot on `/about`. |
 | `content/data/badges.yaml`      | Credly badge wall on `/about`. Regenerate with `npm run sync-badges`. |
 | `content/data/services.yaml`    | "What i actually do" cards on the home page.          |
+| `content/data/projects.yaml`    | `/projects`: project cards grouped into sections. See below. |
 | `content/data/mentions.yaml`    | Web mentions: webmention.io domain and the moderation blocklist — see below. |
 
 **How editing works**
@@ -385,6 +390,24 @@ topics:
 ```
 
 Use `upcomingTalks` for anything that should **drop off the site** after the event date; use `talks` for a **fixed** list (archived highlights, private gigs you still want listed, etc.). **Past talks** from Notist fill in separately when `pastTalks` is set. Code: `content/talks.ts` (YAML + `visibleUpcomingTalkRows`), `lib/upcoming-talks.ts` (merge), `lib/sessionize.ts` (Sessionize feed), `lib/notist.ts` (profile + event JSON for past talks).
+
+### `content/data/projects.yaml`: `/projects`
+
+Each entry in `groups` becomes a section on `/projects`, in file order. `id` is a lowercase slug used as the section anchor (`/projects#bluesky`), and must be unique.
+
+```yaml
+groups:
+  - id: bluesky
+    title: "bluesky bots + tools"
+    projects:
+      - name: "Grunge Bot"
+        blurb: "Answers mentions with grunge lyrics that fit."   # inline Markdown
+        href: "https://bsky.app/profile/grungebot.bsky.social"  # optional: live site or profile
+        repo: "https://github.com/blueDog-Consulting/bluesky-grunge-bot"  # optional
+        tags: ["TypeScript", "Bluesky"]                          # optional
+```
+
+Every project needs `href`, `repo`, or both. With both, the name links to `href` and a "source" link points at `repo`; with only `repo`, the name links to the repo. Link to public repos only, since a private one is a 404 for visitors. Code: `content/projects.ts` (schema), `components/projects/ProjectCard.tsx`, `app/projects/page.tsx`.
 
 ## Scripts
 

@@ -21,6 +21,8 @@ nav:
     href: /posts
   - label: speaking
     href: /speaking
+  - label: projects
+    href: /projects
   - label: about + now
     href: /about
   - label: photos
