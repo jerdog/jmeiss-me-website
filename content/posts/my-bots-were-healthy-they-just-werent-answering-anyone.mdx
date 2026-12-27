@@ -1,7 +1,7 @@
 ---
 title: "My bots were healthy. They just weren't answering anyone."
 date: 2026-12-24
-draft: true
+draft: false
 tags: [ai, agents, bots, cloudflare, bluesky, observability]
 excerpt: "What building three social bots with Claude taught me about green dashboards, and about my own prompts."
 author:
@@ -11,25 +11,25 @@ author:
 
 On Christmas Eve I found out my pop-punk bot had been ignoring people since August.
 
-It had not crashed. Every three minutes it woke up, checked Bluesky for mentions, found none, and marked the run successful. The dashboard was a wall of green. It even kept posting lyrics twice a day, like someone who talks at parties and never listens.
+It had not crashed. Every three minutes it woke up, checked Bluesky for mentions, found none, and marked the run successful. The dashboard was a wall of green. It even kept posting lyrics twice a day, like someone who talks at parties and never listens. We all know that person.
 
 The last mention it had noticed was on August 3. Its grunge sibling had gone deaf on October 3. Between them, at least ten posts from actual humans had gone unanswered.
 
-Building these things was fast. Noticing they had stopped working took almost five months. That gap is what this post is about.
+Building these things [was fast](/posts/predicted-faster-felt-faster-measured-slower). Noticing they had stopped working took almost five months. That gap is what this post is about.
 
 ## Meet the Bots
 
 There are three, and they all run on Cloudflare Workers.
 
-- [@iamjerbot](https://bsky.app/profile/iamjerbot.bsky.social) is the oldest. It started on Twitter over 10 years ago as @jerdog\_ebooks, which I closed after Mucking Fusk ruined the platform. I began porting it to Bluesky in November 2024. It chews through years of my old tweets with a Markov chain and posts the results to Bluesky and Mastodon. If you reply, a language model answers. ([code](https://github.com/jerdog/serverless-social-bot))
-- [@pop-punk-bot](https://bsky.app/profile/pop-punk-bot.bsky.social) answers mentions with a 2000s pop-punk lyric that fits what you said. ([code](https://github.com/blueDog-Consulting/pop-punk-bluesky))
+- [@iamjerbot](https://bsky.app/profile/iamjerbot.bsky.social) is the oldest. It started on Twitter over 10 years ago as `@jerdog_ebooks`, which I closed after Mucking Fusk ruined the platform. I began porting it to Bluesky in November 2024. It chews through years of my old tweets with a Markov chain and posts the results to Bluesky and Mastodon. If you reply, a language model answers. ([code](https://github.com/jerdog/serverless-social-bot))
+- [@pop-punk-bot](https://bsky.app/profile/pop-punk-bot.bsky.social) answers mentions with a 2000s pop-punk lyric that fits what you said to it. ([code](https://github.com/blueDog-Consulting/pop-punk-bluesky))
 - [@grungebot](https://bsky.app/profile/grungebot.bsky.social) is the same idea, wearing flannel. ([code](https://github.com/blueDog-Consulting/bluesky-grunge-bot))
 
-I built the two lyric bots with Claude this summer, and Claude wrote most of their code. That matters for the rest of this story, because it also wrote several of the bugs. I approved them.
+I built the two lyric bots with Claude this summer, and Claude wrote most of their code. That matters for the rest of this story, because it also wrote several of the bugs. And I approved them.
 
 ## How a Post Becomes a Lyric
 
-Say you mention the pop-punk bot and complain about your week.
+Let's say that you decide to mention the pop-punk bot and complain about your week.
 
 1. A scheduled Worker checks for new mentions every three minutes.
 2. Workers AI turns your post into an embedding, which is a list of numbers that stands in for its meaning.
@@ -37,13 +37,13 @@ Say you mention the pop-punk bot and complain about your week.
 4. A second model reads your post beside those candidates and picks the line that lands.
 5. The bot adds the lines leading up to that one, credits the band and song, and replies.
 
-{/* TODO image: mention-to-reply diagram, from the repo docs */}
+![diagram showing the "reply to a mention" flow, with steps 1-5 labeled](/images/posts/bots-mention-to-reply.png)
 
 Step 4 exists because “close in meaning” and “funny as a reply” are different things. These days it is [Clef-flash](https://developers.cloudflare.com/workers-ai/models/clef-flash/), a decision model. You hand it a question and a list of options, and it returns a probability for each one. It never writes text, so it cannot invent a lyric.
 
 Step 5 exists because of a complaint from me, which I will get to.
 
-A word on lyrics, since someone will ask. They are copyrighted. The bots fetch them from lyrics APIs instead of scraping sites, post a short credited quote, and never post a full song. The repos hold band names and no lyrics.
+The lyrics themselves are fetched by the bots from lyrics APIs instead of scraping sites, the post then createsa short credited quote, and never posts a full song. The repos hold band names and no lyrics.
 
 ## The Grunge Bot Had an Identity Crisis
 
@@ -85,7 +85,9 @@ Here is the part that stings. We had already fixed this exact bug, in the other 
 
 Now each check starts at the newest notification and reads back 24 hours. I mentioned both bots after the fix went out, and both answered in under two minutes.
 
-{/* TODO image: screenshot of my December 24 post with both replies */}
+<Figure src="/images/posts/bluesky_post_poppunk.png" alt="screenshot of bluesky post reply from pop-punk bot" caption="The pop-punk bot replied to my Christmas Eve post in under two minutes." width="600" />
+
+<Figure src="/images/posts/bluesky_post_grungebot.png" alt="screenshot of bluesky post reply from grunge bot" caption="The grunge bot replied to my Christmas Eve post in under two minutes." width="600" />
 
 All three have the same shape. The job ran, reported success, and did nothing useful. I was measuring whether the bot was *awake*.
 
