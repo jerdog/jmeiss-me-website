@@ -83,12 +83,11 @@ web_modules/
 # Next.js build output
 .next
 out
-.netlify
 
 # macOS
 .DS_Store
 
-# Vercel (harmless on Netlify)
+# Vercel
 .vercel
 
 # Local TLS certs
@@ -102,8 +101,6 @@ out
 # QA review screenshots (regenerated per review pass)
 /docs/review/
 /docs/review-*/
-# Netlify deploy preview drops
-/docs/*--jmeiss-me-toha.netlify.app*.json
 
 # Nuxt.js build / generate output
 .nuxt
